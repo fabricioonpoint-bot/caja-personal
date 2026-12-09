@@ -461,6 +461,13 @@ td.r,th.r{text-align:right}
 .fijo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .fijo:last-child{border-bottom:0}
 .fijo .meta{grid-column:1/-1}
+.fijo.vencido .desc{color:var(--out)}
+.fijos-av{display:flex;align-items:center;gap:10px;font-size:13px;margin:2px 0 4px}
+.fijos-av .barra{flex:1;height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.fijos-av .barra i{display:block;height:100%;background:var(--in);border-radius:6px}
+.fijos-g{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.fijos-pag summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--in-text);text-transform:uppercase;letter-spacing:.04em;padding:8px 0}
+.fijos-pag .fijo:last-child{border-bottom:0}
 .fijo .der{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .fijo .pagar{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:9px;padding:3px 10px;font-size:12.5px;font-weight:700}
 .ph-acc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
@@ -2058,7 +2065,21 @@ function renderPresupuesto(){
 
 /* Pagos fijos del mes: pagado si hay un gasto con su ID recurrente */
 const fijosActivos = () => ((state.config && state.config.fijos) || []).filter(f=>f.activo !== false);
-const pagosDe = (f, ym) => state.movs.filter(m=>m.fecha.startsWith(ym) && m.extra && m.extra["ID recurrente"]===f.id && efecto(m)<0);
+// Un pago fijo cuenta como pagado si hay un gasto con su ID recurrente o, si no, uno que lo nombra
+// (por ejemplo subcategoría "Internet" o descripción "Recibo de luz"). Cada gasto se usa una sola vez.
+const sinTilde = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const NO_CLAVE = ["otra","otro","pago","cuota","recibo","servicio","de","la","el"];
+const clavesFijo = f => String(f.servicio||"").split(/[\/,+]| y /).map(t => sinTilde(t).trim().split(/\s+/)[0]).filter(k => k && k.length >= 3 && !NO_CLAVE.includes(k));
+function pagosDe(f, ym){
+  const gastos = state.movs.filter(m=>m.fecha.startsWith(ym) && efecto(m)<0);
+  const ligados = gastos.filter(m=>m.extra && m.extra["ID recurrente"]===f.id);
+  if(ligados.length) return ligados;
+  const otrosIds = fijosActivos().filter(x=>x.id!==f.id), claves = clavesFijo(f);
+  if(!claves.length) return [];
+  const usado = m => (m.extra && m.extra["ID recurrente"]) || otrosIds.some(o => clavesFijo(o).some(k => sinTilde(m.subcategoria).includes(k)) && !claves.some(k => sinTilde(m.subcategoria).includes(k)));
+  return gastos.filter(m => !usado(m) && claves.some(k => sinTilde(m.subcategoria).includes(k) || (sinTilde(m.descripcion).includes(k) && (!f.categoria || m.categoria===f.categoria))))
+    .map(m => ({ ...m, _detectado:true }));
+}
 function renderFijos(){
   const F = fijosActivos(), edit = puedeEditarCfg();
   $("#fijos-edit").hidden = !edit;
@@ -2071,23 +2092,36 @@ function renderFijos(){
   }
   $("#fijos-panel").hidden = false; $("#fijos-edit").textContent = "Editar";
   $("#cg-extra").dataset.hay = "1";
-  const ym = mesDelPanel(), hoy = today(), esteMes = ym===hoy.slice(0,7), reg = puedeRegistrar();
-  let previsto = 0, pagado = 0;
-  const filas = F.map(f=>{
-    const pagos = pagosDe(f, ym);
-    const monto = -sumE(pagos); previsto += f.previsto || 0; pagado += monto;
-    let chip;
-    if(monto>0) chip = `<span class="chip in">Pagado ${fmt(monto)}</span>`;
-    else if(!f.previsto) chip = `<span class="chip off">Sin monto</span>`;
-    else if(esteMes && f.dia && +hoy.slice(8) > f.dia) chip = `<span class="chip out">Venció el ${f.dia}</span>`;
-    else if(esteMes || ym > hoy.slice(0,7)) chip = `<span class="chip warn">Pendiente${f.dia?` · día ${f.dia}`:""}</span>`;
-    else chip = `<span class="chip out">Sin registro</span>`;
-    const ult = pagos[0] ? ` · pagado el ${fDate(pagos[0].fecha)}` : "";
-    const btn = monto<=0 && reg ? `<button type="button" class="pagar" data-pagar="${esc(f.id)}">Pagar</button>` : "";
-    return `<div class="fijo"><span class="desc">${esc(f.servicio)}</span><span class="der">${chip}${btn}</span><span class="meta">${esc(f.categoria||"Sin categoría")}${f.previsto?` · previsto ${fmt(f.previsto)}`:""}${f.dia?` · vence el ${f.dia}`:""}${ult}</span></div>`;
-  }).join("");
-  const falta = Math.max(0, previsto - pagado);
-  $("#fijos-rows").innerHTML = `<div class="fijos-tot"><div><span>Previsto</span><b>${fmt(previsto)}</b></div><div><span>Pagado</span><b class="in">${fmt(pagado)}</b></div><div><span>Falta</span><b class="${falta?"out":"in"}">${fmt(falta)}</b></div></div>` + filas;
+  const ym = mesDelPanel(), hoy = today(), esteMes = ym===hoy.slice(0,7), pasado = ym < hoy.slice(0,7), reg = puedeRegistrar();
+  const items = F.map(f => {
+    const pagos = pagosDe(f, ym), monto = -sumE(pagos);
+    let est;
+    if(monto > 0) est = "pagado";
+    else if(pasado || (esteMes && f.dia && +hoy.slice(8) > f.dia)) est = "vencido";
+    else est = "pendiente";
+    return { f, pagos, monto, est };
+  });
+  const previsto = F.reduce((a,f)=>a+(f.previsto||0),0), pagado = items.reduce((a,x)=>a+x.monto,0);
+  const porPagar = items.filter(x=>x.est!=="pagado").reduce((a,x)=>a+(x.f.previsto||0),0);
+  const nPag = items.filter(x=>x.est==="pagado").length, pct = F.length ? Math.round(nPag/F.length*100) : 0;
+  const orden = { vencido:0, pendiente:1, pagado:2 };
+  items.sort((a,b)=> orden[a.est]-orden[b.est] || (a.f.dia||32)-(b.f.dia||32));
+  const fila = x => {
+    const f = x.f; let chip;
+    if(x.est==="pagado") chip = `<span class="chip in">✓ Pagado ${fmt(x.monto)}</span>`;
+    else if(x.est==="vencido") chip = `<span class="chip out">${pasado ? "No pagado" : `Venció el ${f.dia}`}</span>`;
+    else chip = `<span class="chip warn">${f.dia ? `Vence el ${f.dia}` : "Por pagar"}</span>`;
+    const btn = x.est!=="pagado" && reg ? `<button type="button" class="pagar" data-pagar="${esc(f.id)}">Pagar</button>` : "";
+    const det = x.est==="pagado"
+      ? `pagado el ${fDate(x.pagos[0].fecha)}${x.pagos[0]._detectado ? " · reconocido por su nombre" : ""}${f.previsto && Math.abs(x.monto - f.previsto) >= 1 ? ` · previsto ${fmt(f.previsto)}` : ""}`
+      : `${f.previsto ? `${fmt(f.previsto)}` : "sin monto"} · ${esc(f.categoria||"Sin categoría")}`;
+    return `<div class="fijo ${x.est}"><span class="desc">${esc(f.servicio)}</span><span class="der">${chip}${btn}</span><span class="meta">${det}</span></div>`;
+  };
+  const pend = items.filter(x=>x.est!=="pagado"), pagados = items.filter(x=>x.est==="pagado");
+  $("#fijos-rows").innerHTML = `<div class="fijos-tot"><div><span>Previsto</span><b>${fmt(previsto)}</b></div><div><span>Pagado</span><b class="in">${fmt(pagado)}</b></div><div><span>Falta pagar</span><b class="${porPagar?"out":"in"}">${fmt(porPagar)}</b></div></div>
+    <div class="fijos-av"><span><b>${nPag} de ${F.length}</b> pagados</span><span class="barra"><i style="width:${pct}%"></i></span></div>
+    ${pend.length ? `<div class="fijos-g">Por pagar · ${pend.length}</div>${pend.map(fila).join("")}` : `<div class="msg ok">Todo pagado en ${mesLabel(ym).toLowerCase()}.</div>`}
+    ${pagados.length ? `<details class="fijos-pag" ${pend.length ? "" : "open"}><summary>Pagados · ${pagados.length}</summary>${pagados.map(fila).join("")}</details>` : ""}`;
   $("#fijos-meta").textContent = mesLabel(ym);
 }
 
