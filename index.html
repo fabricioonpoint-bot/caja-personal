@@ -1652,7 +1652,7 @@ function go(v){
   $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras") ? "hidden" : "");
   renderAcct(); render(); window.scrollTo(0,0);
 }
-$$(".side nav button").forEach(b=> b.onclick = () => go(b.dataset.view));
+$$(".side nav button[data-view]").forEach(b=> b.onclick = () => go(b.dataset.view));
 $$("[data-goto]").forEach(b=> b.onclick = () => go(b.dataset.goto));
 
 function mesesDisponibles(){ return [...new Set(state.movs.map(m=>m.fecha.slice(0,7)))].sort().reverse(); }
