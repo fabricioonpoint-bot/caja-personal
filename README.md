@@ -191,3 +191,9 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 **Conductor:** el panel Taxi se llama Conductor. **Atajo iPhone** salió del menú por ahora (quedará para videos tutoriales).
 
 **Compartir → Reporte en PDF:** del mes o de todo el historial, con caja, entradas, salidas, gastos y entradas por categoría, resultado por actividad y, opcional, cada movimiento. Se arma en el navegador (jsPDF); en el teléfono se puede enviar directo por WhatsApp o correo.
+
+## Aprende y hoja Registro de cuentas v3 (09/12/2026)
+
+**Aprende:** nueva sección del menú (reemplaza a Atajo iPhone) con 8 tutoriales básicos y 2 por plan (Conductor y Obras, solo si la cuenta los tiene). Cada tarjeta muestra los pasos, la duración, un botón para probarlo al momento y el avance ("3 de 8 vistos", guardado en el navegador). Los videos se agregan pegando su enlace en `video` dentro de `TUTORIALES` en `index.html`. El atajo de iPhone queda como tutorial avanzado que abre su guía.
+
+**Hoja Registro de cuentas v3** (`google-sheets/RegistroUsuarios.gs`): sin montos ni hojas por persona. Columnas: nombres, apellidos (editables), nacimiento, edad, celular (editable), correo, plan, pidió aviso de, estado (activa, sin confirmar, suspendida), registro, último ingreso, movimientos, último movimiento, atajo, hoja personal, cómo se registró, aceptó privacidad. RESUMEN agrega cuentas suspendidas, hojas personales y quién espera cada plan. Migración `20261209180000_registro_hoja_v3.sql` (`registro_usuarios` con los datos nuevos y `registro_guardar` que acepta nombres y apellidos; el formato anterior sigue funcionando).

@@ -1,18 +1,20 @@
 /**
- * Caja Personal · Registro de usuarios
- * Pega este archivo en la hoja "Caja Personal – Registro de cuentas" (Extensiones → Apps Script).
+ * Caja Personal · Registro de usuarios (versión 3, 09/12/2026)
+ * Pega este archivo en la hoja "Caja Personal – Registro de cuentas" (Extensiones → Apps Script),
+ * reemplazando todo el código de RegistroUsuarios.
  *
  * Qué hace
- *  - Pestaña USUARIOS: una fila por persona registrada, con nombre, edad, teléfono, correo, uso,
- *    fecha de registro, si confirmó el correo, último ingreso y sus números (movimientos, ingresos,
- *    gastos, saldo). Nunca trae contraseñas: la base solo guarda su versión cifrada y esto no la lee.
- *  - Pestaña RESUMEN: totales por uso, registros de la semana y del mes.
- *  - Hoja de datos: cada cuenta nueva recibe su propia hoja con sus movimientos, compartida con su correo.
- *  - Sincroniza cada minuto. Si corriges Nombre, Edad o Teléfono en USUARIOS, el cambio sube a la
- *    plataforma (y la persona lo ve en "Mi perfil"). Las demás columnas las llena la plataforma.
+ *  - Pestaña USUARIOS: una fila por persona con nombres, apellidos, nacimiento, edad, celular, correo,
+ *    plan, qué plan pidió que le avisen, estado de la cuenta, registro, último ingreso y actividad.
+ *  - Privacidad: no trae montos, saldos, movimientos ni contraseñas. Solo datos de la cuenta.
+ *  - Pestaña RESUMEN: totales, registros de la semana y del mes, planes activos y quién espera cada plan.
+ *  - Sincroniza cada minuto. Si corriges Nombres, Apellidos o Celular (columnas lila), el cambio sube
+ *    a la plataforma y la persona lo ve en "Mi perfil". Las demás columnas las llena la plataforma.
  *
  * Instalar: en el editor elige cpuInstalar y pulsa Ejecutar, acepta los permisos, recarga la hoja y usa
- * Caja Personal → Conectar registro de usuarios… para pegar la clave (en la web: Cuentas → Hoja de registro).
+ * Caja Personal → Conectar registro de usuarios… para pegar la clave (en el Comando de la caja:
+ * "Hoja Registro de cuentas" → Generar clave). Si ya estaba conectada, basta con pegar este código y
+ * usar Caja Personal → Sincronizar usuarios ahora: la pestaña USUARIOS se rearma sola.
  * Las funciones empiezan con "cpu" para no chocar con otros scripts de la hoja.
  */
 const CPU_URL = 'https://uzukftcciyvvyukplqrp.supabase.co/rest/v1/rpc/';
@@ -22,24 +24,23 @@ const CPU_FILA_TITULO = 1, CPU_FILA_CAB = 3, CPU_PRIMERA = 4;
 // Columnas de USUARIOS. editable: se puede corregir en la hoja y sube a la plataforma.
 const CPU_COLS = [
   { k: 'id', t: 'ID', w: 60 },
-  { k: 'nombre', t: 'Nombre', w: 190, editable: true },
-  { k: 'edad', t: 'Edad', w: 60, editable: true },
-  { k: 'telefono', t: 'Teléfono', w: 120, editable: true },
+  { k: 'nombres', t: 'Nombres', w: 150, editable: true },
+  { k: 'apellidos', t: 'Apellidos', w: 160, editable: true },
+  { k: 'nacimiento', t: 'Nacimiento', w: 100 },
+  { k: 'edad', t: 'Edad', w: 55 },
+  { k: 'telefono', t: 'Celular', w: 115, editable: true },
   { k: 'correo', t: 'Correo electrónico', w: 230 },
-  { k: 'uso', t: 'Uso', w: 210 },
+  { k: 'uso', t: 'Plan', w: 190 },
+  { k: 'interes', t: 'Pidió aviso de', w: 170 },
+  { k: 'estado', t: 'Estado', w: 120 },
   { k: 'registro', t: 'Registro', w: 130 },
-  { k: 'confirmado', t: 'Correo confirmado', w: 90 },
   { k: 'ultimo_ingreso', t: 'Último ingreso', w: 130 },
   { k: 'movimientos', t: 'Movimientos', w: 95 },
   { k: 'ultimo_movimiento', t: 'Último movimiento', w: 110 },
-  { k: 'ingresos', t: 'Ingresos (S/)', w: 105 },
-  { k: 'gastos', t: 'Gastos (S/)', w: 105 },
-  { k: 'saldo', t: 'Saldo (S/)', w: 105 },
   { k: 'atajo', t: 'Atajo iPhone', w: 80 },
-  { k: 'hoja', t: 'Hoja conectada', w: 85 },
-  { k: 'hoja_datos', t: 'Hoja de datos', w: 150 },
-  { k: 'origen', t: 'Cómo se registró', w: 110 },
-  { k: 'acepta_datos', t: 'Aceptó uso de datos', w: 95 },
+  { k: 'hoja', t: 'Hoja personal', w: 85 },
+  { k: 'origen', t: 'Cómo se registró', w: 150 },
+  { k: 'acepta_datos', t: 'Aceptó privacidad', w: 95 },
   { k: 'actualizado', t: 'Perfil actualizado', w: 130 }
 ];
 const CPU_USOS = { personal: 'Personal', taxista: 'Taxista', obra: 'Maestro de obra', vendedor: 'Vendedor' };
@@ -70,7 +71,7 @@ function cpuInstalar() {
 
 function cpuConectar() {
   const ui = SpreadsheetApp.getUi();
-  const r = ui.prompt('Conectar registro de usuarios', 'Pega la clave de la hoja de registro (en la web: Cuentas → Hoja de registro de usuarios). Empieza con regp_.', ui.ButtonSet.OK_CANCEL);
+  const r = ui.prompt('Conectar registro de usuarios', 'Pega la clave de la hoja (en el Comando de la caja: Hoja Registro de cuentas → Generar clave). Empieza con regp_.', ui.ButtonSet.OK_CANCEL);
   if (r.getSelectedButton() !== ui.Button.OK) return;
   const clave = r.getResponseText().trim();
   if (!clave) return;
@@ -112,8 +113,7 @@ function cpuSincronizar() {
     const lista = cpuRpc_('registro_usuarios', { p_clave: clave }) || [];
     cpuEscribir_(sh, lista);
     cpuResumen_(lista);
-    cpuHojas_(lista, clave);
-    sh.getRange(2, 1).setValue('Sincronizado: ' + Utilities.formatDate(new Date(), 'America/Lima', 'dd/MM/yyyy HH:mm') + ' · ' + lista.length + ' usuarios · Corrige solo Nombre, Edad y Teléfono (columnas lila).');
+    sh.getRange(2, 1).setValue('Sincronizado: ' + Utilities.formatDate(new Date(), 'America/Lima', 'dd/MM/yyyy HH:mm') + ' · ' + lista.length + ' usuarios · Corrige solo Nombres, Apellidos y Celular (columnas lila). Sin montos: son privados de cada persona.');
   } catch (e) {
     const sh = SpreadsheetApp.getActive().getSheetByName(CPU_HOJA);
     if (sh) sh.getRange(2, 1).setValue('⚠ No se pudo sincronizar (' + Utilities.formatDate(new Date(), 'America/Lima', 'dd/MM HH:mm') + '): ' + e.message);
@@ -135,7 +135,7 @@ function cpuSubirCambios_(sh, clave) {
     const id = String(r[col('id')] || '').trim();
     if (!pend[id]) return;
     filaDe[id] = CPU_PRIMERA + i;
-    filas.push({ id: id, nombre: String(r[col('nombre')] || '').trim(), edad: r[col('edad')] === '' ? '' : String(r[col('edad')]).trim(), telefono: String(r[col('telefono')] || '').trim() });
+    filas.push({ id: id, nombres: String(r[col('nombres')] || '').trim(), apellidos: String(r[col('apellidos')] || '').trim(), telefono: String(r[col('telefono')] || '').trim() });
   });
   if (filas.length) {
     const res = cpuRpc_('registro_guardar', { p_clave: clave, p_filas: filas }) || [];
@@ -159,14 +159,18 @@ function cpuEscribir_(sh, lista) {
   const sino = v => v ? 'Sí' : 'No';
   const filas = lista.map(u => {
     if (pend[u.id] && actuales[u.id]) return actuales[u.id];
+    const usos = (u.usos || []).filter(x => x !== 'personal').map(x => CPU_USOS[x] || x);
     const o = {
-      id: u.id, nombre: u.nombre || '', edad: u.edad == null ? '' : u.edad, telefono: u.telefono || '', correo: u.correo || '',
-      uso: (u.usos || []).filter(x => x !== 'personal').map(x => CPU_USOS[x] || x).concat((u.usos || []).length ? ['Personal'] : []).join(', ') || 'Sin elegir',
-      registro: fecha(u.registro), confirmado: sino(u.confirmado), ultimo_ingreso: u.ultimo_ingreso ? new Date(u.ultimo_ingreso) : 'Nunca',
+      id: u.id, nombres: u.nombres || u.nombre || '', apellidos: u.apellidos || '',
+      nacimiento: u.fecha_nacimiento ? new Date(u.fecha_nacimiento + 'T12:00:00') : '', edad: u.edad == null ? '' : u.edad,
+      telefono: u.telefono || '', correo: u.correo || '',
+      uso: (u.usos || []).length ? ['Personal'].concat(usos).join(', ') : 'Sin elegir',
+      interes: (u.interes || []).filter(x => (u.usos || []).indexOf(x) < 0).map(x => CPU_USOS[x] || x).join(', '),
+      estado: u.suspendida ? 'Suspendida' : (u.confirmado ? 'Activa' : 'Sin confirmar correo'),
+      registro: fecha(u.registro), ultimo_ingreso: u.ultimo_ingreso ? new Date(u.ultimo_ingreso) : 'Nunca',
       movimientos: Number(u.movimientos) || 0, ultimo_movimiento: u.ultimo_movimiento ? new Date(u.ultimo_movimiento + 'T12:00:00') : '',
-      ingresos: Number(u.ingresos) || 0, gastos: Number(u.gastos) || 0, saldo: Number(u.saldo) || 0,
       atajo: sino(u.atajo), hoja: sino(u.hoja),
-      hoja_datos: u.hoja_url ? u.hoja_url : (u.hoja_estado === 'error' ? 'Error: ' + (u.hoja_nota || '') : (u.necesita_hoja ? 'Se crea en un minuto' : (u.confirmado ? '—' : 'Al confirmar su correo'))), origen: u.admin ? 'Administrador (dueño)' : (u.origen === 'web' ? 'Se registró en la web' : 'Creada por el administrador'),
+      origen: u.admin ? 'Administrador (dueño)' : (u.origen === 'web' ? 'Se registró en la web' : 'Creada por el administrador'),
       acepta_datos: sino(u.acepta_datos), actualizado: fecha(u.actualizado)
     };
     return CPU_COLS.map(c => o[c.k]);
@@ -177,8 +181,7 @@ function cpuEscribir_(sh, lista) {
   if (!filas.length) return;
   const n = filas.length, col = k => CPU_COLS.findIndex(c => c.k === k) + 1;
   ['registro', 'ultimo_ingreso', 'actualizado'].forEach(k => sh.getRange(CPU_PRIMERA, col(k), n, 1).setNumberFormat('dd/mm/yyyy hh:mm'));
-  sh.getRange(CPU_PRIMERA, col('ultimo_movimiento'), n, 1).setNumberFormat('dd/mm/yyyy');
-  ['ingresos', 'gastos', 'saldo'].forEach(k => sh.getRange(CPU_PRIMERA, col(k), n, 1).setNumberFormat('"S/ "#,##0.00;"−S/ "#,##0.00'));
+  ['ultimo_movimiento', 'nacimiento'].forEach(k => sh.getRange(CPU_PRIMERA, col(k), n, 1).setNumberFormat('dd/mm/yyyy'));
   sh.getRange(CPU_PRIMERA, col('telefono'), n, 1).setNumberFormat('@');
 }
 
@@ -188,6 +191,7 @@ function cpuResumen_(lista) {
   const ahora = new Date(), dia = 864e5;
   const cuenta = f => lista.filter(f).length;
   const conUso = k => cuenta(u => (u.usos || []).indexOf(k) >= 0);
+  const espera = k => cuenta(u => (u.interes || []).indexOf(k) >= 0 && (u.usos || []).indexOf(k) < 0);
   const filas = [
     ['Usuarios registrados', lista.length],
     ['Se registraron en la web', cuenta(u => u.origen === 'web')],
@@ -197,18 +201,23 @@ function cpuResumen_(lista) {
     ['Activos en los últimos 7 días (con ingreso a la web)', cuenta(u => u.ultimo_ingreso && ahora - new Date(u.ultimo_ingreso) <= 7 * dia)],
     ['Con al menos un movimiento', cuenta(u => Number(u.movimientos) > 0)],
     ['Con atajo de iPhone', cuenta(u => u.atajo)],
+    ['Armaron su hoja personal', cuenta(u => u.hoja)],
+    ['Cuentas suspendidas', cuenta(u => u.suspendida)],
     ['', ''],
-    ['Por uso (una persona puede tener varios)', ''],
+    ['Planes activos (una persona puede tener varios)', ''],
     ['Taxista', conUso('taxista')], ['Maestro de obra', conUso('obra')], ['Vendedor', conUso('vendedor')],
     ['Solo Personal', cuenta(u => (u.usos || []).length && (u.usos || []).every(x => x === 'personal'))],
-    ['Sin uso elegido todavía', cuenta(u => !(u.usos || []).length)]
+    ['Sin plan todavía', cuenta(u => !(u.usos || []).length)],
+    ['', ''],
+    ['Esperan un plan (pidieron aviso)', ''],
+    ['Taxista', espera('taxista')], ['Maestro de obra', espera('obra')], ['Vendedor', espera('vendedor')]
   ];
   r.clear();
   r.getRange(1, 1, 1, 2).merge().setValue('Caja Personal · Resumen de usuarios').setFontSize(16).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(CPU_MARCA.indigo).setFontFamily('Arial');
   r.getRange(2, 1, 1, 2).merge().setValue('Tu plata, en orden. · Actualizado ' + Utilities.formatDate(ahora, 'America/Lima', 'dd/MM/yyyy HH:mm')).setFontColor(CPU_MARCA.gris).setFontFamily('Arial');
   r.getRange(4, 1, filas.length, 2).setValues(filas).setFontFamily('Arial').setFontColor(CPU_MARCA.tinta);
   r.getRange(4, 2, filas.length, 1).setFontWeight('bold').setHorizontalAlignment('right');
-  r.getRange(13, 1).setFontWeight('bold').setFontColor(CPU_MARCA.violeta);
+  [15, 22].forEach(f => r.getRange(f, 1).setFontWeight('bold').setFontColor(CPU_MARCA.violeta));
   r.setColumnWidth(1, 330); r.setColumnWidth(2, 90); r.setRowHeight(1, 40);
 }
 
@@ -232,12 +241,11 @@ function cpuPrepararHojas_() {
   sh.getRange(CPU_PRIMERA, 1, filas, n).setFontFamily('Arial').setFontColor(CPU_MARCA.tinta);
   CPU_COLS.forEach((c, i) => { if (c.editable) sh.getRange(CPU_PRIMERA, i + 1, filas, 1).setBackground(CPU_MARCA.suave); });
   sh.getRange(CPU_PRIMERA, 1, filas, 1).setFontColor(CPU_MARCA.gris).setFontSize(8);
-  sh.getRange(CPU_PRIMERA, 3, filas, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(14, 120).setAllowInvalid(false).setHelpText('Edad entre 14 y 120').build());
   const col = k => CPU_COLS.findIndex(c => c.k === k) + 1;
   const reglas = [
-    SpreadsheetApp.newConditionalFormatRule().whenNumberLessThan(0).setFontColor(CPU_MARCA.gasto).setRanges([sh.getRange(CPU_PRIMERA, col('saldo'), filas, 1)]).build(),
-    SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setFontColor(CPU_MARCA.ingreso).setRanges([sh.getRange(CPU_PRIMERA, col('saldo'), filas, 1), sh.getRange(CPU_PRIMERA, col('ingresos'), filas, 1)]).build(),
-    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('No').setFontColor(CPU_MARCA.pendiente).setRanges([sh.getRange(CPU_PRIMERA, col('confirmado'), filas, 1)]).build()
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Activa').setFontColor(CPU_MARCA.ingreso).setRanges([sh.getRange(CPU_PRIMERA, col('estado'), filas, 1)]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Suspendida').setFontColor(CPU_MARCA.gasto).setRanges([sh.getRange(CPU_PRIMERA, col('estado'), filas, 1)]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Sin confirmar correo').setFontColor(CPU_MARCA.pendiente).setRanges([sh.getRange(CPU_PRIMERA, col('estado'), filas, 1)]).build()
   ];
   sh.setConditionalFormatRules(reglas);
   sh.hideColumns(1);
@@ -257,138 +265,3 @@ function cpuRpc_(fn, cuerpo) {
 }
 
 function cpuAviso_(t) { try { SpreadsheetApp.getActive().toast(t, 'Caja Personal', 8); } catch (_) {} }
-
-/* =====================================================================
- * Hoja de datos de cada persona
- * Al confirmar su correo, cada cuenta creada en la web recibe su propia hoja
- * "Caja Personal – Nombre" en la carpeta "Caja Personal · Hojas de usuarios" de este Drive.
- * Se comparte con su correo (solo lectura) y su enlace aparece en "Mi perfil" de la web.
- * Cada minuto se copian ahí sus movimientos si cambiaron. Registra en la web o el atajo:
- * lo que se escriba a mano en esa hoja se reemplaza en la siguiente copia.
- * ===================================================================== */
-const CPU_MOV_COLS = ['Fecha', 'Tipo', 'Categoría', 'Detalle', 'Descripción', 'Monto (S/)', 'Efecto en tu caja (S/)', 'Medio', 'Estado', 'Ámbito', 'Registrado', 'Quién registró', 'ID'];
-const CPU_MOV_FILA = 4;            // primera fila de datos en MOVIMIENTOS
-const CPU_MAX_NUEVAS = 5;          // hojas nuevas por pasada
-const CPU_MAX_COPIAS = 15;         // hojas actualizadas por pasada
-
-function cpuHojas_(lista, clave) {
-  const props = PropertiesService.getScriptProperties();
-  let nuevas = 0, copias = 0;
-  for (const u of lista) {
-    if (!u.necesita_hoja || nuevas >= CPU_MAX_NUEVAS) continue;
-    nuevas++;
-    try { cpuCrearHoja_(u, clave, props); }
-    catch (e) { try { cpuRpc_('hoja_registrar', { p_clave: clave, p_user: u.id, p_id: '', p_url: null, p_estado: 'error', p_nota: 'No se pudo crear: ' + e.message }); } catch (_) {} }
-  }
-  for (const u of lista) {
-    if (!u.hoja_id || copias >= CPU_MAX_COPIAS) continue;
-    const k = 'CPU_H_' + u.id;
-    if (props.getProperty(k) === u.huella) continue;
-    copias++;
-    try {
-      const movs = cpuRpc_('hoja_movimientos', { p_clave: clave, p_user: u.id }) || [];
-      cpuEscribirHoja_(SpreadsheetApp.openById(u.hoja_id), u, movs);
-      props.setProperty(k, u.huella);
-    } catch (e) {
-      try { cpuRpc_('hoja_registrar', { p_clave: clave, p_user: u.id, p_id: u.hoja_id, p_url: u.hoja_url, p_estado: 'error', p_nota: 'No se pudo actualizar: ' + e.message }); } catch (_) {}
-    }
-  }
-}
-
-function cpuCrearHoja_(u, clave, props) {
-  const nombre = (u.nombre || u.correo || 'Usuario').trim();
-  const copia = DriveApp.getFileById(cpuPlantillaHoja_(props)).makeCopy('Caja Personal – ' + nombre, cpuCarpeta_(props));
-  let nota = null;
-  try { copia.addViewer(u.correo); }
-  catch (e) { nota = 'No se pudo compartir con ' + u.correo + ' (puede que ese correo no tenga cuenta de Google). Compártela a mano o pídele un Gmail.'; }
-  const id = copia.getId(), url = 'https://docs.google.com/spreadsheets/d/' + id + '/edit';
-  cpuEscribirHoja_(SpreadsheetApp.openById(id), u, cpuRpc_('hoja_movimientos', { p_clave: clave, p_user: u.id }) || []);
-  cpuRpc_('hoja_registrar', { p_clave: clave, p_user: u.id, p_id: id, p_url: url, p_estado: 'lista', p_nota: nota });
-  props.setProperty('CPU_H_' + u.id, u.huella);
-  u.hoja_id = id; u.hoja_url = url;
-}
-
-function cpuCarpeta_(props) {
-  const id = props.getProperty('CPU_CARPETA');
-  if (id) { try { return DriveApp.getFolderById(id); } catch (_) {} }
-  const f = DriveApp.createFolder('Caja Personal · Hojas de usuarios');
-  props.setProperty('CPU_CARPETA', f.getId());
-  return f;
-}
-
-/** Crea (una sola vez) la plantilla con RESUMEN y MOVIMIENTOS, con la marca de Caja Personal. */
-function cpuPlantillaHoja_(props) {
-  const id = props.getProperty('CPU_PLANTILLA');
-  if (id) { try { DriveApp.getFileById(id); return id; } catch (_) {} }
-  const ss = SpreadsheetApp.create('Caja Personal – Plantilla de hoja de datos');
-  DriveApp.getFileById(ss.getId()).moveTo(cpuCarpeta_(props));
-  const M = CPU_MARCA;
-  // MOVIMIENTOS
-  const mv = ss.getSheets()[0].setName('MOVIMIENTOS');
-  const n = CPU_MOV_COLS.length;
-  mv.getRange(1, 1, 1, n).merge().setValue('Tus movimientos').setFontFamily('Arial').setFontSize(15).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(M.indigo);
-  mv.getRange(2, 1, 1, n).merge().setValue('Se copian solos desde tu Caja Personal. Para registrar o corregir, usa la web o el atajo.').setFontFamily('Arial').setFontStyle('italic').setFontColor(M.gris).setBackground(M.fondo);
-  mv.getRange(3, 1, 1, n).setValues([CPU_MOV_COLS]).setFontFamily('Arial').setFontWeight('bold').setFontColor('#FFFFFF').setBackground(M.violeta).setWrap(true);
-  [95, 80, 150, 120, 220, 95, 110, 105, 85, 85, 125, 120, 60].forEach((w, i) => mv.setColumnWidth(i + 1, w));
-  mv.setFrozenRows(3); mv.setRowHeight(1, 38); mv.setRowHeight(3, 34);
-  mv.hideColumns(13);
-  // RESUMEN
-  const r = ss.insertSheet('RESUMEN', 0);
-  const G = "MOVIMIENTOS!$G$4:$G", F = "MOVIMIENTOS!$A$4:$A", C = "MOVIMIENTOS!$C$4:$C";
-  const ini = 'EOMONTH(TODAY(),-1)+1', fin = 'EOMONTH(TODAY(),0)';
-  r.getRange('A1:D1').merge().setValue('Caja Personal').setFontFamily('Arial').setFontSize(18).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(M.indigo);
-  r.getRange('A2:D2').merge().setValue('Tu plata, en orden.').setFontFamily('Arial').setFontColor(M.gris).setBackground(M.fondo);
-  r.getRange('A4:B4').setValues([['Este mes', '']]).setFontWeight('bold').setFontColor(M.violeta);
-  r.getRange('A5:A7').setValues([['Entró'], ['Salió'], ['Te queda']]);
-  r.getRange('B5').setFormula('=SUMIFS(' + G + ',' + G + ',">0",' + F + ',">="&' + ini + ',' + F + ',"<="&' + fin + ')');
-  r.getRange('B6').setFormula('=-SUMIFS(' + G + ',' + G + ',"<0",' + F + ',">="&' + ini + ',' + F + ',"<="&' + fin + ')');
-  r.getRange('B7').setFormula('=B5-B6');
-  r.getRange('A9:B9').setValues([['Desde que empezaste', '']]).setFontWeight('bold').setFontColor(M.violeta);
-  r.getRange('A10:A12').setValues([['Entró'], ['Salió'], ['Saldo']]);
-  r.getRange('B10').setFormula('=SUMIF(' + G + ',">0")');
-  r.getRange('B11').setFormula('=-SUMIF(' + G + ',"<0")');
-  r.getRange('B12').setFormula('=B10-B11');
-  r.getRange('A14:D14').setValues([['Últimos 12 meses', 'Entró', 'Salió', 'Te quedó']]).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(M.violeta);
-  const meses = [];
-  for (let i = 0; i < 12; i++) {
-    const m = 'EDATE(EOMONTH(TODAY(),-1)+1,-' + i + ')', mf = 'EOMONTH(' + m + ',0)';
-    meses.push(['=' + m,
-      '=SUMIFS(' + G + ',' + G + ',">0",' + F + ',">="&' + m + ',' + F + ',"<="&' + mf + ')',
-      '=-SUMIFS(' + G + ',' + G + ',"<0",' + F + ',">="&' + m + ',' + F + ',"<="&' + mf + ')',
-      '=B' + (15 + i) + '-C' + (15 + i)]);
-  }
-  r.getRange(15, 1, 12, 4).setFormulas(meses);
-  r.getRange(15, 1, 12, 1).setNumberFormat('mmmm yyyy');
-  r.getRange('F4').setValue('En qué gastaste este mes').setFontWeight('bold').setFontColor(M.violeta);
-  r.getRange('F5').setFormula('=IFERROR(QUERY({' + C + ',ARRAYFORMULA(-' + G + '),' + F + '},"select Col1, sum(Col2) where Col2 > 0 and Col3 >= date \'"&TEXT(' + ini + ',"yyyy-mm-dd")&"\' group by Col1 order by sum(Col2) desc label Col1 \'Categoría\', sum(Col2) \'Gastado (S/)\'",1),"Aún no hay gastos este mes")');
-  ['B5:B7', 'B10:B12', 'B15:D26', 'G5:G40'].forEach(a => r.getRange(a).setNumberFormat('"S/ "#,##0.00;"−S/ "#,##0.00'));
-  r.getRange('A1:H40').setFontFamily('Arial');
-  r.getRange('A7:B7').setFontWeight('bold'); r.getRange('A12:B12').setFontWeight('bold');
-  r.setColumnWidth(1, 190); [2, 3, 4].forEach(c => r.setColumnWidth(c, 110)); r.setColumnWidth(5, 30); r.setColumnWidth(6, 190); r.setColumnWidth(7, 120);
-  r.setRowHeight(1, 42);
-  SpreadsheetApp.flush();
-  props.setProperty('CPU_PLANTILLA', ss.getId());
-  return ss.getId();
-}
-
-function cpuEscribirHoja_(ss, u, movs) {
-  const r = ss.getSheetByName('RESUMEN'), mv = ss.getSheetByName('MOVIMIENTOS');
-  const nombre = (u.nombre || u.correo || '').trim();
-  if (r) r.getRange('A1').setValue('Caja Personal · ' + nombre);
-  if (r) r.getRange('A2').setValue('Tu plata, en orden. · ' + movs.length + ' movimientos · Actualizado ' + Utilities.formatDate(new Date(), 'America/Lima', 'dd/MM/yyyy HH:mm'));
-  if (!mv) return;
-  const n = CPU_MOV_COLS.length;
-  const filas = movs.map(m => {
-    const p = String(m.fecha || '').split('-').map(Number);
-    return [p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : '', m.tipo || '', m.categoria || '', m.subcategoria || '', m.descripcion || '',
-      Number(m.monto) || 0, Number(m.efecto) || 0, m.medio || '', m.estado || '', m.ambito || '', m.registrado ? new Date(m.registrado) : '', m.quien || '', m.id];
-  });
-  const viejas = Math.max(mv.getLastRow() - CPU_MOV_FILA + 1, 0);
-  if (filas.length) mv.getRange(CPU_MOV_FILA, 1, filas.length, n).setValues(filas);
-  if (viejas > filas.length) mv.getRange(CPU_MOV_FILA + filas.length, 1, viejas - filas.length, n).clearContent();
-  if (filas.length) {
-    mv.getRange(CPU_MOV_FILA, 1, filas.length, 1).setNumberFormat('dd/mm/yyyy');
-    mv.getRange(CPU_MOV_FILA, 6, filas.length, 2).setNumberFormat('"S/ "#,##0.00;"−S/ "#,##0.00');
-    mv.getRange(CPU_MOV_FILA, 11, filas.length, 1).setNumberFormat('dd/mm/yyyy hh:mm');
-  }
-}

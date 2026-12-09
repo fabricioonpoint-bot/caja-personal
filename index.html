@@ -357,6 +357,26 @@ main{min-width:0;padding-block:32px 48px;padding-left:max(32px,env(safe-area-ins
 #p-hero .val.in{color:var(--in-text)} #p-hero .val.out{color:var(--out)}
 #p-hero .note{color:var(--muted);opacity:1}
 .recent-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.apr-avance{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);font-size:14px}
+.apr-avance .barra{flex:1 1 180px;height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.apr-avance .barra i{display:block;height:100%;background:var(--grad-btn);border-radius:6px}
+.apr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.apr{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:var(--shadow)}
+.apr-vid{position:relative;aspect-ratio:16/9;background:var(--grad);color:#fff;display:grid;place-items:center;text-align:center;padding:14px}
+.apr-vid .n{position:absolute;top:12px;left:14px;font:700 12px var(--display);opacity:.8;letter-spacing:.04em}
+.apr-vid .dur{position:absolute;bottom:12px;right:14px;font-size:12px;font-weight:700;background:rgb(0 0 0/.28);padding:3px 8px;border-radius:999px}
+.apr-vid .play{width:56px;height:56px;border-radius:50%;background:rgb(255 255 255/.16);border:1.5px solid rgb(255 255 255/.4);display:grid;place-items:center}
+.apr-vid .play svg{width:24px;height:24px;margin-left:3px;fill:#fff}
+.apr-vid .pronto{font-size:12.5px;font-weight:700;margin-top:8px;opacity:.85}
+a.apr-vid{text-decoration:none}
+a.apr-vid:hover .play{background:rgb(255 255 255/.28)}
+.apr-c{padding:16px 18px 18px;display:grid;gap:10px;align-content:start}
+.apr-c h3{font-size:17px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.apr-c .hecho{font-size:11.5px;font-weight:700;color:var(--in-text);background:var(--in-soft);padding:3px 8px;border-radius:999px;white-space:nowrap;font-family:var(--body)}
+.apr-c ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.apr-c .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+@media (max-width:820px){.apr-grid{grid-template-columns:1fr}}
+
 .rep-cab{display:flex;justify-content:space-between;gap:16px;align-items:start}
 .rep-ic{width:48px;height:56px;flex:none}
 .rep-ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end}
@@ -755,6 +775,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       <button data-view="movimientos"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>Movimientos</button>
       <button data-view="taxi" id="nav-taxi" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 16h16M5.5 16l1.6-5.2A2 2 0 019 9.4h6a2 2 0 011.9 1.4l1.6 5.2"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>Conductor</button>
       <button data-view="obras" id="nav-obras" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-9l7-5 7 5v9"/><path d="M10 20v-5h4v5"/></svg>Obras</button>
+      <button data-view="aprende" id="nav-aprende"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/><path d="M8 21h8"/></svg>Aprende</button>
       <button data-view="atajo" hidden><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Atajo iPhone</button>
       <button data-view="compartir" id="nav-compartir"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="7" r="2.5"/><path d="M2.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M14.5 13.2c.7-.4 1.6-.6 2.5-.6 2.3 0 4.1 1.3 4.6 3.9"/></svg>Compartir</button>
       <button type="button" id="nav-cuentas" hidden onclick="location.href='comando/index.html'"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/></svg>Comando</button>
@@ -1085,6 +1106,14 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
     </section>
 
     <!-- ATAJO IPHONE -->
+    <section id="v-aprende" hidden style="display:grid;gap:18px">
+      <div class="top">
+        <div><h2>Aprende</h2><div class="sub">Videos cortos para usar tu caja paso a paso. Cada uno tiene un botón para probarlo al momento.</div></div>
+      </div>
+      <div class="apr-avance" id="apr-avance"></div>
+      <div class="apr-grid" id="apr-grid"></div>
+    </section>
+
     <section id="v-atajo" hidden style="display:grid;gap:18px">
       <div class="top">
         <div><h2>Atajo de iPhone</h2><div class="sub">Registra un gasto o ingreso en segundos, sin abrir la web: desde la pantalla de inicio, con Siri o tocando la parte de atrás del teléfono</div></div>
@@ -1795,8 +1824,8 @@ $("#logout").onclick = logout; $("#logout-m").onclick = logout;
 function go(v){
   state.view = v;
   $$(".side nav button").forEach(b=> b.dataset.view===v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
-  ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir"].forEach(x=> $("#v-"+x).hidden = v!==x);
-  $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras") ? "hidden" : "");
+  ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = v!==x);
+  $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras"||v==="aprende") ? "hidden" : "");
   renderAcct(); render(); window.scrollTo(0,0);
 }
 $$(".side nav button[data-view]").forEach(b=> b.onclick = () => go(b.dataset.view));
@@ -1812,11 +1841,11 @@ const sum = arr => arr.reduce((a,m)=>a+m.monto,0);
 function render(){
   if((state.view==="taxi" && !modsActivos().includes("taxista")) || (state.view==="obras" && !modsActivos().includes("obra"))) state.view = "resumen";
   $("#nav-taxi").hidden = !modsActivos().includes("taxista"); $("#nav-obras").hidden = !modsActivos().includes("obra");
-  ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
+  ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
   $$(".side nav button").forEach(b=> b.dataset.view===state.view ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if(state.view==="taxi") return renderTaxi();
   if(state.view==="obras") return renderObras();
-  if(state.view==="resumen") renderResumen(); else if(state.view==="movimientos") renderMovs(); else if(state.view==="cuentas") renderCuentas(); else if(state.view==="compartir") renderCompartir(); else renderAtajo();
+  if(state.view==="resumen") renderResumen(); else if(state.view==="movimientos") renderMovs(); else if(state.view==="cuentas") renderCuentas(); else if(state.view==="compartir") renderCompartir(); else if(state.view==="aprende") renderAprende(); else renderAtajo();
 }
 
 /* ---------- Atajo de iPhone ---------- */
@@ -3471,6 +3500,50 @@ $("#dlg-uso-ok").onclick = async () => {
 };
 
 
+
+
+/* ---------- Aprende: tutoriales en video ---------- */
+// Cuando un video esté publicado, pega su enlace (YouTube, TikTok o Drive) en "video".
+const TUTORIALES = [
+  { id:"T00", t:"Así funciona Caja Personal", dur:"1 min", video:"", pasos:["Mira tu caja general y el detalle por mes","Anota un gasto y un ingreso","Revisa tus movimientos"], accion:"resumen", btn:"Ir al resumen" },
+  { id:"T01", t:"Anota un ingreso y un gasto", dur:"1 min", video:"", pasos:["Toca + Nuevo movimiento","Elige ingreso o gasto, monto y categoría","Guarda, o Guardar y otro para seguir anotando"], accion:"nuevo", btn:"Anotar ahora" },
+  { id:"T02", t:"Registra tu hoja por foto", dur:"1 min", video:"", pasos:["Toca Por foto","Toma la foto de tu cuaderno, hoja o recibo","Revisa lo que se leyó y guarda todo de una vez"], accion:"foto", btn:"Probar con una foto" },
+  { id:"T03", t:"Lee tu Resumen", dur:"1 min", video:"", pasos:["Arriba: tu caja de todos los meses y si este mes sale más o menos","Abajo: elige un mes en Por periodo","Gastos y entradas por categoría"], accion:"resumen", btn:"Ver mi resumen" },
+  { id:"T04", t:"Busca, corrige y elimina", dur:"1 min", video:"", pasos:["Entra a Movimientos y filtra o busca","Toca un movimiento para editarlo","Para borrar, confirma escribiendo el monto"], accion:"movimientos", btn:"Ir a movimientos" },
+  { id:"T05", t:"Tu hoja de cálculo personal", dur:"1 min", video:"", pasos:["Abre Mi perfil → Tu hoja de cálculo personal","Crea tu clave y abre una hoja nueva en tu Drive","Pega la fórmula en A1: se llena sola"], accion:"perfil", btn:"Abrir mi perfil" },
+  { id:"T06", t:"Tu reporte en PDF y compartir tu cuenta", dur:"1 min", video:"", pasos:["En Compartir, elige el mes","Descarga o envía el PDF por WhatsApp","Da acceso a un familiar si quieres"], accion:"compartir", btn:"Ir a compartir" },
+  { id:"T07", t:"Anota desde tu iPhone con el atajo", dur:"3 min", video:"", pasos:["Genera tu clave personal","Arma el atajo Gastos e Ingresos","Úsalo con Siri o desde la pantalla de inicio"], accion:"atajo", btn:"Ver la guía del atajo", avanzado:true },
+  { id:"T08", t:"Conductor: tu jornada y tu meta", dur:"1 min", video:"", pasos:["Registra la jornada por app, km y horas","Mira tu utilidad por hora y por km","Sigue tu meta en el calendario"], accion:"taxi", btn:"Ir a Conductor", plan:"taxista" },
+  { id:"T09", t:"Obras: presupuesto, cobros y PDF", dur:"2 min", video:"", pasos:["Crea la obra y su presupuesto por metrado","Anota cobros y gastos","Descarga el PDF para tu cliente"], accion:"obras", btn:"Ir a Obras", plan:"obra" }
+];
+const vistos = () => { try{ return JSON.parse(localStorage.getItem("cp-aprende") || "[]"); }catch(e){ return []; } };
+function marcarVisto(id){ try{ const v = new Set(vistos()); v.add(id); localStorage.setItem("cp-aprende", JSON.stringify([...v])); }catch(e){} }
+function renderAprende(){
+  const mods = modsActivos(), lista = TUTORIALES.filter(x => !x.plan || mods.includes(x.plan)), v = vistos();
+  const hechos = lista.filter(x => v.includes(x.id)).length;
+  $("#apr-avance").innerHTML = `<b>${hechos} de ${lista.length} vistos</b><span class="barra"><i style="width:${lista.length ? hechos/lista.length*100 : 0}%"></i></span><span class="meta">Empieza por el primero: cada uno toma un minuto.</span>`;
+  const play = `<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>`;
+  $("#apr-grid").innerHTML = lista.map((x, i) => {
+    const vid = x.video
+      ? `<a class="apr-vid" href="${esc(x.video)}" target="_blank" rel="noopener" data-visto="${x.id}" aria-label="Ver el video: ${esc(x.t)}"><span class="n">${String(i+1).padStart(2,"0")}</span>${play}<span class="dur">${esc(x.dur)}</span></a>`
+      : `<div class="apr-vid"><span class="n">${String(i+1).padStart(2,"0")}</span><div>${play}<div class="pronto">Video muy pronto</div></div><span class="dur">${esc(x.dur)}</span></div>`;
+    return `<article class="apr">${vid}<div class="apr-c"><h3>${esc(x.t)}${v.includes(x.id) ? '<span class="hecho">Visto</span>' : ""}</h3>
+      <ol>${x.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+      <div class="acc"><button type="button" class="btn small" data-apr="${x.accion}" data-id="${x.id}">${esc(x.btn)}</button>
+      ${v.includes(x.id) ? "" : `<button type="button" class="btn small ghost" data-visto="${x.id}">Marcar como visto</button>`}</div></div></article>`;
+  }).join("");
+}
+document.addEventListener("click", e => {
+  const vb = e.target.closest("[data-visto]");
+  if(vb){ marcarVisto(vb.dataset.visto); if(vb.tagName === "BUTTON") renderAprende(); else setTimeout(renderAprende, 300); return; }
+  const b = e.target.closest("[data-apr]"); if(!b) return;
+  marcarVisto(b.dataset.id);
+  const a = b.dataset.apr;
+  if(a === "nuevo"){ go("resumen"); openNew(); }
+  else if(a === "foto"){ go("resumen"); abrirFoto(); }
+  else if(a === "perfil"){ abrirPerfil(); }
+  else go(a);
+});
 
 /* ---------- Reporte en PDF (Compartir) ---------- */
 // Se arma en el navegador con jsPDF: los datos no salen del teléfono o la computadora.
