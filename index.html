@@ -348,6 +348,13 @@ main{min-width:0;padding-block:32px 48px;padding-left:max(32px,env(safe-area-ins
 .tend-up{color:#FDA4AF}.tend-down{color:#6EE7B7}
 .periodo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:4px}
 .periodo-bar h3{font-size:20px}
+.mnav{display:inline-flex;align-items:center;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;white-space:nowrap}
+.mnav b{font-size:13px;font-weight:700;min-width:112px;text-align:center;padding:0 4px}
+.mnav button{border:0;background:var(--surface);color:var(--fg);width:32px;height:32px;border-radius:9px;font-size:18px;line-height:1;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 2px rgb(22 19 43/.08)}
+.mnav button:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.mnav button:not(:disabled):hover{color:var(--accent)}
+#p-hero .main .mnav-wrap{display:block;margin-bottom:10px}
+.pm-meta{margin:-6px 0 0;font-size:13px}
 .periodo-bar select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:700;font-size:15px}
 .periodo-bar .sub{color:var(--muted);font-size:14px}
 #p-hero{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -462,6 +469,8 @@ td.r,th.r{text-align:right}
 .fijo:last-child{border-bottom:0}
 .fijo .meta{grid-column:1/-1}
 .fijo.vencido .desc{color:var(--out)}
+.tag-fijo{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;vertical-align:1px}
+.fijo-q .chip-btn.no[aria-pressed="true"]{background:var(--surface-2);color:var(--fg);border-color:var(--fg)}
 .fijos-av{display:flex;align-items:center;gap:10px;font-size:13px;margin:2px 0 4px}
 .fijos-av .barra{flex:1;height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden}
 .fijos-av .barra i{display:block;height:100%;background:var(--in);border-radius:6px}
@@ -856,47 +865,51 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
         </div>
       </div>
       <div class="periodo-bar">
-        <h3>Por periodo</h3>
-        <label class="sr" for="r-mes">Periodo</label><select id="r-mes"></select>
-        <span class="sub" id="r-sub"></span>
+        <h3>Mes a mes</h3>
+        <span class="sub">Cada cuadro tiene sus flechas ‹ › para pasar de mes.</span>
+        <button type="button" class="link" id="pm-hoy" hidden>Volver todos a este mes</button>
       </div>
       <div class="hero" id="p-hero">
-        <div class="main"><div class="label" id="k-saldo-label">Saldo disponible (a cuenta)</div><div class="big" id="k-saldo">S/ 0.00</div><div class="note" id="k-saldo-note"></div></div>
+        <div class="main"><span class="mnav-wrap" data-nav="caja"></span><div class="label" id="k-saldo-label">Saldo disponible (a cuenta)</div><div class="big" id="k-saldo">S/ 0.00</div><div class="note" id="k-saldo-note"></div></div>
         <div class="kpi"><div class="label" id="k-in-label">Entradas</div><div class="val in" id="k-in"></div></div>
         <div class="kpi"><div class="label" id="k-out-label">Salidas</div><div class="val out" id="k-out"></div></div>
         <div class="kpi real"><div class="label" id="k-real-label">Gasto real</div><div class="val" id="k-real"></div><div class="note" id="k-real-note">Sin transferencias ni efectivo para ti</div></div>
       </div>
       <div id="sync-band" class="sync-band" hidden></div>
       <div class="panel" id="cg-panel" hidden>
-        <div class="panel-head"><h3>Tu caja por actividad</h3><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="meta" id="cg-sync"></span><button class="btn small ghost" id="mis-act" type="button">Mis actividades</button></span></div>
+        <div class="panel-head"><h3>Tu caja por actividad</h3><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="mnav-wrap" data-nav="act"></span><button class="btn small ghost" id="mis-act" type="button">Mis actividades</button></span></div>
         <div class="mods" id="mods"></div>
         <div class="cg-rows" id="cg-rows"></div>
         <p class="meta" style="margin:0;font-size:13px" id="cg-nota">Caja personal = resultado de cada actividad (ingresos − gastos; en ventas, la utilidad) + otros ingresos − gastos personales. Los abonos a tarjetas, las cuotas de deuda y los préstamos recibidos se registran, pero no suman ni restan.</p>
       </div>
       <div class="grid2" id="cg-extra" hidden>
         <div class="panel" id="pres-panel">
-          <div class="panel-head"><h3>Presupuesto personal</h3><span class="ph-acc"><span class="meta" id="pres-meta"></span><button class="btn small ghost edit-cfg" type="button" id="pres-edit">Editar</button></span></div>
+          <div class="panel-head"><h3>Presupuesto personal</h3><span class="ph-acc"><span class="mnav-wrap" data-nav="pres"></span><button class="btn small ghost edit-cfg" type="button" id="pres-edit">Editar</button></span></div>
+          <p class="meta pm-meta" id="pres-meta"></p>
           <div class="pres" id="pres-rows"></div>
           <p class="meta" style="margin:0;font-size:12.5px">Verde hasta 80 %, amarillo hasta 100 %, rojo si te pasas. Toca <b>Editar</b> para poner tus límites del mes.</p>
         </div>
         <div class="panel" id="fijos-panel">
-          <div class="panel-head"><h3>Pagos fijos</h3><span class="ph-acc"><span class="meta" id="fijos-meta"></span><button class="btn small ghost edit-cfg" type="button" id="fijos-edit">Editar</button></span></div>
+          <div class="panel-head"><h3>Pagos fijos</h3><span class="ph-acc"><span class="mnav-wrap" data-nav="fijos"></span><button class="btn small ghost edit-cfg" type="button" id="fijos-edit">Editar</button></span></div>
+          <span id="fijos-meta" hidden></span>
           <div id="fijos-rows"></div>
           <p class="meta" style="margin:0;font-size:12.5px">Toca <b>Pagar</b> para registrarlo y queda marcado como pagado en el mes. Con <b>Editar</b> agregas o cambias tus pagos fijos.</p>
         </div>
       </div>
       <div class="grid2">
         <div class="panel">
-          <div class="panel-head"><h3 id="cat-title">Gastos por categoría</h3><span class="meta" id="cat-total"></span></div>
+          <div class="panel-head"><h3 id="cat-title">Gastos por categoría</h3><span class="mnav-wrap" data-nav="gastos"></span></div>
+          <p class="meta pm-meta">Total: <b id="cat-total"></b></p>
           <div class="cats" id="cats-out"></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3 id="in-title">Entradas por categoría</h3><span class="meta" id="in-total"></span></div>
+          <div class="panel-head"><h3 id="in-title">Entradas por categoría</h3><span class="mnav-wrap" data-nav="entradas"></span></div>
+          <p class="meta pm-meta">Total: <b id="in-total"></b></p>
           <div class="cats" id="cats-in"></div>
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><h3 id="rec-title">Movimientos del periodo</h3><button class="link" data-goto="movimientos">Ver todos</button></div>
+        <div class="panel-head"><h3 id="rec-title">Movimientos del mes</h3><span class="ph-acc"><span class="mnav-wrap" data-nav="movs"></span><button class="link" data-goto="movimientos">Ver todos</button></span></div>
         <div id="recent" class="recent-grid"></div>
       </div>
     </section>
@@ -1902,6 +1915,7 @@ function fillMesSelect(sel, val){
 const sum = arr => arr.reduce((a,m)=>a+m.monto,0);
 
 function render(){
+  cacheFijo.ok = false;
   if((state.view==="taxi" && !modsActivos().includes("taxista")) || (state.view==="obras" && !modsActivos().includes("obra"))) state.view = "resumen";
   $("#nav-taxi").hidden = !modsActivos().includes("taxista"); $("#nav-obras").hidden = !modsActivos().includes("obra");
   ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
@@ -1968,7 +1982,7 @@ function catBars(list, tipo){
 
 /* ---------- Caja por actividad ---------- */
 const fila = (k, v, cls) => `<div><span>${k}</span><span class="${cls||""}">${v}</span></div>`;
-function modCard(k, list){
+function modCard(k, list, ym){
   const M = MODS[k], L = list.filter(m=>modDe(m)===k), res = sumE(L);
   const ing = sumE(L.filter(m=>efecto(m)>0 && mov(m)!=="Venta")), gas = -sumE(L.filter(m=>efecto(m)<0));
   let filas = "", extra = "";
@@ -1990,7 +2004,7 @@ function modCard(k, list){
       fila("Utilidad", `${fmt(util)}${venta?` · ${(util/venta*100).toFixed(0)} %`:""}`, util<0?"out":"in") +
       (gNeg ? fila("Gastos del negocio", fmt(-gNeg), "out") : "");
   } else if(k==="personal"){
-    const p = presupuestoMes(state.rMes==="todo" ? today().slice(0,7) : state.rMes);
+    const p = presupuestoMes(ym || mesBase());
     filas = fila("Otros ingresos", fmt(ing), "in") + fila("Gastos personales", fmt(-gas), "out") +
       (p && p.limite ? fila(`Presupuesto ${p.mesTxt}`, `${Math.round(p.total/p.limite*100)} % usado`, p.total>p.limite?"out":"") : "");
   } else {
@@ -2034,21 +2048,21 @@ function presupuestoMes(ym){
 const EST_TXT = { bien:["Bien","in"], limite:["Al límite","warn"], exc:["Excedido","out"], sin:["Definir límite","off"], vacio:["Sin gasto","off"] };
 const puedeEditarCfg = () => state.demo || !state.cuenta || state.cuenta.propia;
 const puedeRegistrar = () => state.demo || !state.cuenta || state.cuenta.propia || state.cuenta.registrar;
-const mesDelPanel = () => state.rMes==="todo" ? today().slice(0,7) : state.rMes;
+const mesDelPanel = () => mesCard("fijos");
 function renderPresupuesto(){
-  const ym = mesDelPanel(), p = presupuestoMes(ym), edit = puedeEditarCfg();
+  const ym = mesCard("pres"), p = presupuestoMes(ym), edit = puedeEditarCfg();
   $("#pres-edit").hidden = !edit;
   if(!p){
     $("#pres-panel").hidden = !edit; if(!edit) return;
     $("#cg-extra").dataset.hay = "1";
-    $("#pres-meta").textContent = mesLabel(ym);
+    $("#pres-meta").textContent = "";
     $("#pres-edit").textContent = "Crear";
     $("#pres-rows").innerHTML = `<div class="msg">Aún no tienes presupuesto. Ponle un límite a lo que más gastas (comida, servicios, salidas) y aquí verás si vas bien.</div>`;
     return;
   }
   $("#pres-panel").hidden = false; $("#pres-edit").textContent = "Editar";
   $("#cg-extra").dataset.hay = "1";
-  $("#pres-meta").textContent = p.limite ? `${mesLabel(ym)} · ${fmt(p.total)} de ${fmt(p.limite)} · ${Math.round(p.total/p.limite*100)} %` : mesLabel(ym);
+  $("#pres-meta").textContent = p.limite ? `Gastado ${fmt(p.total)} de ${fmt(p.limite)} · ${Math.round(p.total/p.limite*100)} %` : "";
   if(!p.filas.some(f=>f.limite!=null)){
     $("#pres-rows").innerHTML = `<div class="msg">Aún no hay límites para ${mesLabel(ym).toLowerCase()}.${edit ? " Toca <b>Editar</b> para ponerlos." : ""}</div>` +
       (p.total ? `<p class="meta" style="margin:0">Gastado hasta hoy: ${fmt(p.total)}.</p>` : "");
@@ -2070,6 +2084,18 @@ const fijosActivos = () => ((state.config && state.config.fijos) || []).filter(f
 const sinTilde = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const NO_CLAVE = ["otra","otro","pago","cuota","recibo","servicio","de","la","el"];
 const clavesFijo = f => String(f.servicio||"").split(/[\/,+]| y /).map(t => sinTilde(t).trim().split(/\s+/)[0]).filter(k => k && k.length >= 3 && !NO_CLAVE.includes(k));
+// Qué pago fijo es cada gasto (vinculado o reconocido por nombre). Se recalcula solo si cambian los datos.
+let cacheFijo = { ok:false, map:new Map() };
+function fijoDeMov(m){
+  const F = fijosActivos(); if(!F.length || efecto(m) >= 0) return null;
+  if(!cacheFijo.ok){
+    const map = new Map();
+    [...new Set(state.movs.map(x=>x.fecha.slice(0,7)))].forEach(ym => F.forEach(f => pagosDe(f, ym).forEach(x => { if(!map.has(x.id)) map.set(x.id, { f, detectado: !!x._detectado }); })));
+    cacheFijo = { ok:true, map };
+  }
+  return cacheFijo.map.get(m.id) || null;
+}
+const tagFijo = m => { const r = fijoDeMov(m); return r ? ` <span class="tag-fijo" title="${r.detectado ? "Reconocido por su nombre: ábrelo y confírmalo o corrígelo" : "Vinculado a este pago fijo"}">${r.detectado ? "¿" : ""}Pago fijo · ${esc(r.f.servicio)}${r.detectado ? "?" : ""}</span>` : ""; };
 function pagosDe(f, ym){
   const gastos = state.movs.filter(m=>m.fecha.startsWith(ym) && efecto(m)<0);
   const ligados = gastos.filter(m=>m.extra && m.extra["ID recurrente"]===f.id);
@@ -2143,51 +2169,62 @@ function renderSync(){
   el.className = "sync-band " + cls; el.innerHTML = `<span class="dot"></span><span>${txt}</span>`; el.hidden = false;
 }
 
+/* Cada cuadro del Resumen tiene su propio mes (flechas ‹ ›) */
+state.pm = state.pm || {};
+const ymHoy = () => today().slice(0,7);
+const mesBase = () => /^\d{4}-\d{2}$/.test(state.rMes||"") ? state.rMes : ymHoy();
+const mesCard = k => state.pm[k] || mesBase();
+function sumarMes(ym, n){ let [y, m] = ym.split("-").map(Number); m += n; while(m > 12){ m -= 12; y++; } while(m < 1){ m += 12; y--; } return `${y}-${String(m).padStart(2,"0")}`; }
+function rangoMeses(){ const ms = mesesDisponibles(), hoy = ymHoy(); return { min: ms.length ? ms[ms.length-1] : hoy, max: ms.length && ms[0] > hoy ? ms[0] : hoy }; }
+function pintarNavs(){
+  const r = rangoMeses();
+  $$("#v-resumen [data-nav]").forEach(w => { const k = w.dataset.nav, ym = mesCard(k);
+    w.innerHTML = `<span class="mnav"><button type="button" data-mnav="-1" data-card="${k}" aria-label="Mes anterior" ${ym <= r.min ? "disabled" : ""}>‹</button><b>${mesLabel(ym)}</b><button type="button" data-mnav="1" data-card="${k}" aria-label="Mes siguiente" ${ym >= r.max ? "disabled" : ""}>›</button></span>`; });
+  $("#pm-hoy").hidden = !Object.keys(state.pm).some(k => state.pm[k] !== mesBase());
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-mnav]"); if(!b || b.disabled) return;
+  const k = b.dataset.card; state.pm[k] = sumarMes(mesCard(k), +b.dataset.mnav); renderResumen();
+});
+$("#pm-hoy").onclick = () => { state.pm = {}; renderResumen(); };
+const movsMes = ym => state.movs.filter(m=>m.fecha.startsWith(ym));
 function renderResumen(){
-  fillMesSelect($("#r-mes"), state.rMes); state.rMes = $("#r-mes").value;
-  const list = state.rMes==="todo" ? state.movs : state.movs.filter(m=>m.fecha.startsWith(state.rMes));
-  // Entradas y salidas según su efecto en la caja (en cuentas simples: ingreso suma, gasto resta)
-  const cg = state.cg;
-  const ins = list.filter(m=>efecto(m)>0).map(m=>({...m, monto:efecto(m)})), outs = list.filter(m=>efecto(m)<0).map(m=>({...m, monto:-efecto(m)}));
-  const tin=sum(ins), tout=sum(outs), propia=sum(outs.filter(m=>PROPIA.includes(m.categoria)));
-  const saldoTotal = sumE(state.movs);
-  $("#k-saldo").textContent = fmt(state.rMes==="todo" ? saldoTotal : tin-tout);
-  $("#k-saldo-label").textContent = cg ? (state.rMes==="todo" ? "Caja personal acumulada" : "Caja personal del mes") : "Saldo disponible (a cuenta)";
-  $("#k-saldo-note").textContent = state.rMes==="todo" ? `${state.movs.length} movimientos registrados` : `${cg?"Caja":"Saldo"} de ${mesLabel(state.rMes).toLowerCase()} · acumulado total ${fmt(saldoTotal)}`;
-  $("#k-in").textContent = fmt(tin); $("#k-out").textContent = fmt(tout);
-  $("#k-in-label").textContent = cg ? "Entra a la caja" : "Entradas"; $("#k-out-label").textContent = cg ? "Sale de la caja" : "Salidas";
-  $("#r-sub").textContent = state.rMes==="todo" ? "Todo el historial" : `${list.length} movimientos`;
+  cacheFijo.ok = false;
+  const cg = state.cg, saldoTotal = sumE(state.movs);
+  const partes = l => { const ins = l.filter(m=>efecto(m)>0).map(m=>({...m, monto:efecto(m)})), outs = l.filter(m=>efecto(m)<0).map(m=>({...m, monto:-efecto(m)})); return { ins, outs, tin:sum(ins), tout:sum(outs) }; };
   renderGeneral();
+  // Caja del mes
+  { const ym = mesCard("caja"), L = movsMes(ym), { outs, tin, tout } = partes(L), propia = sum(outs.filter(m=>PROPIA.includes(m.categoria)));
+    $("#k-saldo").textContent = fmt(tin-tout);
+    $("#k-saldo-label").textContent = cg ? "Caja personal del mes" : "Saldo del mes";
+    $("#k-saldo-note").textContent = `${L.length} movimientos · acumulado total ${fmt(saldoTotal)}`;
+    $("#k-in").textContent = fmt(tin); $("#k-out").textContent = fmt(tout);
+    $("#k-in-label").textContent = cg ? "Entra a la caja" : "Entradas"; $("#k-out-label").textContent = cg ? "Sale de la caja" : "Salidas";
+    if(cg){ const fuera = L.filter(m=>efecto(m)===0 && !m.es_prueba && VALIDOS.includes(m.estado));
+      $("#k-real-label").textContent = "Fuera de la caja"; $("#k-real").textContent = fmt(sum(fuera)); $("#k-real-note").textContent = "Tarjetas, deudas y préstamos"; }
+    else { $("#k-real-label").textContent = "Gasto real"; $("#k-real").textContent = fmt(tout-propia); $("#k-real-note").textContent = "Sin transferencias ni efectivo para ti"; } }
   $("#cg-panel").hidden = !cg;
   $("#uso-band").hidden = !USOS_ABIERTOS || !!(state.demo || !state.cuenta || !state.cuenta.propia || state.plantillas.length);
   $("#mis-act").hidden = !state.demo && !USOS_ABIERTOS && !tieneTrabajo();
-  if(cg){
-    const fuera = list.filter(m=>efecto(m)===0 && !m.es_prueba && VALIDOS.includes(m.estado));
-    $("#k-real-label").textContent = "Fuera de la caja"; $("#k-real").textContent = fmt(sum(fuera));
-    $("#k-real-note").textContent = "Tarjetas, deudas y préstamos";
-    delete $("#cg-extra").dataset.hay;
-    const mods = modsActivos();
-    $("#mods").innerHTML = mods.map(k=>modCard(k, list)).join("");
-    $("#cg-rows").innerHTML = `<div class="total" title="${mods.map(k=>MODS[k].nombre).join(" + ")}"><span>${state.rMes==="todo"?"Caja personal acumulada":"Caja personal del mes"}</span><span class="num ${tin-tout<0?"out":"in"}">${fmt(tin-tout)}</span></div>`;
-    $("#cg-sync").textContent = state.rMes==="todo" ? "Todo el historial" : mesLabel(state.rMes);
-    const pers = outs.filter(m=>modDe(m)==="personal");
-    $("#cat-title").textContent = "Gastos personales por categoría"; $("#in-title").textContent = "Entradas por categoría";
-    $("#cats-out").innerHTML = catBars(pers,"Gasto"); $("#cat-total").textContent = fmt(sum(pers));
-  } else {
-    $("#k-real-label").textContent = "Gasto real"; $("#k-real").textContent = fmt(tout-propia);
-    $("#k-real-note").textContent = "Sin transferencias ni efectivo para ti";
-    $("#cat-title").textContent = "Gastos por categoría"; $("#in-title").textContent = "Entradas por categoría";
-    $("#cats-out").innerHTML = catBars(outs,"Gasto"); $("#cat-total").textContent = fmt(tout);
-  }
-  $("#cats-in").innerHTML = catBars(ins,"Ingreso"); $("#in-total").textContent = fmt(tin);
+  // Caja por actividad
+  if(cg){ const ym = mesCard("act"), L = movsMes(ym), { tin, tout } = partes(L), mods = modsActivos();
+    $("#mods").innerHTML = mods.map(k=>modCard(k, L, ym)).join("");
+    $("#cg-rows").innerHTML = `<div class="total" title="${mods.map(k=>MODS[k].nombre).join(" + ")}"><span>Caja personal del mes</span><span class="num ${tin-tout<0?"out":"in"}">${fmt(tin-tout)}</span></div>`; }
+  // Gastos y entradas por categoría
+  { const { outs } = partes(movsMes(mesCard("gastos"))), lista = cg ? outs.filter(m=>modDe(m)==="personal") : outs;
+    $("#cat-title").textContent = cg ? "Gastos personales por categoría" : "Gastos por categoría";
+    $("#cats-out").innerHTML = catBars(lista,"Gasto"); $("#cat-total").textContent = fmt(sum(lista)); }
+  { const { ins, tin } = partes(movsMes(mesCard("entradas")));
+    $("#cats-in").innerHTML = catBars(ins,"Ingreso"); $("#in-total").textContent = fmt(tin); }
   delete $("#cg-extra").dataset.hay;
   renderPresupuesto(); renderFijos();
   $("#cg-extra").hidden = !$("#cg-extra").dataset.hay;
   renderSync();
-
-  const rec = list.slice(0,10);
-  $("#rec-title").textContent = state.rMes==="todo" ? "Últimos movimientos" : "Movimientos de " + mesLabel(state.rMes).toLowerCase();
-  $("#recent").innerHTML = rec.length ? rec.map(m=>`<div class="m-item" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="desc">${esc(m.descripcion||m.categoria)}</span><span class="num ${clase(m)}" style="text-align:right">${sign(m)}${fmt(m.monto)}</span><span class="meta">${fDate(m.fecha)} · ${esc(m.categoria)}${state.cg&&m.ambito?" · "+esc(m.ambito):""}</span></div>`).join("") : `<div class="empty">Registra tu primer movimiento con el botón +</div>`;
+  // Movimientos del mes
+  { const ym = mesCard("movs"), L = movsMes(ym), rec = L.slice(0,10);
+    $("#rec-title").textContent = `Movimientos del mes${L.length > 10 ? ` · 10 de ${L.length}` : ""}`;
+    $("#recent").innerHTML = rec.length ? rec.map(m=>`<div class="m-item" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="desc">${esc(m.descripcion||m.categoria)}</span><span class="num ${clase(m)}" style="text-align:right">${sign(m)}${fmt(m.monto)}</span><span class="meta">${fDate(m.fecha)} · ${esc(m.categoria)}${state.cg&&m.ambito?" · "+esc(m.ambito):""}${tagFijo(m)}</span></div>`).join("") : `<div class="empty">No hay movimientos en ${mesLabel(ym).toLowerCase()}.</div>`; }
+  pintarNavs();
 }
 
 /* Caja general: todos los meses, sin importar el periodo elegido */
@@ -2243,7 +2280,7 @@ function aviso(m){
 function renderMovs(){
   const f = state.f, cg = state.cg;
   const tipos = cg ? CG.movs.filter(t=>state.movs.some(m=>mov(m)===t)) : ["Ingreso","Gasto"];
-  $("#f-tipo").innerHTML = '<option value="">Todos los tipos</option>' + tipos.map(t=>`<option>${esc(t)}</option>`).join("");
+  $("#f-tipo").innerHTML = '<option value="">Todos los tipos</option>' + tipos.map(t=>`<option>${esc(t)}</option>`).join("") + (fijosActivos().length ? '<option value="__fijo">Solo pagos fijos</option>' : "");
   $("#f-amb").hidden = !cg;
   $("#f-amb").innerHTML = '<option value="">Todos los ámbitos</option>' + [...new Set(state.movs.map(m=>m.ambito).filter(Boolean))].map(a=>`<option>${esc(a)}</option>`).join("");
   $("#f-amb").value = f.amb; $("#th-persona").textContent = cg ? "Ámbito" : "Persona";
@@ -2253,14 +2290,14 @@ function renderMovs(){
   $("#f-cat").value = f.cat; $("#f-tipo").value = f.tipo;
   fillMesSelect($("#f-mes"), f.mes); f.mes = $("#f-mes").value;
   const q = f.q.toLowerCase();
-  const list = state.movs.filter(m=> (!f.tipo||mov(m)===f.tipo) && (!f.amb||m.ambito===f.amb) && (!f.cat||m.categoria===f.cat) && (f.mes==="todo"||m.fecha.startsWith(f.mes)) && (!q || `${m.descripcion} ${m.persona} ${m.subcategoria} ${m.categoria} ${m.ref_hoja||""} ${(m.extra&&m.extra.Nota)||""}`.toLowerCase().includes(q)));
+  const list = state.movs.filter(m=> (!f.tipo||(f.tipo==="__fijo" ? !!fijoDeMov(m) : mov(m)===f.tipo)) && (!f.amb||m.ambito===f.amb) && (!f.cat||m.categoria===f.cat) && (f.mes==="todo"||m.fecha.startsWith(f.mes)) && (!q || `${m.descripcion} ${m.persona} ${m.subcategoria} ${m.categoria} ${m.ref_hoja||""} ${(m.extra&&m.extra.Nota)||""}`.toLowerCase().includes(q)));
   const tin=sumE(list.filter(m=>efecto(m)>0)), tout=-sumE(list.filter(m=>efecto(m)<0));
   $("#f-totals").innerHTML = `<span>${list.length} movimientos</span><span>${cg?"Entra a la caja":"Entradas"} <b class="num in">${fmt(tin)}</b></span><span>${cg?"Sale de la caja":"Salidas"} <b class="num out">${fmt(tout)}</b></span><span>Neto <b class="num">${fmt(tin-tout)}</b></span>`;
   $("#t-body").innerHTML = list.length ? list.map(m=>`<tr>
     <td class="num" style="white-space:nowrap">${fDate(m.fecha)}</td>
     <td><span class="chip ${clase(m)==="fuera"?"off":clase(m)}">${esc(mov(m))}</span></td>
     <td>${esc(m.categoria)}${m.subcategoria?`<div class="meta">${esc(m.subcategoria)}</div>`:""}</td>
-    <td class="desc">${esc(m.descripcion)}${aviso(m)}${mov(m)==="Venta"?`<div class="meta">Utilidad ${fmt(m.monto-(Number(m.costo)||0)-(Number(m.envio)||0))}</div>`:""}</td>
+    <td class="desc">${esc(m.descripcion)}${aviso(m)}${tagFijo(m)}${mov(m)==="Venta"?`<div class="meta">Utilidad ${fmt(m.monto-(Number(m.costo)||0)-(Number(m.envio)||0))}</div>`:""}</td>
     <td>${esc(cg ? m.ambito : m.persona)}</td><td>${esc(m.medio)}</td>
     <td>${registro(m)}</td>
     <td class="r num ${clase(m)}" style="white-space:nowrap">${sign(m)}${fmt(m.monto)}</td>
@@ -2268,11 +2305,10 @@ function renderMovs(){
   $("#m-list").innerHTML = list.length ? list.map(m=>`<div class="m-item">
     <span class="desc">${esc(m.descripcion||m.categoria)}${m.origen==="atajo"?` <span class="chip">atajo</span>`:""}</span>
     <span class="num ${clase(m)}">${sign(m)}${fmt(m.monto)}</span>
-    <span class="meta">${fDate(m.fecha)} · ${cg?esc(mov(m))+" · ":""}${esc(m.categoria)}${m.subcategoria?" · "+esc(m.subcategoria):""}${m.persona?" · "+esc(m.persona):""}${cg&&m.ambito?" · "+esc(m.ambito):""}${aviso(m)}</span>
+    <span class="meta">${fDate(m.fecha)} · ${cg?esc(mov(m))+" · ":""}${esc(m.categoria)}${m.subcategoria?" · "+esc(m.subcategoria):""}${m.persona?" · "+esc(m.persona):""}${cg&&m.ambito?" · "+esc(m.ambito):""}${aviso(m)}${tagFijo(m)}</span>
     <span class="meta" style="grid-column:1/-1">Registró: ${registro(m)}</span>
     <button class="del" data-ver="${m.id}" style="justify-self:end">Detalle</button></div>`).join("") : `<div class="empty">No hay movimientos con estos filtros</div>`;
 }
-$("#r-mes").onchange = e => { state.rMes = e.target.value; renderResumen(); };
 $("#f-tipo").onchange = e => { state.f.tipo = e.target.value; renderMovs(); };
 $("#f-amb").onchange = e => { state.f.amb = e.target.value; renderMovs(); };
 $("#f-cat").onchange = e => { state.f.cat = e.target.value; renderMovs(); };
@@ -2321,7 +2357,7 @@ $("#det-del-btn").onclick = async () => {
 /* ---------- Nuevo movimiento / editar ---------- */
 // Cuentas simples: Ingreso/Gasto + categoría. Cuentas de control general: tipo → actividad → monto → categoría
 // con botones (lo más usado primero) y el resto en "Más detalles". "Guardar y otro" deja tipo, actividad y fecha.
-let tipoSel = "Gasto", editMov = null, qTipo = "Gasto", fijoSel = null;
+let tipoSel = "Gasto", editMov = null, qTipo = "Gasto", fijoSel = null, fijoNo = false;
 const opts = (lista, vacio) => (vacio?'<option value="">—</option>':'') + lista.map(c=>`<option>${esc(c)}</option>`).join("");
 const conValor = (sel, v) => { if(v && ![...sel.options].some(o=>o.value===v)) sel.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); sel.value = v || ""; };
 const MAS_MOVS = ["Pago tarjeta","Pago deuda","Préstamo recibido","Ahorro","Compra mercadería","Cambio USD"];
@@ -2531,7 +2567,8 @@ $("#m-amb").onchange = () => { $("#m-cat").dataset.v = ""; limpiarMulti(); refre
 ["#m-monto","#m-costo","#m-envio"].forEach(id=>$(id).addEventListener("input", utilVenta));
 
 function openForm(m){
-  editMov = m || null; fijoSel = null;
+  editMov = m || null; fijoSel = null; fijoNo = false;
+  if(m && m.extra && m.extra["ID recurrente"]){ if(m.extra["ID recurrente"]==="ninguno") fijoNo = true; else fijoSel = fijosActivos().find(f=>f.id===m.extra["ID recurrente"]) || null; }
   limpiarMulti();
   const cg = state.cg;
   $("#mov-form").reset(); $("#mov-msg").hidden = true;
@@ -2609,12 +2646,20 @@ async function guardarMov(otro){
     if(mv==="Venta") pon("Unidades", num("#m-und") ?? (editMov ? null : 1));
     if(mv==="Ingreso" && datos.ambito==="Auto"){ pon("Km recorridos", num("#m-km")); pon("Horas", num("#m-horas")); }
     if(!editMov){ extra.Origen = "Caja Personal · web"; extra["Precisión fecha"] = "Día"; datos.necesidad = "No aplica"; }
-    if(!editMov && fijoSel && mv==="Gasto"){ extra["ID recurrente"] = fijoSel.id; datos.tipo_gasto = "Fijo"; }
+    if(mv==="Gasto"){
+      if(fijoSel){ extra["ID recurrente"] = fijoSel.id; datos.tipo_gasto = "Fijo"; }
+      else if(fijoNo) extra["ID recurrente"] = "ninguno";
+      else if(editMov && "ID recurrente" in extra) delete extra["ID recurrente"];
+    }
     datos.extra = extra;
   } else {
     if(!(monto>0)){ err("Escribe un monto mayor que 0."); return; }
     datos = { ...datos, tipo:tipoSel, persona:$("#m-persona").value.trim()||null };
-    if(!editMov && fijoSel && tipoSel==="Gasto") datos.extra = { "ID recurrente": fijoSel.id };
+    if(tipoSel==="Gasto" && (fijoSel || fijoNo || (editMov && editMov.extra && editMov.extra["ID recurrente"]))){
+      const ex = { ...((editMov && editMov.extra) || {}) };
+      if(fijoSel) ex["ID recurrente"] = fijoSel.id; else if(fijoNo) ex["ID recurrente"] = "ninguno"; else delete ex["ID recurrente"];
+      datos.extra = ex;
+    }
   }
   const btns = [$("#m-save"), $("#m-otro")]; btns.forEach(b=>b.disabled=true);
   try{
@@ -3633,13 +3678,15 @@ $("#dlg-uso-ok").onclick = async () => {
 function pintarFijoQ(){
   const wrap = $("#q-fijo-wrap"); if(!wrap) return;
   const F = fijosActivos(), gasto = state.cg ? $("#m-mov").value==="Gasto" : tipoSel==="Gasto";
-  wrap.hidden = !!editMov || !gasto || !F.length;
+  wrap.hidden = !gasto || !F.length;
   if(wrap.hidden) return;
   const ym = ($("#m-fecha").value || today()).slice(0,7);
-  $("#q-fijo").innerHTML = F.map(f => { const pag = pagosDe(f, ym).length > 0;
-    return `<button type="button" class="chip-btn" data-fijo="${esc(f.id)}" aria-pressed="${fijoSel && fijoSel.id===f.id}">${pag ? "✓ " : ""}${esc(f.servicio)}</button>`; }).join("");
-}
-function aplicarFijo(f){
+  const rec = editMov && !fijoSel && !fijoNo ? fijoDeMov(editMov) : null;   // reconocido por nombre, aún sin confirmar
+  $("#q-fijo").innerHTML = F.map(f => { const pag = pagosDe(f, ym).some(x => !editMov || x.id !== editMov.id);
+      const on = (fijoSel && fijoSel.id===f.id) || (rec && rec.f.id===f.id);
+      return `<button type="button" class="chip-btn" data-fijo="${esc(f.id)}" aria-pressed="${!!on}">${pag ? "✓ " : ""}${esc(f.servicio)}${rec && rec.f.id===f.id ? " (reconocido)" : ""}</button>`; }).join("")
+    + (editMov ? `<button type="button" class="chip-btn no" data-fijo-no aria-pressed="${fijoNo}">No es pago fijo</button>` : "");
+}function aplicarFijo(f){
   fijoSel = f;
   if(state.cg){
     const c = (state.catsFull||[]).find(x=>x.nombre===f.categoria && x.tipo==="Gasto");
@@ -3654,9 +3701,12 @@ function aplicarFijo(f){
   resumenMas && resumenMas(); pintarFijoQ();
 }
 $("#q-fijo").addEventListener("click", e => {
+  if(e.target.closest("[data-fijo-no]")){ fijoNo = !fijoNo; if(fijoNo) fijoSel = null; pintarFijoQ(); return; }
   const b = e.target.closest("[data-fijo]"); if(!b) return;
   const f = fijosActivos().find(x=>x.id===b.dataset.fijo); if(!f) return;
+  fijoNo = false;
   if(fijoSel && fijoSel.id===f.id){ fijoSel = null; pintarFijoQ(); return; }
+  if(editMov){ fijoSel = f; pintarFijoQ(); return; }   // al corregir solo se vincula, no se cambian montos
   aplicarFijo(f);
 });
 document.addEventListener("click", e => {
@@ -3733,7 +3783,7 @@ $("#fijos-ok").onclick = async () => {
 /* ---------- Presupuesto: editar límites y grupos ---------- */
 let presEd = null;
 function abrirPres(){
-  const ym = mesDelPanel(), [y, mm] = ym.split("-").map(Number), p = (state.config && state.config.presupuesto) || {};
+  const ym = mesCard("pres"), [y, mm] = ym.split("-").map(Number), p = (state.config && state.config.presupuesto) || {};
   let grupos = (p.grupos || []).map(g => ({ orig: g.grupo, grupo: g.grupo, limite: limiteDe(p, g.grupo, y, mm) }));
   const mapa = { ...(p.mapa || {}) };
   if(!grupos.length){
