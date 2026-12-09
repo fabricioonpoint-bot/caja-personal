@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comando de la caja</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="icon" type="image/svg+xml" href="../isotipo-color.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: sala de control tranquila y seria; el dueño revisa cuentas, no dinero.
+   IDEA: el tablero de un administrador de edificio: quién vive, en qué piso, si su llave funciona; nunca qué guarda en su casa.
+   PICTURE: banda índigo con los conteos grandes y la fila "esperan un plan"; debajo, la lista de cuentas como un registro.
+   COLOUR and TYPE: índigo de la marca como banda, blanco para el registro, violeta de acento, verde solo para "activa". Sora + Plus Jakarta Sans.
+   LAYOUT: banda arriba, herramientas a la derecha en pantallas anchas; en el teléfono todo en una columna y cada cuenta como tarjeta. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F4F3FA,#0E0C1A);--surface:light-dark(#fff,#17142A);--surface-2:light-dark(#F0EEF8,#211D38);--line:light-dark(#E4E1F0,#2D2848);
+  --fg:light-dark(#16132B,#EDEBFA);--muted:light-dark(#6B6785,#A29DC0);--accent:light-dark(#7C3AED,#A78BFA);--accent-soft:light-dark(#EFE7FE,#2A2150);
+  --in:light-dark(#047857,#34D399);--in-soft:light-dark(#DDF6EC,#123328);--out:light-dark(#BE123C,#FB7185);--out-soft:light-dark(#FDE4EA,#3A1622);--pend:light-dark(#B45309,#FBBF24);--pend-soft:light-dark(#FEF3C7,#3A2A0C);
+  --band:linear-gradient(135deg,#1E1B4B 0%,#3B1A78 55%,#0F5F5C 130%);--btn:linear-gradient(135deg,#7C3AED 0%,#5B21B6 60%,#0F766E 140%);
+  --display:"Sora","Segoe UI",system-ui,sans-serif;--body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;font-weight:700;background:var(--btn);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:var(--surface-2);color:var(--fg)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:13.5px;border-radius:10px}
+.btn.warn{background:var(--out-soft);color:var(--out)}
+.link{background:none;border:0;padding:0;color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.field{display:grid;gap:6px}.field label{font-size:13px;font-weight:700}
+.field input,.field select{width:100%;padding:11px 13px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.msg{font-size:14px;padding:10px 13px;border-radius:12px;background:var(--surface-2)}.msg.err{background:var(--out-soft);color:var(--out)}.msg.ok{background:var(--in-soft);color:var(--in)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-2);white-space:nowrap}
+.chip.in{background:var(--in-soft);color:var(--in)}.chip.out{background:var(--out-soft);color:var(--out)}.chip.pend{background:var(--pend-soft);color:var(--pend)}.chip.ac{background:var(--accent-soft);color:var(--accent)}
+.meta{color:var(--muted);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#entrar{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--band)}
+.e-card{width:100%;max-width:400px;background:var(--surface);border-radius:22px;padding:28px;display:grid;gap:16px;box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700}
+.marca img{width:34px;height:30px}
+.e-card h1{font-size:26px}
+</style>
+<section id="entrar" hidden>
+  <form class="e-card" id="e-form" novalidate>
+    <div class="marca"><img src="../isotipo-color.svg" alt="" width="34" height="30"><span>Caja Personal</span></div>
+    <div><h1>Comando de la caja</h1><p class="meta" style="margin:6px 0 0">Entrada solo para el administrador. Usa la misma cuenta de Caja Personal.</p></div>
+    <div class="field"><label for="e-correo">Correo</label><input id="e-correo" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="e-pass">Contraseña</label><input id="e-pass" type="password" autocomplete="current-password" required></div>
+    <div class="msg err" id="e-msg" role="alert" hidden></div>
+    <button class="btn" id="e-ok" type="submit">Entrar al Comando</button>
+    <p class="meta" style="margin:0;text-align:center"><a class="link" href="../index.html">Volver a Caja Personal</a> · <button class="link" type="button" id="e-demo">Ver con datos de ejemplo</button></p>
+  </form>
+</section>
+
+<style>
+.banda{background:var(--band);color:#fff;padding:20px max(4vw,16px) 26px}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto 22px}
+.barra .marca img{filter:brightness(0) invert(1)}
+.barra nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.barra .btn.ghost{background:rgb(255 255 255/.12);color:#fff}
+.who{font-size:13.5px;opacity:.8}
+.titulo{max-width:1240px;margin:0 auto;display:grid;gap:6px}
+.titulo h1{font-size:clamp(28px,4vw,42px)}
+.titulo p{margin:0;opacity:.82;max-width:62ch}
+.priv-b{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.18);padding:6px 12px;border-radius:999px;justify-self:start;margin-top:6px}
+.kpis{max-width:1240px;margin:22px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);border-radius:16px;padding:14px 16px;text-align:left;color:#fff;display:grid;gap:2px}
+button.kpi:hover{background:rgb(255 255 255/.14)}
+.kpi[aria-pressed=true]{background:rgb(255 255 255/.2);box-shadow:inset 0 0 0 2px rgb(255 255 255/.5)}
+.kpi b{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);line-height:1}
+.kpi span{font-size:13px;opacity:.85}
+.esperan{max-width:1240px;margin:12px auto 0;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.esperan>p{margin:0;align-self:center;font-weight:700;font-size:14px;max-width:16ch}
+.plan-e{display:flex;align-items:center;gap:12px;background:rgb(255 255 255/.06);border:1px dashed rgb(255 255 255/.28);border-radius:14px;padding:10px 14px;color:#fff;text-align:left}
+.plan-e svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.9}
+.plan-e b{font-family:var(--display);font-size:22px}
+.plan-e span{font-size:13px;opacity:.85;display:block}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.esperan{grid-template-columns:repeat(3,minmax(0,1fr))}.esperan>p{grid-column:1/-1;max-width:none}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.esperan{grid-template-columns:1fr}}
+</style>
+<div id="app" hidden>
+<header class="banda">
+  <div class="barra">
+    <div class="marca"><img src="../isotipo-color.svg" alt="" width="34" height="30"><span>Caja Personal · Comando</span></div>
+    <nav><span class="who" id="who"></span><a class="btn ghost sm" href="../index.html" id="a-caja" style="text-decoration:none;display:inline-flex;align-items:center">Ir a mi caja</a><button class="btn ghost sm" id="salir" type="button">Salir</button></nav>
+  </div>
+  <div class="titulo">
+    <h1 id="t-resumen">Cuentas de Caja Personal</h1>
+    <p>Aquí manejas las cuentas: quién se registró, su plan y si está activa.</p>
+    <span class="priv-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Los montos, saldos y movimientos de cada persona son privados y no aparecen aquí.</span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="esperan" id="esperan"></div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filtros h2{font-size:20px}
+.buscar{flex:1 1 220px;max-width:320px;padding:10px 13px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.fila{cursor:pointer}tr.fila:hover td{background:var(--surface-2)}
+td:first-child{min-width:230px}
+.p-nom{font-weight:700;display:block}.p-cor{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.nowrap{white-space:nowrap}
+.vacio{text-align:center;color:var(--muted);padding:28px 10px}
+.tarjetas{display:none;gap:10px}
+.tarjeta{display:grid;gap:6px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.tarjeta .fila1{display:flex;justify-content:space-between;gap:10px;align-items:start}
+@media(max-width:700px){.tabla{display:none}.tarjetas{display:grid}}
+aside{display:grid;gap:16px}
+aside h3{font-size:16px;margin-bottom:6px}
+aside p{margin:0 0 10px}
+.copy{display:grid;gap:6px;margin-top:10px}
+.copy code{font-size:12.5px;background:var(--surface-2);padding:8px 10px;border-radius:10px;overflow-wrap:anywhere}
+</style>
+<main>
+  <section class="panel" aria-labelledby="h-cuentas">
+    <div class="filtros">
+      <h2 id="h-cuentas">Cuentas <span class="meta" id="n-vistas"></span></h2>
+      <input class="buscar" id="buscar" type="search" placeholder="Buscar por nombre, correo o celular" aria-label="Buscar cuentas">
+      <button class="btn sm" id="nueva" type="button">+ Nueva cuenta</button>
+    </div>
+    <div class="tabla"><table>
+      <thead><tr><th>Persona</th><th>Celular</th><th>Plan</th><th>Registro</th><th>Último ingreso</th><th>Estado</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table></div>
+    <div class="tarjetas" id="tarjetas"></div>
+  </section>
+  <aside>
+    <div class="panel">
+      <h3>Hoja Registro de cuentas</h3>
+      <p class="meta">Tu hoja de Google con nombre, edad, celular, correo y plan de cada persona. Sin montos ni contraseñas.</p>
+      <button class="btn ghost sm" id="reg-gen" type="button">Generar clave de la hoja</button>
+      <div id="reg-clave"></div>
+    </div>
+    <div class="panel">
+      <h3>Tu hoja de control general</h3>
+      <p class="meta">Clave para tu propia hoja en doble vía. Solo funciona con tu cuenta.</p>
+      <button class="btn ghost sm" id="mi-gen" type="button">Generar mi clave de hoja</button>
+      <div id="mi-clave"></div>
+    </div>
+    <div class="panel">
+      <h3>Qué puedes ver y hacer</h3>
+      <ul class="meta" style="margin:0;padding-left:18px;display:grid;gap:4px">
+        <li>Datos de cada cuenta, su plan, si está activa y cuándo entró.</li>
+        <li>Crear cuentas: la persona recibe un correo y elige su contraseña.</li>
+        <li>Enviar el enlace para cambiar la contraseña.</li>
+        <li>Suspender o reactivar una cuenta y activar planes.</li>
+        <li>No puedes ver montos, movimientos, hojas ni contraseñas.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+</div>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--surface);color:var(--fg);box-shadow:0 30px 70px -20px rgb(0 0 0/.5)}
+dialog::backdrop{background:rgb(15 12 30/.55)}
+.dlg{display:grid;gap:14px;padding:22px}
+.dlg h3{font-size:21px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0}
+.datos dt{color:var(--muted)}.datos dd{margin:0;overflow-wrap:anywhere}
+.planes{display:grid;gap:8px}
+.plan-t{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:600;font-size:14px}
+.plan-t .meta{font-weight:500}
+.acc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+</style>
+<dialog id="d-cuenta" aria-labelledby="dc-t"><div class="dlg" id="dc"></div></dialog>
+<dialog id="d-nueva" aria-labelledby="dn-t">
+  <form class="dlg" id="n-form" novalidate>
+    <div><h3 id="dn-t">Nueva cuenta</h3><p class="meta" style="margin:4px 0 0">La persona recibe un correo para elegir su propia contraseña. Tú nunca la ves.</p></div>
+    <div class="row2"><div class="field"><label for="n-nom">Nombres</label><input id="n-nom" maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="n-ape">Apellidos</label><input id="n-ape" maxlength="60" autocomplete="off"></div></div>
+    <div class="row2"><div class="field"><label for="n-cor">Correo</label><input id="n-cor" type="email" autocomplete="off"></div>
+      <div class="field"><label for="n-tel">Celular</label><input id="n-tel" type="tel" inputmode="tel" maxlength="20" autocomplete="off"></div></div>
+    <fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px"><legend class="meta" style="margin-bottom:4px">Planes de trabajo (Personal va siempre)</legend>
+      <label class="check"><input type="checkbox" name="n-plan" value="taxista"> Taxista</label>
+      <label class="check"><input type="checkbox" name="n-plan" value="obra"> Maestro de obra</label>
+      <label class="check"><input type="checkbox" name="n-plan" value="vendedor"> Vendedor</label></fieldset>
+    <div class="msg" id="n-msg" role="status" hidden></div>
+    <div class="acc"><button class="btn ghost" type="button" id="n-no">Cancelar</button><button class="btn" type="submit" id="n-ok">Crear y enviar correo</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1E1B4B;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:50;max-width:calc(100vw - 32px)"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SUPABASE_URL = "https://uzukftcciyvvyukplqrp.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6dWtmdGNjaXl2dnl1a3BscXJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4NDc2NDMsImV4cCI6MjEwOTQyMzY0M30.0taUv7gNulC9KeYek0w31012HIG4T8gBZ4RSIrlPIQI";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PLANES = { taxista:{ n:"Taxista", i:'<path d="M4 16h16M5.5 16l1.6-5.2A2 2 0 019 9.4h6a2 2 0 011.9 1.4l1.6 5.2"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/>' },
+  obra:{ n:"Maestro de obra", i:'<path d="M3 20h18M5 20v-9l7-5 7 5v9"/><path d="M10 20v-5h4v5"/>' },
+  vendedor:{ n:"Vendedor", i:'<path d="M9 4l3 2 3-2 4 3-2 3-2-1v11H9V9L7 10 5 7z"/>' } };
+const DIA = 864e5;
+let sb = null; try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
+const st = { cuentas:[], yo:null, demo:false, filtro:"todas", q:"" };
+
+function toast(t){ const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200); }
+const fFecha = iso => iso ? new Date(iso).toLocaleDateString("es-PE",{ timeZone:"America/Lima", day:"2-digit", month:"short", year:"numeric" }) : "—";
+const hace = iso => { if(!iso) return "Nunca"; const d = Math.floor((Date.now() - new Date(iso)) / DIA); return d <= 0 ? "Hoy" : d === 1 ? "Ayer" : d < 30 ? `Hace ${d} días` : fFecha(iso); };
+function estado(c){
+  if(c.suspendida) return { k:"suspendida", t:"Suspendida", cls:"out" };
+  if(!c.confirmado) return { k:"sinconfirmar", t:"Sin confirmar correo", cls:"pend" };
+  const ult = Math.max(+new Date(c.ultimo_ingreso || 0), +new Date(c.ultima_actividad || 0));
+  return Date.now() - ult < 30*DIA ? { k:"activa", t:"Activa", cls:"in" } : { k:"inactiva", t:"Sin uso este mes", cls:"" };
+}
+const planChips = c => ["Personal", ...(c.usos || []).filter(u => PLANES[u]).map(u => PLANES[u].n)].map(n => `<span class="chip ${n==="Personal"?"":"ac"}">${esc(n)}</span>`).join(" ");
+
+async function api(accion, datos = {}){
+  if(st.demo) throw new Error("En el ejemplo no se guardan cambios.");
+  const { data, error } = await sb.functions.invoke("admin", { body:{ accion, ...datos } });
+  if(error){ let m = error.message; try{ const j = await error.context.json(); m = j.error || m; }catch(_){} throw new Error(/fetch|network|load failed/i.test(m) ? "No se pudo conectar con el servidor." : m); }
+  if(data && data.error) throw new Error(data.error);
+  return data;
+}
+
+function pintar(){
+  const cs = st.cuentas, est = cs.map(estado);
+  const nuevas = cs.filter(c => Date.now() - new Date(c.registro) < 30*DIA).length;
+  const cuenta = k => est.filter(e => e.k === k).length;
+  const K = [["todas", cs.length, "Cuentas"], ["nuevas", nuevas, "Nuevas en 30 días"], ["activa", cuenta("activa"), "Activas este mes"], ["sinconfirmar", cuenta("sinconfirmar"), "Sin confirmar correo"], ["suspendida", cuenta("suspendida"), "Suspendidas"]];
+  $("#kpis").innerHTML = K.map(([k, n, t]) => `<button class="kpi" type="button" data-f="${k}" aria-pressed="${st.filtro===k}"><b>${n}</b><span>${t}</span></button>`).join("");
+  $("#esperan").innerHTML = `<p>Esperan un plan de trabajo</p>` + Object.entries(PLANES).map(([k, p]) => {
+    const n = cs.filter(c => (c.interes || []).includes(k) && !(c.usos || []).includes(k)).length;
+    return `<button class="plan-e" type="button" data-f="int-${k}" aria-pressed="${st.filtro==="int-"+k}"><svg viewBox="0 0 24 24">${p.i}</svg><span><b>${n}</b> <span>${p.n} · pidieron aviso</span></span></button>`;
+  }).join("");
+  $("#t-resumen").textContent = cs.length ? `${cs.length} ${cs.length===1?"cuenta":"cuentas"}, ${cuenta("activa")} activas este mes` : "Todavía no hay cuentas";
+  const q = st.q.toLowerCase();
+  const vis = cs.filter((c, i) => {
+    const f = st.filtro, e = est[i];
+    if(f === "nuevas" && !(Date.now() - new Date(c.registro) < 30*DIA)) return false;
+    if(["activa","sinconfirmar","suspendida"].includes(f) && e.k !== f) return false;
+    if(f.startsWith("int-") && !(c.interes || []).includes(f.slice(4))) return false;
+    return !q || [c.nombre, c.correo, c.telefono].some(v => String(v || "").toLowerCase().includes(q));
+  });
+  $("#n-vistas").textContent = vis.length === cs.length ? "" : `· ${vis.length} de ${cs.length}`;
+  const fila = c => { const e = estado(c); return `<tr class="fila" data-id="${esc(c.id)}" tabindex="0">
+    <td><span class="p-nom">${esc(c.nombre || "Sin nombre")}${c.admin ? ' <span class="chip">admin</span>' : ""}</span><span class="p-cor">${esc(c.correo)}</span></td>
+    <td class="nowrap">${esc(c.telefono || "—")}</td><td>${planChips(c)}</td>
+    <td class="nowrap">${fFecha(c.registro)}</td><td class="nowrap">${hace(c.ultimo_ingreso)}</td><td><span class="chip ${e.cls}">${e.t}</span></td></tr>`; };
+  $("#filas").innerHTML = vis.length ? vis.map(fila).join("") : `<tr><td colspan="6" class="vacio">No hay cuentas con ese filtro.</td></tr>`;
+  $("#tarjetas").innerHTML = vis.length ? vis.map(c => { const e = estado(c); return `<button class="tarjeta" type="button" data-id="${esc(c.id)}">
+    <span class="fila1"><span><span class="p-nom">${esc(c.nombre || "Sin nombre")}</span><span class="p-cor">${esc(c.correo)}</span></span><span class="chip ${e.cls}">${e.t}</span></span>
+    <span>${planChips(c)}</span><span class="meta">Registro ${fFecha(c.registro)} · último ingreso ${hace(c.ultimo_ingreso).toLowerCase()}</span></button>`; }).join("") : `<div class="vacio">No hay cuentas con ese filtro.</div>`;
+}
+
+function abrirCuenta(id){
+  const c = st.cuentas.find(x => x.id === id); if(!c) return;
+  const e = estado(c), propio = c.id === st.yo;
+  $("#dc").innerHTML = `<div><h3 id="dc-t">${esc(c.nombre || "Sin nombre")}</h3><p class="meta" style="margin:4px 0 0"><span class="chip ${e.cls}">${e.t}</span> ${c.admin ? '<span class="chip">admin</span>' : ""}</p></div>
+    <dl class="datos">
+      <dt>Correo</dt><dd>${esc(c.correo)}</dd><dt>Celular</dt><dd>${esc(c.telefono || "—")}</dd>
+      <dt>Nacimiento</dt><dd>${c.fecha_nacimiento ? esc(fFecha(c.fecha_nacimiento + "T12:00:00")) + (c.edad ? ` · ${c.edad} años` : "") : (c.edad ? `${c.edad} años` : "—")}</dd>
+      <dt>Registro</dt><dd>${fFecha(c.registro)} · ${c.origen === "web" ? "se registró en la web" : "creada por el administrador"}</dd>
+      <dt>Último ingreso</dt><dd>${hace(c.ultimo_ingreso)}</dd><dt>Última actividad</dt><dd>${hace(c.ultima_actividad)}</dd>
+      <dt>Atajo iPhone</dt><dd>${c.atajo ? "Activado" : "No"}</dd><dt>Hoja personal</dt><dd>${c.hoja ? "La armó en su Drive" : "No"}</dd>
+      <dt>Datos</dt><dd>${c.acepta_datos ? "Aceptó el aviso de privacidad" : "Sin aceptación registrada"}</dd>
+    </dl>
+    <div class="planes"><span class="meta">Planes (Personal va siempre)</span>${Object.entries(PLANES).map(([k, p]) => {
+      const on = (c.usos || []).includes(k), pide = (c.interes || []).includes(k);
+      return `<div class="plan-t"><span>${p.n}${pide && !on ? ' <span class="chip pend">pidió aviso</span>' : ""}</span><button class="btn sm ${on ? "ghost" : ""}" type="button" data-plan="${k}" data-on="${on}">${on ? "Quitar" : "Activar"}</button></div>`; }).join("")}</div>
+    <div class="msg" id="dc-msg" role="status" hidden></div>
+    <div class="acc">
+      <button class="btn ghost sm" type="button" data-acc="enlace">Enviar enlace de contraseña</button>
+      ${propio || c.admin ? "" : `<button class="btn sm ${c.suspendida ? "" : "warn"}" type="button" data-acc="suspender">${c.suspendida ? "Reactivar cuenta" : "Suspender cuenta"}</button>`}
+      <button class="btn sm" type="button" data-acc="cerrar">Listo</button>
+    </div>`;
+  const msg = (t, err) => { const m = $("#dc-msg"); m.textContent = t; m.className = "msg " + (err ? "err" : "ok"); m.hidden = false; };
+  $("#dc").onclick = async ev => {
+    const b = ev.target.closest("button"); if(!b) return;
+    if(b.dataset.acc === "cerrar"){ $("#d-cuenta").close(); return; }
+    if(b.dataset.acc === "suspender" && b.dataset.ok !== "1"){ b.dataset.ok = "1"; b.textContent = c.suspendida ? "Toca otra vez para reactivar" : "Toca otra vez: no podrá entrar"; return; }
+    b.disabled = true;
+    try{
+      if(b.dataset.acc === "enlace"){ const r = await api("enlace_password", { user_id:c.id }); msg(`Listo: le enviamos a ${r.correo} el enlace para elegir su contraseña.`); }
+      else if(b.dataset.acc === "suspender"){ await api("suspender", { user_id:c.id, suspender:!c.suspendida }); c.suspendida = !c.suspendida; toast(c.suspendida ? "Cuenta suspendida" : "Cuenta reactivada"); pintar(); abrirCuenta(c.id); }
+      else if(b.dataset.plan){ const on = b.dataset.on === "true"; await api("plan", { user_id:c.id, plan:b.dataset.plan, activar:!on });
+        c.usos = on ? c.usos.filter(u => u !== b.dataset.plan) : [...(c.usos || []), b.dataset.plan]; toast(on ? "Plan quitado (sus datos se quedan)" : "Plan activado"); pintar(); abrirCuenta(c.id); }
+    } catch(err){ msg(err.message, true); }
+    finally{ b.disabled = false; }
+  };
+  if(!$("#d-cuenta").open) $("#d-cuenta").showModal();
+}
+
+async function cargar(){
+  try{ const r = await api("listar"); st.cuentas = r.cuentas || []; st.yo = r.yo; pintar(); }
+  catch(err){ $("#filas").innerHTML = `<tr><td colspan="6" class="vacio">${esc(err.message)}</td></tr>`; $("#tarjetas").innerHTML = `<div class="vacio">${esc(err.message)}</div>`; }
+}
+async function mostrarApp(user){
+  $("#entrar").hidden = true; $("#app").hidden = false;
+  $("#who").textContent = st.demo ? "Ejemplo · datos inventados" : user.email;
+  if(st.demo){ st.cuentas = demo(); st.yo = "d1"; pintar(); } else await cargar();
+}
+function mostrarEntrar(t){ $("#app").hidden = true; $("#entrar").hidden = false; if(t){ $("#e-msg").textContent = t; $("#e-msg").hidden = false; } }
+async function revisar(user){
+  if(!user){ mostrarEntrar(); return; }
+  try{ const { data } = await sb.rpc("es_admin"); if(data !== true){ await sb.auth.signOut(); mostrarEntrar("Esta cuenta no es de administrador. El Comando de la caja es solo para el administrador."); return; } }
+  catch(e){ mostrarEntrar("No se pudo comprobar tu cuenta. Inténtalo de nuevo."); return; }
+  mostrarApp(user);
+}
+
+$("#e-form").addEventListener("submit", async e => {
+  e.preventDefault(); $("#e-msg").hidden = true;
+  if(!sb){ mostrarEntrar("No se pudo cargar la conexión. Recarga la página."); return; }
+  const b = $("#e-ok"); b.disabled = true;
+  try{ const { data, error } = await sb.auth.signInWithPassword({ email:$("#e-correo").value.trim(), password:$("#e-pass").value }); if(error) throw error; await revisar(data.user); }
+  catch(err){ const m = err.message || ""; mostrarEntrar(/Invalid login/i.test(m) ? "Correo o contraseña incorrectos." : /fetch|network|load failed/i.test(m) ? "Aquí no se puede conectar con el servidor. Prueba con los datos de ejemplo." : m); }
+  finally{ b.disabled = false; }
+});
+$("#e-demo").onclick = () => { st.demo = true; mostrarApp(null); };
+$("#salir").onclick = async () => { if(!st.demo && sb) await sb.auth.signOut(); st.demo = false; st.cuentas = []; mostrarEntrar(); };
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"); if(f){ st.filtro = st.filtro === f.dataset.f ? "todas" : f.dataset.f; pintar(); return; }
+  const r = e.target.closest("[data-id]"); if(r) abrirCuenta(r.dataset.id);
+});
+$("#filas").addEventListener("keydown", e => { const r = e.target.closest("tr[data-id]"); if(r && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); abrirCuenta(r.dataset.id); } });
+$("#buscar").addEventListener("input", e => { st.q = e.target.value.trim(); pintar(); });
+
+$("#nueva").onclick = () => { $("#n-form").reset(); $("#n-msg").hidden = true; $("#d-nueva").showModal(); $("#n-nom").focus(); };
+$("#n-no").onclick = () => $("#d-nueva").close();
+$("#n-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = (t, err) => { const m = $("#n-msg"); m.textContent = t; m.className = "msg " + (err ? "err" : "ok"); m.hidden = false; };
+  const d = { nombres:$("#n-nom").value.trim(), apellidos:$("#n-ape").value.trim(), correo:$("#n-cor").value.trim(), telefono:$("#n-tel").value.trim(), usos:$$('[name="n-plan"]:checked').map(i => i.value) };
+  if(d.nombres.length < 2){ msg("Escribe sus nombres.", true); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)){ msg("Escribe un correo válido.", true); return; }
+  const b = $("#n-ok"); b.disabled = true;
+  try{ const r = await api("crear", d); msg(r.enviado ? `Cuenta creada. Le enviamos a ${r.correo} el correo para elegir su contraseña.` : `Cuenta creada, pero no se pudo enviar el correo. Ábrela en la lista y toca "Enviar enlace de contraseña".`); await cargar(); }
+  catch(err){ msg(err.message, true); }
+  finally{ b.disabled = false; }
+});
+
+const mostrarClave = (box, clave, nota) => { $(box).innerHTML = `<div class="copy"><code>${esc(clave)}</code><button class="btn sm" type="button" data-copiar="${esc(clave)}">Copiar</button><span class="meta">${nota}</span></div>`; };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-copiar]"); if(!b) return; try{ await navigator.clipboard.writeText(b.dataset.copiar); toast("Copiado"); }catch(_){ toast("Selecciona la clave y cópiala"); } });
+const dosToques = (b, t) => { if(b.dataset.ok === "1") return true; b.dataset.ok = "1"; b.textContent = t; setTimeout(() => { b.dataset.ok = ""; }, 6000); return false; };
+$("#reg-gen").onclick = async () => {
+  const b = $("#reg-gen"); if(!dosToques(b, "Toca otra vez: la clave anterior deja de servir")) return;
+  try{ if(st.demo) throw new Error("En el ejemplo no se generan claves."); const { data, error } = await sb.rpc("generar_clave_registro"); if(error) throw error;
+    mostrarClave("#reg-clave", data, "No se vuelve a mostrar. En la hoja: Caja Personal → Conectar registro de usuarios…"); }
+  catch(err){ toast(err.message); } finally{ b.textContent = "Generar clave de la hoja"; }
+};
+$("#mi-gen").onclick = async () => {
+  const b = $("#mi-gen"); if(!dosToques(b, "Toca otra vez: tu hoja actual tendrá que reconectarse")) return;
+  try{ const r = await api("clave_hoja"); mostrarClave("#mi-clave", r.clave, "No se vuelve a mostrar. En tu hoja: Caja Personal → Conectar con la plataforma…"); }
+  catch(err){ toast(err.message); } finally{ b.textContent = "Generar mi clave de hoja"; }
+};
+
+function demo(){
+  const d = n => new Date(Date.now() - n*DIA).toISOString();
+  return [
+    { id:"d1", nombre:"Andrés Paredes Luna", correo:"admin@ejemplo.pe", telefono:"987 111 222", edad:34, usos:["taxista","vendedor"], interes:[], origen:"administrador", acepta_datos:true, registro:d(60), confirmado:true, ultimo_ingreso:d(0), ultima_actividad:d(0), atajo:true, hoja:true, admin:true },
+    { id:"d2", nombre:"Luis Ramírez Soto", correo:"luis.ramirez@ejemplo.pe", telefono:"986 333 444", edad:52, usos:["obra"], interes:[], origen:"administrador", acepta_datos:true, registro:d(45), confirmado:true, ultimo_ingreso:d(2), ultima_actividad:d(2), atajo:false, hoja:false },
+    { id:"d3", nombre:"Ana María Pérez Rojas", correo:"ana.perez@ejemplo.pe", telefono:"955 210 330", edad:31, fecha_nacimiento:"1995-06-15", usos:[], interes:["vendedor"], origen:"web", acepta_datos:true, registro:d(3), confirmado:true, ultimo_ingreso:d(1), ultima_actividad:d(1), atajo:true, hoja:true },
+    { id:"d4", nombre:"Jorge Quispe Huamán", correo:"jorge.q@ejemplo.pe", telefono:"944 876 120", edad:41, usos:[], interes:["taxista"], origen:"web", acepta_datos:true, registro:d(1), confirmado:false, ultimo_ingreso:null, ultima_actividad:null },
+    { id:"d5", nombre:"Rosa Medina Flores", correo:"rosa.medina@ejemplo.pe", telefono:"933 456 789", edad:27, usos:[], interes:["taxista","vendedor"], origen:"web", acepta_datos:true, registro:d(12), confirmado:true, ultimo_ingreso:d(9), ultima_actividad:d(9), atajo:false, hoja:false },
+    { id:"d6", nombre:"Carlos Vega Ríos", correo:"carlos.vega@ejemplo.pe", telefono:"922 300 411", edad:38, usos:[], interes:["obra"], origen:"web", acepta_datos:true, registro:d(80), confirmado:true, ultimo_ingreso:d(50), ultima_actividad:d(52) },
+    { id:"d7", nombre:"Milagros Chávez Paz", correo:"mila.chavez@ejemplo.pe", telefono:"911 650 870", edad:24, usos:[], interes:[], origen:"web", acepta_datos:true, registro:d(20), confirmado:true, ultimo_ingreso:d(20), ultima_actividad:d(19), suspendida:true },
+    { id:"d8", nombre:"Pedro Salas Núñez", correo:"pedro.salas@ejemplo.pe", telefono:"900 120 450", edad:45, usos:[], interes:[], origen:"web", acepta_datos:true, registro:d(6), confirmado:true, ultimo_ingreso:d(4), ultima_actividad:d(3), atajo:true }
+  ];
+}
+
+(async () => {
+  if(!sb){ mostrarEntrar(); return; }
+  try{ const { data } = await sb.auth.getSession(); await revisar(data.session && data.session.user); }
+  catch(e){ mostrarEntrar(); }
+})();
+}
+</script>
+</body>
+</html>
