@@ -164,3 +164,20 @@ Migración: `20261123190000_perfiles_y_registro.sql` (también corrige `_copiar_
 4. Cada minuto copia sus movimientos si cambiaron (`hoja_movimientos`, comparando una huella de conteo y última modificación).
 
 La aceptación de datos del registro lo dice: la hoja queda en la cuenta de Caja Personal y el administrador puede verla. Migración: `20261124230000_hoja_de_datos_por_cuenta.sql`.
+
+## Registro en 3 pasos, privacidad y Comando de la caja (09/12/2026)
+
+**Registro (web pública):** 1) Tus datos: nombres, apellidos, fecha de nacimiento (14+), celular y correo. 2) Tu plan: **Personal** activo (resumen, presupuesto, pagos fijos, atajo y hoja de cálculo personal); **Taxista, Maestro de obra y Vendedor** se ven "En preparación" con el botón **Avísame** (`perfiles.interes_usos`). 3) Contraseña y aviso de privacidad; aquí se crea la cuenta. Con `?usos=1` el paso 2 deja elegir los trabajos (piloto). Migración `20261209150000_registro_tres_pasos.sql` (`nombres`, `apellidos`, `fecha_nacimiento`, `interes_usos`; la edad se calcula de la fecha).
+
+**Privacidad:** el administrador solo ve los datos de cada cuenta (nombre, contacto, plan, estado y actividad). Nunca montos, saldos, movimientos, hojas ni contraseñas.
+- `admin_cuentas`, `cuentas_hoja` y `registro_usuarios` ya no devuelven montos (columnas vacías).
+- `hoja_movimientos` está desactivada: ya no se copian movimientos a hojas del Drive del administrador; `registro_usuarios` ya no pide hojas nuevas.
+- La función `admin` ya no fija contraseñas ajenas (envía el correo para que la persona elija la suya) y solo genera la clave de hoja de la propia cuenta del administrador.
+
+**Hoja de cálculo personal (Mi perfil):** la persona genera su clave de lectura (`generar_mi_clave_lectura`, empieza con `leer_`, se muestra una sola vez) y pega en la celda A1 de una hoja nueva de su Drive `=IMPORTDATA(".../functions/v1/mi-hoja?clave=…")`. La función `mi-hoja` (sin JWT, se autentica con la clave) devuelve sus movimientos en CSV. Solo lectura.
+
+**Comando de la caja (`comando/`):** página aparte solo para administradores (misma cuenta de Caja Personal). Cuentas, nuevas, activas, sin confirmar, suspendidas, quién espera cada plan; lista con buscador; por cuenta: activar o quitar planes, enviar enlace de contraseña, suspender o reactivar; crear cuentas (la persona recibe el correo para elegir su contraseña); clave de la hoja Registro de cuentas y de la propia hoja de control general. Lee `comando_cuentas()` a través de la función `admin`. Tiene modo "Ver con datos de ejemplo".
+
+Migración `20261209160000_privacidad_y_comando.sql` (`claves_lectura`, `comando_cuentas`, `generar_mi_clave_lectura`, `mi_hoja`).
+
+Pendiente: las hojas de datos que ya existían en el Drive del administrador (carpeta "Caja Personal · Hojas de usuarios" y la de Luis) dejaron de actualizarse; falta decidir si se borran o se entregan a sus dueños.
