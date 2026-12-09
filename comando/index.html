@@ -314,7 +314,11 @@ async function mostrarApp(user){
   $("#who").textContent = st.demo ? "Ejemplo · datos inventados" : user.email;
   if(st.demo){ st.cuentas = demo(); st.yo = "d1"; pintar(); } else await cargar();
 }
-function mostrarEntrar(t){ $("#app").hidden = true; $("#entrar").hidden = false; if(t){ $("#e-msg").textContent = t; $("#e-msg").hidden = false; } }
+const ES_VISTA = !/github\.io$|^localhost$|^127\./.test(location.hostname) && location.protocol !== "file:";
+const WEB_COMANDO = "https://fabricioonpoint-bot.github.io/caja-personal/comando/";
+function mostrarEntrar(t){ $("#app").hidden = true; $("#entrar").hidden = false;
+  if(t === "VISTA"){ $("#e-msg").innerHTML = `Esta es una vista previa: aquí no se puede entrar con tu cuenta. Entra en <a class="link" href="${WEB_COMANDO}" target="_blank" rel="noopener">${WEB_COMANDO.replace("https://","")}</a> o recorre los datos de ejemplo.`; $("#e-msg").hidden = false; }
+  else if(t){ $("#e-msg").textContent = t; $("#e-msg").hidden = false; } }
 async function revisar(user){
   if(!user){ mostrarEntrar(); return; }
   try{ const { data } = await sb.rpc("es_admin"); if(data !== true){ await sb.auth.signOut(); mostrarEntrar("Esta cuenta no es de administrador. El Comando de la caja es solo para el administrador."); return; } }
@@ -327,7 +331,7 @@ $("#e-form").addEventListener("submit", async e => {
   if(!sb){ mostrarEntrar("No se pudo cargar la conexión. Recarga la página."); return; }
   const b = $("#e-ok"); b.disabled = true;
   try{ const { data, error } = await sb.auth.signInWithPassword({ email:$("#e-correo").value.trim(), password:$("#e-pass").value }); if(error) throw error; await revisar(data.user); }
-  catch(err){ const m = err.message || ""; mostrarEntrar(/Invalid login/i.test(m) ? "Correo o contraseña incorrectos." : /fetch|network|load failed/i.test(m) ? "Aquí no se puede conectar con el servidor. Prueba con los datos de ejemplo." : m); }
+  catch(err){ const m = err.message || ""; mostrarEntrar(/Invalid login/i.test(m) ? "Correo o contraseña incorrectos." : /fetch|network|load failed/i.test(m) ? (ES_VISTA ? "VISTA" : "No se pudo conectar con el servidor. Revisa tu internet e inténtalo de nuevo.") : m); }
   finally{ b.disabled = false; }
 });
 $("#e-demo").onclick = () => { st.demo = true; mostrarApp(null); };
