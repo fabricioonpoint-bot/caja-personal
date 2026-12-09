@@ -181,3 +181,13 @@ La aceptación de datos del registro lo dice: la hoja queda en la cuenta de Caja
 Migración `20261209160000_privacidad_y_comando.sql` (`claves_lectura`, `comando_cuentas`, `generar_mi_clave_lectura`, `mi_hoja`).
 
 Pendiente: las hojas de datos que ya existían en el Drive del administrador (carpeta "Caja Personal · Hojas de usuarios" y la de Luis) dejaron de actualizarse; falta decidir si se borran o se entregan a sus dueños.
+
+## Resumen general, registro por foto, Conductor y reporte PDF (09/12/2026)
+
+**Resumen:** arriba, la **caja personal general** de todos los meses (saldo, entró y salió en total, lo que queda en promedio por mes, este mes contra el anterior y un gráfico de los últimos 12 meses). Abajo, **Por periodo**: el selector de mes con la caja del periodo, la caja por actividad, presupuesto y pagos fijos, gastos y entradas por categoría y los movimientos del periodo.
+
+**Registrar por foto:** botón "Por foto" en Resumen y Movimientos, y pestaña en Nuevo movimiento. La foto de una hoja de registro, cuaderno o recibo se achica en el navegador y la función `leer-foto` la lee con IA (Claude, modelo en `MODELO_FOTO`, por defecto `claude-sonnet-5-5`). Devuelve filas con fecha, tipo, detalle, categoría, monto y confianza; la persona las revisa, corrige y guarda (origen `foto`). Nada se guarda sin revisar y la foto no se almacena. Necesita el secreto `ANTHROPIC_API_KEY` en Supabase → Edge Functions → Secrets. En el ejemplo y en la vista previa muestra una lectura inventada.
+
+**Conductor:** el panel Taxi se llama Conductor. **Atajo iPhone** salió del menú por ahora (quedará para videos tutoriales).
+
+**Compartir → Reporte en PDF:** del mes o de todo el historial, con caja, entradas, salidas, gastos y entradas por categoría, resultado por actividad y, opcional, cada movimiento. Se arma en el navegador (jsPDF); en el teléfono se puede enviar directo por WhatsApp o correo.
