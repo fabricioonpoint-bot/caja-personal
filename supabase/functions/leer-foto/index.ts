@@ -57,7 +57,9 @@ Lee cada línea que sea un gasto o un ingreso y devuélvela como un movimiento:
   Gasto: ${cats.Gasto.join(" | ") || "(sin lista)"}
 - confianza: "alta" si se lee claro; "media" si dudas en la categoría o la fecha; "baja" si dudas en el monto o el texto, y di qué revisar en nota.
 - No incluyas líneas de TOTAL, SUBTOTAL, SALDO, "suma", ni montos tachados. En un recibo o boleta con varios productos, devuelve un solo gasto por el total pagado, con el nombre del comercio como descripción.
-- Si la foto no es un registro de dinero o no se puede leer, devuelve es_registro=false, movimientos vacío y un aviso corto en español.`;
+- Si la foto no es un registro de dinero o no se puede leer, devuelve es_registro=false, movimientos vacío y un aviso corto en español.
+
+Responde SOLO llamando a la herramienta registrar_movimientos, sin texto aparte.`;
 }
 
 Deno.serve(async (req) => {
@@ -84,7 +86,7 @@ Deno.serve(async (req) => {
         model: MODELO,
         max_tokens: 4096,
         tools: [HERRAMIENTA],
-        tool_choice: { type: "tool", name: HERRAMIENTA.name },
+        tool_choice: { type: "auto" },
         messages: [{ role: "user", content: [
           { type: "image", source: { type: "base64", media_type: media, data: imagen } },
           { type: "text", text: instrucciones(fecha, cats) },
@@ -97,7 +99,13 @@ Deno.serve(async (req) => {
       return json({ error: r.status === 429 || r.status === 529 ? "El lector de fotos está ocupado. Inténtalo en un minuto." : "No se pudo leer la foto. Inténtalo otra vez." }, 502);
     }
     const uso = (d.content || []).find((c: { type: string }) => c.type === "tool_use");
-    const res = uso?.input || { es_registro: false, movimientos: [] };
+    let res = uso?.input;
+    if (!res) {  // por si respondió con texto: busca el JSON dentro
+      const txt = (d.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("\n");
+      const m = txt.match(/\{[\s\S]*\}/);
+      try { res = m ? JSON.parse(m[0]) : null; } catch (_) { res = null; }
+    }
+    res = res || { es_registro: false, movimientos: [] };
     const movimientos = (res.movimientos || [])
       .filter((m: { monto: number }) => typeof m.monto === "number" && m.monto > 0)
       .map((m: Record<string, unknown>) => ({
