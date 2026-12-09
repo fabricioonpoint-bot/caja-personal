@@ -461,6 +461,36 @@ td.r,th.r{text-align:right}
 .fijo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .fijo:last-child{border-bottom:0}
 .fijo .meta{grid-column:1/-1}
+.fijo .der{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.fijo .pagar{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:9px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.ph-acc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fijos-tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.fijos-tot div{background:var(--surface-2);border-radius:12px;padding:8px 10px;display:grid;gap:1px}
+.fijos-tot span{font-size:11.5px;color:var(--muted);font-weight:600}.fijos-tot b{font-family:var(--display);font-size:15px}
+.cfg-lista{display:grid;gap:8px;max-height:52vh;overflow:auto;padding-right:2px}
+.cfg-fila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 110px 70px 34px;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.cfg-fila input,.cfg-fila select{width:100%;padding:8px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);font-size:14px}
+.cfg-fila input[type=number]{text-align:right}
+.cfg-fila.off{opacity:.5}
+.cfg-cab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 110px 70px 34px;gap:8px;font-size:12px;font-weight:700;color:var(--muted);padding:0 12px}
+.sug{display:flex;flex-wrap:wrap;gap:6px}
+.sug button{border:1.5px dashed var(--line);background:var(--surface-2);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:600}
+.sug button:hover{border-color:var(--accent);color:var(--accent)}
+.pres-fila{display:grid;grid-template-columns:minmax(0,1fr) 130px 34px;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.pres-fila input{width:100%;padding:8px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);font-size:14px}
+.pres-fila input[type=number]{text-align:right;font-weight:700}
+.pres-fila details{grid-column:1/-1;font-size:13px}
+.pres-fila summary{cursor:pointer;color:var(--muted);font-weight:600}
+.pres-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pres-cats label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface-2)}
+.fijo-q{display:flex;flex-wrap:wrap;gap:6px}
+.fijo-q .chip-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (max-width:760px){
+  .cfg-cab{display:none}
+  .cfg-fila{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cfg-fila .c-nom{grid-column:1/-1}.cfg-fila .c-x{justify-self:end}
+  .pres-fila{grid-template-columns:minmax(0,1fr) 110px 34px}
+}
 fieldset.mods-sel{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;display:flex;flex-wrap:wrap;gap:8px 16px}
 fieldset.mods-sel legend{font-size:13px;font-weight:700;padding:0 4px}
 .desc{font-weight:600}
@@ -838,14 +868,14 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       </div>
       <div class="grid2" id="cg-extra" hidden>
         <div class="panel" id="pres-panel">
-          <div class="panel-head"><h3>Presupuesto personal</h3><span class="meta" id="pres-meta"></span></div>
+          <div class="panel-head"><h3>Presupuesto personal</h3><span class="ph-acc"><span class="meta" id="pres-meta"></span><button class="btn small ghost edit-cfg" type="button" id="pres-edit">Editar</button></span></div>
           <div class="pres" id="pres-rows"></div>
-          <p class="meta" style="margin:0;font-size:12.5px">Los límites se editan en la pestaña PRESUPUESTO de tu hoja. Verde hasta 80 %, amarillo hasta 100 %, rojo si se pasa.</p>
+          <p class="meta" style="margin:0;font-size:12.5px">Verde hasta 80 %, amarillo hasta 100 %, rojo si te pasas. Toca <b>Editar</b> para poner tus límites del mes.</p>
         </div>
         <div class="panel" id="fijos-panel">
-          <div class="panel-head"><h3>Pagos fijos</h3><span class="meta" id="fijos-meta"></span></div>
+          <div class="panel-head"><h3>Pagos fijos</h3><span class="ph-acc"><span class="meta" id="fijos-meta"></span><button class="btn small ghost edit-cfg" type="button" id="fijos-edit">Editar</button></span></div>
           <div id="fijos-rows"></div>
-          <p class="meta" style="margin:0;font-size:12.5px">Un pago cuenta como hecho cuando en el registro tiene su ID recurrente (FIJO-…). Los servicios se editan en PAGOS FIJOS.</p>
+          <p class="meta" style="margin:0;font-size:12.5px">Toca <b>Pagar</b> para registrarlo y queda marcado como pagado en el mes. Con <b>Editar</b> agregas o cambias tus pagos fijos.</p>
         </div>
       </div>
       <div class="grid2">
@@ -1296,6 +1326,31 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
   </div>
 </dialog>
 
+<dialog id="fijos-dlg" aria-labelledby="fijos-t" class="ancho">
+  <div class="sheet">
+    <div class="foto-head"><div><h3 style="font-size:20px" id="fijos-t">Tus pagos fijos</h3><p class="meta" style="margin:4px 0 0;font-size:14px">Lo que pagas todos los meses. Pon cuánto calculas pagar y qué día vence, así ves qué falta pagar.</p></div><button type="button" class="x" id="fijos-x" aria-label="Cerrar">×</button></div>
+    <div><span class="q-lab">Agregar rápido</span><div class="sug" id="fijos-sug"></div></div>
+    <div class="cfg-cab"><span>Servicio</span><span>Categoría</span><span style="text-align:right">Monto (S/)</span><span>Día</span><span></span></div>
+    <div class="cfg-lista" id="fijos-lista"></div>
+    <button type="button" class="link" id="fijos-add" style="justify-self:start">+ Agregar otro pago fijo</button>
+    <div id="fijos-msg" class="msg err" role="alert" hidden></div>
+    <p class="meta" style="margin:0;font-size:12.5px" id="fijos-nota"></p>
+    <div class="actions"><button type="button" class="btn ghost" id="fijos-no">Cancelar</button><button type="button" class="btn" id="fijos-ok">Guardar</button></div>
+  </div>
+</dialog>
+
+<dialog id="pres-dlg" aria-labelledby="pres-t" class="ancho">
+  <div class="sheet">
+    <div class="foto-head"><div><h3 style="font-size:20px" id="pres-t">Tu presupuesto</h3><p class="meta" style="margin:4px 0 0;font-size:14px" id="pres-sub"></p></div><button type="button" class="x" id="pres-x" aria-label="Cerrar">×</button></div>
+    <div class="cfg-lista" id="pres-lista"></div>
+    <button type="button" class="link" id="pres-add" style="justify-self:start">+ Agregar un grupo</button>
+    <label class="check"><input type="checkbox" id="pres-sig" checked> <span id="pres-sig-t">Usar estos límites también en los meses que siguen</span></label>
+    <div id="pres-msg" class="msg err" role="alert" hidden></div>
+    <p class="meta" style="margin:0;font-size:12.5px" id="pres-nota"></p>
+    <div class="actions"><button type="button" class="btn ghost" id="pres-no">Cancelar</button><button type="button" class="btn" id="pres-ok">Guardar</button></div>
+  </div>
+</dialog>
+
 <dialog id="perfil-dlg" aria-labelledby="perfil-titulo">
   <form class="sheet" id="perfil-form" novalidate>
     <div><h3 style="font-size:20px" id="perfil-titulo">Mi perfil</h3><p class="meta" style="margin:4px 0 0;font-size:14px" id="pf-sub">Tus datos para administrar tu cuenta. Nunca mostramos tu contraseña.</p></div>
@@ -1364,6 +1419,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       <button type="button" data-t="Gasto" aria-pressed="true">Gasto</button>
     </div>
     <div class="field amount"><label for="m-monto" id="m-monto-lab">Monto (S/)</label><input id="m-monto" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0.00"></div>
+    <div class="q-block" id="q-fijo-wrap" hidden><span class="q-lab">¿Es un pago fijo?</span><div class="fijo-q" id="q-fijo" role="group" aria-label="Pago fijo"></div></div>
     <div class="q-block" id="q-cat-wrap" hidden>
       <span class="q-lab" id="q-cat-lab">Categoría</span>
       <div class="chips" id="q-cat" role="group" aria-label="Categoría"></div>
@@ -1938,18 +1994,26 @@ function modCard(k, list){
 }
 
 /* Presupuesto: gastos personales del mes agrupados como en la hoja (columna "Grupo presupuestario") */
+// Límite de un grupo en un mes: el año principal viene de la hoja; otros años se guardan en "otros"
+function limiteDe(p, grupo, y, mm){
+  if(p.anio === y){ const d = (p.grupos||[]).find(x=>x.grupo===grupo); return d && d.limites ? d.limites[mm-1] ?? null : null; }
+  const o = p.otros && p.otros[y] && p.otros[y][grupo]; return o ? o[mm-1] ?? null : null;
+}
+function grupoDeCat(p, c){
+  const nombres = (p.grupos||[]).map(g=>g.grupo);
+  return (p.mapa && p.mapa[c]) || (nombres.includes(c) ? c : (nombres.find(n=>/^otros/i.test(n)) || "Otros"));
+}
 function presupuestoMes(ym){
   const p = state.config && state.config.presupuesto;
   if(!p || !p.grupos || !p.grupos.length) return null;
   const [y, mm] = ym.split("-").map(Number);
   const nombres = p.grupos.map(g=>g.grupo);
-  const grupoDe = c => (p.mapa && p.mapa[c]) || (nombres.includes(c) ? c : (nombres.find(n=>/^otros/i.test(n)) || "Otros"));
   const gastado = {};
   state.movs.filter(m=>m.fecha.startsWith(ym) && efecto(m)<0 && modDe(m)!=="taxista" && modDe(m)!=="obra")
-    .forEach(m=>{ const g = grupoDe(m.categoria); gastado[g] = (gastado[g]||0) - efecto(m); });
+    .forEach(m=>{ const g = grupoDeCat(p, m.categoria); gastado[g] = (gastado[g]||0) - efecto(m); });
   const verde = p.verde ?? .8, amarillo = p.amarillo ?? 1;
   const filas = [...nombres, ...Object.keys(gastado).filter(g=>!nombres.includes(g))].map(g=>{
-    const def = p.grupos.find(x=>x.grupo===g), lim = def && p.anio===y ? def.limites[mm-1] : null, gst = gastado[g] || 0;
+    const lim = limiteDe(p, g, y, mm), gst = gastado[g] || 0;
     let est;
     if(lim==null) est = gst ? "sin" : "vacio";
     else if(lim===0) est = gst ? "exc" : "bien";
@@ -1961,14 +2025,25 @@ function presupuestoMes(ym){
            total: filas.reduce((a,f)=>a+f.gastado,0), mesTxt: MESES[mm-1] };
 }
 const EST_TXT = { bien:["Bien","in"], limite:["Al límite","warn"], exc:["Excedido","out"], sin:["Definir límite","off"], vacio:["Sin gasto","off"] };
+const puedeEditarCfg = () => state.demo || !state.cuenta || state.cuenta.propia;
+const puedeRegistrar = () => state.demo || !state.cuenta || state.cuenta.propia || state.cuenta.registrar;
+const mesDelPanel = () => state.rMes==="todo" ? today().slice(0,7) : state.rMes;
 function renderPresupuesto(){
-  const ym = state.rMes==="todo" ? today().slice(0,7) : state.rMes, p = presupuestoMes(ym);
-  $("#pres-panel").hidden = !p;
-  if(!p){ return; }
+  const ym = mesDelPanel(), p = presupuestoMes(ym), edit = puedeEditarCfg();
+  $("#pres-edit").hidden = !edit;
+  if(!p){
+    $("#pres-panel").hidden = !edit; if(!edit) return;
+    $("#cg-extra").dataset.hay = "1";
+    $("#pres-meta").textContent = mesLabel(ym);
+    $("#pres-edit").textContent = "Crear";
+    $("#pres-rows").innerHTML = `<div class="msg">Aún no tienes presupuesto. Ponle un límite a lo que más gastas (comida, servicios, salidas) y aquí verás si vas bien.</div>`;
+    return;
+  }
+  $("#pres-panel").hidden = false; $("#pres-edit").textContent = "Editar";
   $("#cg-extra").dataset.hay = "1";
   $("#pres-meta").textContent = p.limite ? `${mesLabel(ym)} · ${fmt(p.total)} de ${fmt(p.limite)} · ${Math.round(p.total/p.limite*100)} %` : mesLabel(ym);
   if(!p.filas.some(f=>f.limite!=null)){
-    $("#pres-rows").innerHTML = `<div class="msg">Aún no hay límites para ${mesLabel(ym).toLowerCase()} en tu hoja. Escríbelos en la pestaña PRESUPUESTO y aparecen aquí en un minuto.</div>` +
+    $("#pres-rows").innerHTML = `<div class="msg">Aún no hay límites para ${mesLabel(ym).toLowerCase()}.${edit ? " Toca <b>Editar</b> para ponerlos." : ""}</div>` +
       (p.total ? `<p class="meta" style="margin:0">Gastado hasta hoy: ${fmt(p.total)}.</p>` : "");
     return;
   }
@@ -1982,26 +2057,38 @@ function renderPresupuesto(){
 }
 
 /* Pagos fijos del mes: pagado si hay un gasto con su ID recurrente */
+const fijosActivos = () => ((state.config && state.config.fijos) || []).filter(f=>f.activo !== false);
+const pagosDe = (f, ym) => state.movs.filter(m=>m.fecha.startsWith(ym) && m.extra && m.extra["ID recurrente"]===f.id && efecto(m)<0);
 function renderFijos(){
-  const F = ((state.config && state.config.fijos) || []).filter(f=>f.activo !== false);
-  $("#fijos-panel").hidden = !F.length;
-  if(!F.length) return;
+  const F = fijosActivos(), edit = puedeEditarCfg();
+  $("#fijos-edit").hidden = !edit;
+  if(!F.length){
+    $("#fijos-panel").hidden = !edit; if(!edit) return;
+    $("#cg-extra").dataset.hay = "1";
+    $("#fijos-meta").textContent = mesLabel(mesDelPanel()); $("#fijos-edit").textContent = "Agregar";
+    $("#fijos-rows").innerHTML = `<div class="msg">Aún no tienes pagos fijos. Agrega lo que pagas cada mes (luz, agua, internet, celular, alquiler…) y verás qué te falta pagar.</div>`;
+    return;
+  }
+  $("#fijos-panel").hidden = false; $("#fijos-edit").textContent = "Editar";
   $("#cg-extra").dataset.hay = "1";
-  const ym = state.rMes==="todo" ? today().slice(0,7) : state.rMes, hoy = today(), esteMes = ym===hoy.slice(0,7);
+  const ym = mesDelPanel(), hoy = today(), esteMes = ym===hoy.slice(0,7), reg = puedeRegistrar();
   let previsto = 0, pagado = 0;
-  $("#fijos-rows").innerHTML = F.map(f=>{
-    const pagos = state.movs.filter(m=>m.fecha.startsWith(ym) && m.extra && m.extra["ID recurrente"]===f.id && efecto(m)<0);
+  const filas = F.map(f=>{
+    const pagos = pagosDe(f, ym);
     const monto = -sumE(pagos); previsto += f.previsto || 0; pagado += monto;
     let chip;
     if(monto>0) chip = `<span class="chip in">Pagado ${fmt(monto)}</span>`;
-    else if(!f.previsto) chip = `<span class="chip off">Sin previsión</span>`;
+    else if(!f.previsto) chip = `<span class="chip off">Sin monto</span>`;
     else if(esteMes && f.dia && +hoy.slice(8) > f.dia) chip = `<span class="chip out">Venció el ${f.dia}</span>`;
     else if(esteMes || ym > hoy.slice(0,7)) chip = `<span class="chip warn">Pendiente${f.dia?` · día ${f.dia}`:""}</span>`;
     else chip = `<span class="chip out">Sin registro</span>`;
     const ult = pagos[0] ? ` · pagado el ${fDate(pagos[0].fecha)}` : "";
-    return `<div class="fijo"><span class="desc">${esc(f.servicio)}</span>${chip}<span class="meta">${esc(f.categoria)}${f.previsto?` · previsto ${fmt(f.previsto)}`:""}${ult}</span></div>`;
+    const btn = monto<=0 && reg ? `<button type="button" class="pagar" data-pagar="${esc(f.id)}">Pagar</button>` : "";
+    return `<div class="fijo"><span class="desc">${esc(f.servicio)}</span><span class="der">${chip}${btn}</span><span class="meta">${esc(f.categoria||"Sin categoría")}${f.previsto?` · previsto ${fmt(f.previsto)}`:""}${f.dia?` · vence el ${f.dia}`:""}${ult}</span></div>`;
   }).join("");
-  $("#fijos-meta").textContent = `${mesLabel(ym)} · ${fmt(pagado)} de ${fmt(previsto)}`;
+  const falta = Math.max(0, previsto - pagado);
+  $("#fijos-rows").innerHTML = `<div class="fijos-tot"><div><span>Previsto</span><b>${fmt(previsto)}</b></div><div><span>Pagado</span><b class="in">${fmt(pagado)}</b></div><div><span>Falta</span><b class="${falta?"out":"in"}">${fmt(falta)}</b></div></div>` + filas;
+  $("#fijos-meta").textContent = mesLabel(ym);
 }
 
 /* Aviso de sincronización con la hoja */
@@ -2052,7 +2139,6 @@ function renderResumen(){
     const pers = outs.filter(m=>modDe(m)==="personal");
     $("#cat-title").textContent = "Gastos personales por categoría"; $("#in-title").textContent = "Entradas por categoría";
     $("#cats-out").innerHTML = catBars(pers,"Gasto"); $("#cat-total").textContent = fmt(sum(pers));
-    renderPresupuesto(); renderFijos();
   } else {
     $("#k-real-label").textContent = "Gasto real"; $("#k-real").textContent = fmt(tout-propia);
     $("#k-real-note").textContent = "Sin transferencias ni efectivo para ti";
@@ -2060,7 +2146,9 @@ function renderResumen(){
     $("#cats-out").innerHTML = catBars(outs,"Gasto"); $("#cat-total").textContent = fmt(tout);
   }
   $("#cats-in").innerHTML = catBars(ins,"Ingreso"); $("#in-total").textContent = fmt(tin);
-  $("#cg-extra").hidden = !cg || !$("#cg-extra").dataset.hay;
+  delete $("#cg-extra").dataset.hay;
+  renderPresupuesto(); renderFijos();
+  $("#cg-extra").hidden = !$("#cg-extra").dataset.hay;
   renderSync();
 
   const rec = list.slice(0,10);
@@ -2199,7 +2287,7 @@ $("#det-del-btn").onclick = async () => {
 /* ---------- Nuevo movimiento / editar ---------- */
 // Cuentas simples: Ingreso/Gasto + categoría. Cuentas de control general: tipo → actividad → monto → categoría
 // con botones (lo más usado primero) y el resto en "Más detalles". "Guardar y otro" deja tipo, actividad y fecha.
-let tipoSel = "Gasto", editMov = null, qTipo = "Gasto";
+let tipoSel = "Gasto", editMov = null, qTipo = "Gasto", fijoSel = null;
 const opts = (lista, vacio) => (vacio?'<option value="">—</option>':'') + lista.map(c=>`<option>${esc(c)}</option>`).join("");
 const conValor = (sel, v) => { if(v && ![...sel.options].some(o=>o.value===v)) sel.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); sel.value = v || ""; };
 const MAS_MOVS = ["Pago tarjeta","Pago deuda","Préstamo recibido","Ahorro","Compra mercadería","Cambio USD"];
@@ -2241,7 +2329,8 @@ function setTipo(t){
   tipoSel = t;
   $$("#m-seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.t===t));
   $("#m-cat").innerHTML = opts(state.cats[t]);
-  updSubs();
+  if(!editMov) fijoSel = null;
+  updSubs(); pintarFijoQ();
 }
 function subsDe(cat){
   const def = state.catsFull.filter(c=>c.nombre===cat).flatMap(c=>c.subcategorias||[]);
@@ -2291,7 +2380,7 @@ function pintarActividades(){
     <span class="mod-ic ${k}"><svg class="i" viewBox="0 0 24 24">${MODS[k].icon}</svg></span>${MODS[k].nombre}</button>`).join("");
 }
 function pintarCats(){
-  const lista = catsCG(), actual = $("#m-cat").value, max = 8, multi = esMulti();
+  const lista = catsCG(), actual = $("#m-cat").value, max = 12, multi = esMulti();
   let vis = lista.slice(0, max);
   if(multi){
     // Las elegidas siempre a la vista, aunque no estén entre las más usadas
@@ -2343,7 +2432,7 @@ function refrescarCG(){
   $("#m-monto").required = !multi; $("#m-monto").parentElement.hidden = multi;
   $("#q-cat-lab").textContent = multi ? "Categorías · puedes elegir varias" : "Categoría";
   pintarMulti();
-  utilVenta(); pintarFecha(); resumenMas();
+  utilVenta(); pintarFecha(); resumenMas(); pintarFijoQ();
 }
 // Cambia el movimiento y pone los valores por defecto (salvo al editar)
 function setMov(mv){
@@ -2355,6 +2444,7 @@ function setMov(mv){
     $("#m-estado").value = (mv==="Ingreso" || mv==="Venta") ? "Cobrado" : "Pagado";
     $("#m-tg").value = mv==="Gasto" ? "Variable" : (mv==="Pago tarjeta" || mv==="Pago deuda") ? "Deuda" : "No aplica";
     $("#m-cat").dataset.v = ""; $("#m-sub").value = "";
+    fijoSel = null;
   }
   refrescarCG();
 }
@@ -2407,7 +2497,7 @@ $("#m-amb").onchange = () => { $("#m-cat").dataset.v = ""; limpiarMulti(); refre
 ["#m-monto","#m-costo","#m-envio"].forEach(id=>$(id).addEventListener("input", utilVenta));
 
 function openForm(m){
-  editMov = m || null;
+  editMov = m || null; fijoSel = null;
   limpiarMulti();
   const cg = state.cg;
   $("#mov-form").reset(); $("#mov-msg").hidden = true;
@@ -2485,10 +2575,12 @@ async function guardarMov(otro){
     if(mv==="Venta") pon("Unidades", num("#m-und") ?? (editMov ? null : 1));
     if(mv==="Ingreso" && datos.ambito==="Auto"){ pon("Km recorridos", num("#m-km")); pon("Horas", num("#m-horas")); }
     if(!editMov){ extra.Origen = "Caja Personal · web"; extra["Precisión fecha"] = "Día"; datos.necesidad = "No aplica"; }
+    if(!editMov && fijoSel && mv==="Gasto"){ extra["ID recurrente"] = fijoSel.id; datos.tipo_gasto = "Fijo"; }
     datos.extra = extra;
   } else {
     if(!(monto>0)){ err("Escribe un monto mayor que 0."); return; }
     datos = { ...datos, tipo:tipoSel, persona:$("#m-persona").value.trim()||null };
+    if(!editMov && fijoSel && tipoSel==="Gasto") datos.extra = { "ID recurrente": fijoSel.id };
   }
   const btns = [$("#m-save"), $("#m-otro")]; btns.forEach(b=>b.disabled=true);
   try{
@@ -3501,6 +3593,175 @@ $("#dlg-uso-ok").onclick = async () => {
 
 
 
+
+
+/* ---------- Pagos fijos: pagar, elegir en el formulario y editar ---------- */
+function pintarFijoQ(){
+  const wrap = $("#q-fijo-wrap"); if(!wrap) return;
+  const F = fijosActivos(), gasto = state.cg ? $("#m-mov").value==="Gasto" : tipoSel==="Gasto";
+  wrap.hidden = !!editMov || !gasto || !F.length;
+  if(wrap.hidden) return;
+  const ym = ($("#m-fecha").value || today()).slice(0,7);
+  $("#q-fijo").innerHTML = F.map(f => { const pag = pagosDe(f, ym).length > 0;
+    return `<button type="button" class="chip-btn" data-fijo="${esc(f.id)}" aria-pressed="${fijoSel && fijoSel.id===f.id}">${pag ? "✓ " : ""}${esc(f.servicio)}</button>`; }).join("");
+}
+function aplicarFijo(f){
+  fijoSel = f;
+  if(state.cg){
+    const c = (state.catsFull||[]).find(x=>x.nombre===f.categoria && x.tipo==="Gasto");
+    conValor($("#m-amb"), (c && c.ambito) || "Personal");
+    $("#m-cat").dataset.v = f.categoria || "";
+    refrescarCG();
+    if(f.categoria){ conValor($("#m-cat"), f.categoria); $("#m-cat").dataset.v = f.categoria; pintarCats(); updSubs(); }
+    conValor($("#m-tg"), "Fijo");
+  } else if(f.categoria) conValor($("#m-cat"), f.categoria);
+  if(!$("#m-monto").value && f.previsto) $("#m-monto").value = f.previsto;
+  if(!$("#m-desc").value) $("#m-desc").value = f.servicio;
+  resumenMas && resumenMas(); pintarFijoQ();
+}
+$("#q-fijo").addEventListener("click", e => {
+  const b = e.target.closest("[data-fijo]"); if(!b) return;
+  const f = fijosActivos().find(x=>x.id===b.dataset.fijo); if(!f) return;
+  if(fijoSel && fijoSel.id===f.id){ fijoSel = null; pintarFijoQ(); return; }
+  aplicarFijo(f);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pagar]"); if(!b) return;
+  const f = fijosActivos().find(x=>x.id===b.dataset.pagar); if(!f) return;
+  const ym = mesDelPanel();
+  openNew();
+  if(ym !== today().slice(0,7)){
+    const [y, m] = ym.split("-").map(Number), ult = new Date(y, m, 0).getDate();
+    $("#m-fecha").value = `${ym}-${String(Math.min(f.dia || 1, ult)).padStart(2,"0")}`; pintarFecha();
+  }
+  aplicarFijo(f);
+});
+
+// Sugeridos: lo esencial para casi cualquier persona
+const FIJOS_SUG = [
+  ["Luz", ["Servicios básicos"]], ["Agua", ["Servicios básicos"]], ["Internet", ["Servicios básicos","Herramientas de trabajo"]],
+  ["Celular", ["Servicios básicos","Herramientas de trabajo"]], ["Gas", ["Servicios básicos","Hogar"]], ["Alquiler", ["Hogar","Vivienda y hogar"]],
+  ["Streaming", ["Entretenimiento","Suscripciones"]], ["Gimnasio", ["Personal","Salud","Cuidado personal y ropa"]],
+  ["Pensión o estudios", ["Educación"]], ["Seguro", ["Salud","Seguro"]], ["Cuota de préstamo", ["Deudas"]]
+];
+let fijosEd = [];
+const catGasto = () => { const l = catsFoto("Gasto"); return l.length ? l : ["Servicios básicos","Hogar","Educación","Salud","Entretenimiento","Otros gastos"]; };
+const elegirCat = prefs => { const l = catGasto(); return prefs.find(p => l.includes(p)) || l.find(c => /servicio/i.test(c)) || l[0] || ""; };
+function nuevoIdFijo(){ const n = fijosEd.concat((state.config && state.config.fijos) || []).map(f => +(String(f.id||"").match(/(\d+)$/)||[0,0])[1]); return "FIJO-" + String(Math.max(0, ...n) + 1).padStart(3, "0"); }
+function pintarFijosEd(){
+  const cats = catGasto(), opc = v => [...new Set([...(v && !cats.includes(v) ? [v] : []), ...cats])].map(c=>`<option ${c===v?"selected":""}>${esc(c)}</option>`).join("");
+  const vis = fijosEd.filter(f => f.activo !== false);
+  $("#fijos-lista").innerHTML = vis.length ? fijosEd.map((f, i) => f.activo === false ? "" : `<div class="cfg-fila" data-i="${i}">
+      <input class="c-nom" data-k="servicio" value="${esc(f.servicio||"")}" placeholder="Ej. Luz" aria-label="Servicio">
+      <select data-k="categoria" aria-label="Categoría">${opc(f.categoria)}</select>
+      <input type="number" inputmode="decimal" step="0.01" min="0" data-k="previsto" value="${f.previsto ?? ""}" placeholder="0.00" aria-label="Monto previsto">
+      <input type="number" inputmode="numeric" step="1" min="1" max="31" data-k="dia" value="${f.dia ?? ""}" placeholder="Día" aria-label="Día de pago">
+      <button type="button" class="x c-x" data-quitar-fijo="${i}" aria-label="Quitar ${esc(f.servicio||"")}">×</button></div>`).join("")
+    : `<div class="empty">Elige de "Agregar rápido" o agrega uno a mano.</div>`;
+  const ya = vis.map(f => (f.servicio||"").toLowerCase());
+  $("#fijos-sug").innerHTML = FIJOS_SUG.filter(([n]) => !ya.some(x => x.includes(n.toLowerCase().split(" ")[0]))).map(([n]) => `<button type="button" data-sug="${esc(n)}">+ ${esc(n)}</button>`).join("") || `<span class="meta">Ya tienes los más comunes.</span>`;
+}
+function abrirFijos(){
+  fijosEd = JSON.parse(JSON.stringify((state.config && state.config.fijos) || []));
+  $("#fijos-msg").hidden = true;
+  $("#fijos-nota").textContent = state.config && state.config.hoja && state.config.hoja.version ? "Tu hoja de control general también tiene la pestaña PAGOS FIJOS: si la cambias allá, la hoja vuelve a mandar su versión." : "";
+  pintarFijosEd(); $("#fijos-dlg").showModal();
+}
+$("#fijos-edit").onclick = abrirFijos;
+$("#fijos-x").onclick = $("#fijos-no").onclick = () => $("#fijos-dlg").close();
+$("#fijos-sug").addEventListener("click", e => { const b = e.target.closest("[data-sug]"); if(!b) return; const s0 = FIJOS_SUG.find(x=>x[0]===b.dataset.sug);
+  fijosEd.push({ id: nuevoIdFijo(), servicio: s0[0], categoria: elegirCat(s0[1]), proveedor:"", previsto:null, frecuencia:"Mensual", dia:null, activo:true }); pintarFijosEd();
+  const l = $$("#fijos-lista [data-k=previsto]"); if(l.length) l[l.length-1].focus(); });
+$("#fijos-add").onclick = () => { fijosEd.push({ id: nuevoIdFijo(), servicio:"", categoria: elegirCat(["Servicios básicos"]), proveedor:"", previsto:null, frecuencia:"Mensual", dia:null, activo:true }); pintarFijosEd(); const l = $$("#fijos-lista .c-nom"); if(l.length) l[l.length-1].focus(); };
+$("#fijos-lista").addEventListener("input", e => { const el = e.target, r = el.closest("[data-i]"); if(!r || !el.dataset.k) return; const f = fijosEd[+r.dataset.i], k = el.dataset.k;
+  f[k] = (k==="previsto" || k==="dia") ? (el.value === "" ? null : Number(el.value)) : el.value; });
+$("#fijos-lista").addEventListener("click", e => { const b = e.target.closest("[data-quitar-fijo]"); if(!b) return; const i = +b.dataset.quitarFijo;
+  // Si ya tiene pagos registrados, se desactiva (sus pagos siguen en Movimientos); si no, se quita
+  if(state.movs.some(m => m.extra && m.extra["ID recurrente"]===fijosEd[i].id)) fijosEd[i].activo = false; else fijosEd.splice(i, 1);
+  pintarFijosEd(); });
+async function guardarCfg(cambios){
+  if(state.demo){ state.config = { ...(state.config||{}), ...(cambios.p_fijos ? { fijos: cambios.p_fijos } : {}), ...(cambios.p_presupuesto ? { presupuesto: cambios.p_presupuesto } : {}) }; return; }
+  const { error } = await sb.rpc("guardar_mi_config", cambios); if(error) throw error;
+  state.config = { ...(state.config||{ hoja:{} }), ...(cambios.p_fijos ? { fijos: cambios.p_fijos } : {}), ...(cambios.p_presupuesto ? { presupuesto: cambios.p_presupuesto } : {}) };
+  refirmar();
+}
+$("#fijos-ok").onclick = async () => {
+  const m = $("#fijos-msg"), err = t => { m.textContent = t; m.hidden = false; };
+  const lista = fijosEd.map(f => ({ ...f, servicio: String(f.servicio||"").trim() }));
+  const malo = lista.find(f => f.activo !== false && (!f.servicio || (f.dia != null && !(f.dia >= 1 && f.dia <= 31)) || (f.previsto != null && !(f.previsto >= 0))));
+  if(malo) return err(!malo.servicio ? "Hay un pago fijo sin nombre." : malo.dia != null && !(malo.dia >= 1 && malo.dia <= 31) ? `Revisa el día de "${malo.servicio}": va del 1 al 31.` : `Revisa el monto de "${malo.servicio}".`);
+  const b = $("#fijos-ok"); b.disabled = true;
+  try{ await guardarCfg({ p_fijos: lista }); $("#fijos-dlg").close(); render(); toast("Pagos fijos guardados"); }
+  catch(e2){ err(traducir(e2)); }
+  finally{ b.disabled = false; }
+};
+
+/* ---------- Presupuesto: editar límites y grupos ---------- */
+let presEd = null;
+function abrirPres(){
+  const ym = mesDelPanel(), [y, mm] = ym.split("-").map(Number), p = (state.config && state.config.presupuesto) || {};
+  let grupos = (p.grupos || []).map(g => ({ orig: g.grupo, grupo: g.grupo, limite: limiteDe(p, g.grupo, y, mm) }));
+  const mapa = { ...(p.mapa || {}) };
+  if(!grupos.length){
+    // Primera vez: un grupo por cada categoría de gasto que más usa
+    const usadas = {}; state.movs.filter(m=>efecto(m)<0 && modDe(m)==="personal").forEach(m=>usadas[m.categoria]=(usadas[m.categoria]||0)-efecto(m));
+    const top = Object.entries(usadas).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,6);
+    (top.length ? top : ["Alimentacion","Servicios básicos","Transporte","Entretenimiento"].filter(c=>catGasto().includes(c))).forEach(c => { grupos.push({ orig:null, grupo:c, limite:null }); mapa[c] = c; });
+  }
+  presEd = { ym, y, mm, grupos, mapa, base: p };
+  $("#pres-sub").textContent = `Límites de ${mesLabel(ym).toLowerCase()}. Cada grupo junta una o más categorías de gasto.`;
+  $("#pres-sig-t").textContent = mm < 12 ? `Usar estos límites también de ${MESES[mm]} a diciembre de ${y}` : "Solo este mes";
+  $("#pres-sig").checked = mm < 12; $("#pres-sig").disabled = mm === 12;
+  $("#pres-msg").hidden = true;
+  $("#pres-nota").textContent = state.config && state.config.hoja && state.config.hoja.version ? "Tu hoja de control general también tiene la pestaña PRESUPUESTO: si la cambias allá, la hoja vuelve a mandar su versión." : "";
+  pintarPresEd(); $("#pres-dlg").showModal();
+}
+function pintarPresEd(){
+  const cats = catGasto(), e = presEd;
+  const grupoDe = c => e.mapa[c] || (e.grupos.some(g=>g.grupo===c) ? c : "");
+  $("#pres-lista").innerHTML = e.grupos.map((g, i) => { const mias = cats.filter(c => grupoDe(c) === g.grupo);
+    return `<div class="pres-fila" data-i="${i}">
+      <input data-k="grupo" value="${esc(g.grupo)}" placeholder="Nombre del grupo" aria-label="Grupo">
+      <input type="number" inputmode="decimal" step="1" min="0" data-k="limite" value="${g.limite ?? ""}" placeholder="Límite S/" aria-label="Límite del mes">
+      <button type="button" class="x" data-quitar-grupo="${i}" aria-label="Quitar grupo">×</button>
+      <details><summary>Categorías: ${mias.length ? esc(mias.join(", ")) : "ninguna todavía"}</summary>
+        <div class="pres-cats">${cats.map(c => `<label><input type="checkbox" data-cat-g="${esc(c)}" ${grupoDe(c)===g.grupo?"checked":""}> ${esc(c)}</label>`).join("")}</div></details>
+    </div>`; }).join("") || `<div class="empty">Agrega un grupo para empezar.</div>`;
+}
+$("#pres-edit").onclick = abrirPres;
+$("#pres-x").onclick = $("#pres-no").onclick = () => $("#pres-dlg").close();
+$("#pres-add").onclick = () => { presEd.grupos.push({ orig:null, grupo:"", limite:null }); pintarPresEd(); const l = $$("#pres-lista [data-k=grupo]"); l[l.length-1].focus(); };
+$("#pres-lista").addEventListener("input", ev => { const el = ev.target, r = el.closest("[data-i]"); if(!r) return; const g = presEd.grupos[+r.dataset.i];
+  if(el.dataset.k === "grupo"){ const viejo = g.grupo; g.grupo = el.value; Object.keys(presEd.mapa).forEach(c => { if(presEd.mapa[c] === viejo) presEd.mapa[c] = el.value; }); }
+  else if(el.dataset.k === "limite") g.limite = el.value === "" ? null : Number(el.value); });
+$("#pres-lista").addEventListener("change", ev => { const el = ev.target; if(!el.dataset.catG) return; const g = presEd.grupos[+el.closest("[data-i]").dataset.i];
+  if(el.checked) presEd.mapa[el.dataset.catG] = g.grupo; else if(presEd.mapa[el.dataset.catG] === g.grupo) delete presEd.mapa[el.dataset.catG];
+  pintarPresEd(); $$("#pres-lista details")[+el.closest("[data-i]").dataset.i].open = true; });
+$("#pres-lista").addEventListener("click", ev => { const b = ev.target.closest("[data-quitar-grupo]"); if(!b) return; const g = presEd.grupos.splice(+b.dataset.quitarGrupo, 1)[0];
+  Object.keys(presEd.mapa).forEach(c => { if(presEd.mapa[c] === g.grupo) delete presEd.mapa[c]; }); pintarPresEd(); });
+$("#pres-ok").onclick = async () => {
+  const e = presEd, m = $("#pres-msg"), err = t => { m.textContent = t; m.hidden = false; };
+  const gs = e.grupos.map(g => ({ ...g, grupo: String(g.grupo||"").trim() }));
+  if(gs.some(g => !g.grupo)) return err("Hay un grupo sin nombre.");
+  if(new Set(gs.map(g=>g.grupo.toLowerCase())).size !== gs.length) return err("Hay dos grupos con el mismo nombre.");
+  if(gs.some(g => g.limite != null && !(g.limite >= 0))) return err("Revisa los límites: deben ser montos de 0 o más.");
+  const base = e.base || {}, anio = base.anio || e.y, otros = JSON.parse(JSON.stringify(base.otros || {}));
+  const meses = $("#pres-sig").checked ? Array.from({ length: 13 - e.mm }, (_, k) => e.mm + k) : [e.mm];
+  const arr = g => { const a = anio === e.y ? (((base.grupos||[]).find(x=>x.grupo===g.orig) || {}).limites || []).slice() : ((otros[e.y] && otros[e.y][g.orig]) || []).slice();
+    while(a.length < 12) a.push(null); meses.forEach(k => a[k-1] = g.limite); return a; };
+  let grupos;
+  if(anio === e.y) grupos = gs.map(g => ({ grupo: g.grupo, limites: arr(g) }));
+  else {
+    grupos = gs.map(g => ({ grupo: g.grupo, limites: ((base.grupos||[]).find(x=>x.grupo===g.orig) || { limites: Array(12).fill(null) }).limites }));
+    otros[e.y] = Object.fromEntries(gs.map(g => [g.grupo, arr(g)]));
+  }
+  const mapa = {}; Object.entries(e.mapa).forEach(([c, g]) => { if(gs.some(x=>x.grupo===g)) mapa[c] = g; });
+  const nuevo = { ...base, anio, grupos, mapa, otros, verde: base.verde ?? .8, amarillo: base.amarillo ?? 1 };
+  const b = $("#pres-ok"); b.disabled = true;
+  try{ await guardarCfg({ p_presupuesto: nuevo }); $("#pres-dlg").close(); render(); toast("Presupuesto guardado"); }
+  catch(e2){ err(traducir(e2)); }
+  finally{ b.disabled = false; }
+};
 
 /* ---------- Aprende: tutoriales en video ---------- */
 // Cuando un video esté publicado, pega su enlace (YouTube, TikTok o Drive) en "video".
