@@ -231,11 +231,29 @@ tr.pr-exp td{background:var(--surface-2);border-radius:0 0 12px 12px;padding:12p
 #doc-tabs button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 2px 8px -3px rgb(30 27 75/.25)}
 #doc-dlg textarea{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%;resize:vertical;background:var(--surface);color:inherit;line-height:1.4}
 .de-body{display:grid;gap:14px}
-.de-g{border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:0;display:grid;gap:10px;min-width:0}
+.de-g{margin:0;display:grid;gap:10px;min-width:0}
 .de-g legend{font-weight:800;padding:0 6px;font-size:14px}
 .de-list{display:grid;gap:10px}
-.de-row{display:grid;grid-template-columns:26px 1fr 1fr 70px 82px 96px 96px 30px;gap:6px 8px;align-items:end;padding:10px;border-radius:12px;background:var(--surface-2)}
-.de-row.mat{grid-template-columns:26px 2fr 70px 90px 96px 96px 30px}
+.de-row{display:grid;grid-template-columns:26px 1fr 1fr 70px 82px 96px 110px 30px;gap:6px 8px;align-items:end;padding:10px;border-radius:12px;background:var(--surface-2)}
+.de-row.mat{grid-template-columns:26px 2fr 70px 90px 96px 110px 30px}
+#doc-dlg:not(.full) .de-row:not(.mat){grid-template-columns:26px 1fr 90px 110px 110px 30px}
+#doc-dlg:not(.full-m) .de-row.mat{grid-template-columns:26px 1fr 90px 110px 110px 30px}
+#doc-dlg:not(.full) .de-row:not(.mat) .de-u,#doc-dlg:not(.full) .de-s,#doc-dlg:not(.full-m) .de-row.mat .de-u{display:none}
+.de-row .de-tl{display:grid;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.de-row .de-s{align-self:end}
+.de-row input{font-size:15px;padding:10px}
+.de-guia{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.de-guia b:first-child{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;margin-right:6px}
+.de-g{border:0;background:none;padding:0}
+.de-gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.de-gh b{font-size:16px}
+.de-full{font-size:13px;color:var(--muted)}
+.de-mas{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.de-mas summary{cursor:pointer;padding:13px 0;font-weight:700;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.de-mas summary::before{content:"+";font-weight:800;color:var(--accent);width:14px}
+.de-mas[open] summary::before{content:"−"}
+.de-mas summary span{font-weight:500;color:var(--muted);font-size:13px}
+.de-mas[open]{padding-bottom:14px}
 .de-row input,.de-op input{width:100%;min-width:0;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font:inherit;font-size:14px;color:inherit}
 .de-row label,.de-op label{display:grid;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .de-n{font-weight:800;color:var(--muted);font-size:12px;align-self:center}
@@ -250,13 +268,13 @@ tr.pr-exp td{background:var(--surface-2);border-radius:0 0 12px 12px;padding:12p
 .de-big{font-size:20px}
 .de-opc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
 @media (max-width:820px){
-  .de-row,.de-row.mat{grid-template-columns:1fr 1fr 1fr;position:relative;padding:10px 34px 10px 10px}
+  .de-row,.de-row.mat,#doc-dlg:not(.full) .de-row:not(.mat),#doc-dlg:not(.full-m) .de-row.mat{grid-template-columns:1fr 1fr;position:relative;padding:10px 34px 10px 10px}
+  #doc-dlg.full .de-row:not(.mat),#doc-dlg.full-m .de-row.mat{grid-template-columns:1fr 1fr 1fr}
   .de-row .de-n{display:none}
-  .de-row .de-t,.de-row .de-s{grid-column:1/-1}
+  .de-row .de-tl,.de-row .de-s{grid-column:1/-1}
   .de-row .de-imp{grid-column:1/-1;text-align:left}
   .de-row .de-x{position:absolute;top:6px;right:6px}
   #doc-dlg .sheet{max-height:92dvh}
-  #doc-dlg .foto-head p{display:none}
   .de-opc{font-size:12.5px}
   .de-foot .actions .btn{flex:1 1 auto}
 }
@@ -1452,40 +1470,46 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
 
 <dialog id="doc-dlg" aria-labelledby="doc-t" class="ancho">
   <div class="sheet">
-    <div class="foto-head"><div><h3 style="font-size:20px" id="doc-t">Revisa tu documento</h3><p class="meta" style="margin:4px 0 0;font-size:14px">Corrige lo que necesites y recién descarga. Estos cambios son solo para el documento, no cambian tu calculadora.</p></div><button type="button" class="x" id="doc-x" aria-label="Cerrar">×</button></div>
-    <div class="seg" id="doc-tabs"><button type="button" data-h="pres">Presupuesto</button><button type="button" data-h="mat">Lista de materiales</button></div>
+    <div class="foto-head"><div><h3 style="font-size:20px" id="doc-t">Revisa antes de enviar</h3></div><button type="button" class="x" id="doc-x" aria-label="Cerrar">×</button></div>
+    <div class="seg" id="doc-tabs"><button type="button" data-h="pres">Presupuesto</button><button type="button" data-h="mat">Materiales</button></div>
     <div class="de-body de-scroll">
-      <fieldset class="de-g"><legend>Cliente y obra</legend>
-        <div class="row2"><div class="field"><label for="de-cli">Cliente</label><input id="de-cli" data-f="cliente"></div><div class="field"><label for="de-ctel">Teléfono del cliente</label><input id="de-ctel" data-f="ctel" inputmode="tel"></div></div>
-        <div class="row2"><div class="field"><label for="de-obra">Obra</label><input id="de-obra" data-f="obra"></div><div class="field"><label for="de-ubic">Ubicación</label><input id="de-ubic" data-f="ubic"></div></div>
-      </fieldset>
+      <p class="de-guia"><span><b>1</b> Revisa los nombres, cantidades y precios.</span><span><b>2</b> Toca <b>Ver y enviar foto</b>.</span></p>
+      <div class="field"><label for="de-cli">Cliente</label><input id="de-cli" data-f="cliente" placeholder="Nombre del cliente"></div>
       <div id="doc-pres" class="de-body">
-        <div class="field"><label for="de-tipo">Tipo de servicio</label><input id="de-tipo" data-f="tipo"></div>
-        <div class="field"><label for="de-desc">Descripción del trabajo</label><textarea id="de-desc" data-f="desc" rows="3"></textarea></div>
-        <fieldset class="de-g"><legend>Trabajos</legend>
+        <div class="de-g">
+          <div class="de-gh"><b>Trabajos</b><label class="check de-full"><input type="checkbox" id="de-full"> Ver unidad y detalle</label></div>
           <div id="doc-filas" class="de-list"></div>
           <div><button type="button" class="btn small ghost" id="doc-add-fila">+ Agregar trabajo</button></div>
-          <div class="de-op"><label class="check"><input type="checkbox" data-f="igv"> Cobrar IGV</label><label>IGV %<input type="number" step="any" data-f="igvPct"></label><label>Adelanto %<input type="number" step="any" data-f="anticipo"></label></div>
-        </fieldset>
-        <fieldset class="de-g"><legend>Condiciones</legend>
-          <div class="row2"><div class="field"><label for="de-plazo">Plazo</label><input id="de-plazo" data-f="plazo"></div><div class="field"><label for="de-val">Validez</label><input id="de-val" data-f="validez"></div></div>
-          <div class="field"><label for="doc-pago">Forma de pago <span class="meta">(vacío = se calcula sola)</span></label><input id="doc-pago" data-f="pago"></div>
-          <div class="row2"><div class="field"><label for="de-inc">Incluye</label><textarea id="de-inc" data-f="incluye" rows="2"></textarea></div><div class="field"><label for="de-noinc">No incluye</label><textarea id="de-noinc" data-f="noIncluye" rows="2"></textarea></div></div>
-          <div class="field"><label for="de-nota">Nota</label><textarea id="de-nota" data-f="nota" rows="2"></textarea></div>
-        </fieldset>
+        </div>
+        <details class="de-mas"><summary>Más opciones <span>obra, descripción, condiciones, nota</span></summary>
+          <div class="de-body">
+            <div class="row2"><div class="field"><label for="de-obra">Obra</label><input id="de-obra" data-f="obra"></div><div class="field"><label for="de-ubic">Ubicación</label><input id="de-ubic" data-f="ubic"></div></div>
+            <div class="row2"><div class="field"><label for="de-ctel">Teléfono del cliente</label><input id="de-ctel" data-f="ctel" inputmode="tel"></div><div class="field"><label for="de-tipo">Tipo de servicio</label><input id="de-tipo" data-f="tipo"></div></div>
+            <div class="field"><label for="de-desc">Descripción del trabajo</label><textarea id="de-desc" data-f="desc" rows="3"></textarea></div>
+            <div class="de-op"><label class="check"><input type="checkbox" data-f="igv"> Cobrar IGV</label><label>IGV %<input type="number" step="any" data-f="igvPct"></label><label>Adelanto %<input type="number" step="any" data-f="anticipo"></label></div>
+            <div class="row2"><div class="field"><label for="de-plazo">Plazo</label><input id="de-plazo" data-f="plazo"></div><div class="field"><label for="de-val">Validez</label><input id="de-val" data-f="validez"></div></div>
+            <div class="field"><label for="doc-pago">Forma de pago <span class="meta">(vacío = se calcula sola)</span></label><input id="doc-pago" data-f="pago"></div>
+            <div class="row2"><div class="field"><label for="de-inc">Incluye</label><textarea id="de-inc" data-f="incluye" rows="2"></textarea></div><div class="field"><label for="de-noinc">No incluye</label><textarea id="de-noinc" data-f="noIncluye" rows="2"></textarea></div></div>
+            <div class="field"><label for="de-nota">Nota</label><textarea id="de-nota" data-f="nota" rows="2"></textarea></div>
+            <div class="de-opc"><label class="check"><input type="checkbox" id="pdf-mat" checked> En el PDF, agregar la hoja de materiales</label><label class="check"><input type="checkbox" id="pdf-ana"> Agregar análisis de costos (solo para ti)</label></div>
+            <div><button type="button" class="btn small ghost" id="doc-reset">Volver a cargar desde la calculadora</button></div>
+          </div>
+        </details>
       </div>
       <div id="doc-mat" class="de-body" hidden>
-        <div class="field"><label for="de-mnota">Nota de la lista</label><textarea id="de-mnota" data-f="matNota" rows="2"></textarea></div>
-        <fieldset class="de-g"><legend>Materiales</legend>
+        <div class="de-g">
+          <div class="de-gh"><b>Materiales</b><label class="check de-full"><input type="checkbox" id="de-full-m"> Ver unidad</label></div>
           <div id="doc-mats" class="de-list"></div>
           <div><button type="button" class="btn small ghost" id="doc-add-mat">+ Agregar material</button></div>
-        </fieldset>
+        </div>
+        <details class="de-mas"><summary>Más opciones <span>nota de la lista</span></summary>
+          <div class="field"><label for="de-mnota">Nota de la lista</label><textarea id="de-mnota" data-f="matNota" rows="2"></textarea></div>
+        </details>
       </div>
     </div>
     <div class="de-foot">
       <div class="de-tot" id="doc-tot"></div>
-      <div class="de-opc"><label class="check"><input type="checkbox" id="pdf-mat" checked> En el PDF, agregar la lista de materiales</label><label class="check"><input type="checkbox" id="pdf-ana"> Agregar análisis de costos (solo para ti)</label></div>
-      <div class="actions"><button type="button" class="btn small ghost" id="doc-reset">Restablecer</button><button type="button" class="btn ghost" id="doc-pdf">Descargar PDF</button><button type="button" class="btn" id="doc-img">Ver como imagen</button></div>
+      <div class="actions"><button type="button" class="btn ghost" id="doc-pdf">PDF</button><button type="button" class="btn" id="doc-img">Ver y enviar foto</button></div>
     </div>
   </div>
 </dialog>
@@ -4182,28 +4206,30 @@ function docAbrir(hoja){
   const firma = docFirma();
   if(!docsCache[firma]) docsCache[firma] = docNuevo();
   docAct = docsCache[firma]; docHoja = hoja || "pres";
+  $$("#doc-dlg details").forEach(d => d.open = false);
   docPintar(); $("#doc-dlg").showModal();
 }
 function docPintar(){
   const D = docAct;
+  $("#doc-dlg").classList.toggle("full", $("#de-full").checked); $("#doc-dlg").classList.toggle("full-m", $("#de-full-m").checked);
   $$("#doc-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.h === docHoja));
   $("#doc-pres").hidden = docHoja !== "pres"; $("#doc-mat").hidden = docHoja !== "mat";
   $$("#doc-dlg [data-f]").forEach(el => { const v = D[el.dataset.f]; if(el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
   $("#doc-filas").innerHTML = D.filas.map((f, i) => `<div class="de-row" data-i="${i}">
       <span class="de-n">${String(i+1).padStart(2,"0")}</span>
-      <input class="de-t" data-r="t" value="${escA(f.t)}" placeholder="Trabajo" aria-label="Trabajo ${i+1}">
+      <label class="de-tl">Trabajo<input class="de-t" data-r="t" value="${escA(f.t)}" placeholder="Ej.: Muro de ladrillo"></label>
       <input class="de-s" data-r="sub" value="${escA(f.sub)}" placeholder="Detalle (opcional)" aria-label="Detalle del trabajo ${i+1}">
-      <label>Und.<input data-r="und" value="${escA(f.und)}"></label>
+      <label class="de-u">Und.<input data-r="und" value="${escA(f.und)}"></label>
       <label>Cant.<input data-r="cant" type="number" step="any" inputmode="decimal" value="${escA(f.cant)}"></label>
-      <label>P. unit.<input data-r="pu" type="number" step="any" inputmode="decimal" value="${escA(f.pu)}"></label>
+      <label>Precio<input data-r="pu" type="number" step="any" inputmode="decimal" value="${escA(f.pu)}"></label>
       <span class="de-imp" data-imp>${fmt((Number(f.cant)||0)*(Number(f.pu)||0))}</span>
       <button type="button" class="de-x" data-quitar-fila aria-label="Quitar trabajo ${i+1}">×</button></div>`).join("") || `<div class="empty">Sin trabajos. Agrega uno.</div>`;
   $("#doc-mats").innerHTML = D.mats.map((m, i) => `<div class="de-row mat" data-i="${i}">
       <span class="de-n">${String(i+1).padStart(2,"0")}</span>
-      <input class="de-t" data-m="n" value="${escA(m.n)}" placeholder="Material" aria-label="Material ${i+1}">
-      <label>Und.<input data-m="u" value="${escA(m.u)}"></label>
+      <label class="de-tl">Material<input class="de-t" data-m="n" value="${escA(m.n)}" placeholder="Ej.: Cemento"></label>
+      <label class="de-u">Und.<input data-m="u" value="${escA(m.u)}"></label>
       <label>Cantidad<input data-m="cant" type="number" step="any" inputmode="decimal" value="${escA(m.cant)}"></label>
-      <label>P. ref.<input data-m="p" type="number" step="any" inputmode="decimal" value="${escA(m.p)}"></label>
+      <label>Precio<input data-m="p" type="number" step="any" inputmode="decimal" value="${escA(m.p)}"></label>
       <span class="de-imp" data-imp>${fmt((Number(m.cant)||0)*(Number(m.p)||0))}</span>
       <button type="button" class="de-x" data-quitar-mat aria-label="Quitar material ${i+1}">×</button></div>`).join("") || `<div class="empty">Sin materiales. Agrega uno.</div>`;
   docTot();
@@ -4211,7 +4237,7 @@ function docPintar(){
 function docTot(){
   const D = docAct, T = docTotales(D);
   $("#doc-tot").innerHTML = docHoja === "pres"
-    ? `<span>${D.igv ? `Subtotal <b>${fmt(T.sub)}</b> · IGV <b>${fmt(T.igv)}</b> · ` : ""}Total</span><b class="de-big">${fmt(T.total)}</b>`
+    ? `<span>${D.igv ? `Subtotal <b>${fmt(T.sub)}</b> · IGV <b>${fmt(T.igv)}</b> · ` : ""}Total para el cliente</span><b class="de-big">${fmt(T.total)}</b>`
     : `<span>Total referencial de materiales</span><b class="de-big">${fmt(T.mat)}</b>`;
   $("#doc-pago").placeholder = docPago({ ...D, pago:"" }, T);
 }
@@ -4237,6 +4263,9 @@ $("#doc-dlg").addEventListener("click", e => {
   docPintar();
 });
 $("#doc-x").onclick = () => $("#doc-dlg").close();
+$("#de-full").onchange = e => { $("#doc-dlg").classList.toggle("full", e.target.checked); try{ localStorage.setItem("cp-doc-full", e.target.checked ? "1" : ""); }catch(_){} };
+$("#de-full-m").onchange = e => $("#doc-dlg").classList.toggle("full-m", e.target.checked);
+try{ $("#de-full").checked = localStorage.getItem("cp-doc-full") === "1"; }catch(_){}
 $("#doc-reset").onclick = () => { if(!confirm("¿Volver a cargar todo desde la calculadora? Se pierden los cambios que hiciste en este documento.")) return; const f = docFirma(); docsCache[f] = docNuevo(); docAct = docsCache[f]; docPintar(); toast("Documento restablecido"); };
 const docNombre = h => ((h === "mat" ? "Materiales " : "Presupuesto ") + (docAct.cliente || docAct.obra || "") + " " + today()).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
 

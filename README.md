@@ -229,3 +229,4 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 - Los cambios son solo para el documento y se recuerdan mientras no cambien las partidas de la calculadora. "Restablecer" vuelve a cargar todo.
 - "Ver como imagen" arma la hoja (o las hojas) en PNG; "Descargar PDF" arma las mismas hojas en A4, con la lista de materiales y el análisis de costos si se marcan.
 - Diseño: blanco y negro, Times, tablas sin recuadros (solo líneas), descripción en recuadro, nota corta.
+- Editor en modo sencillo: a la vista solo cliente, trabajos (nombre, cantidad, precio) y total. "Ver unidad y detalle" muestra más campos; "Más opciones" guarda obra, descripción, condiciones, nota, PDF y restablecer.
