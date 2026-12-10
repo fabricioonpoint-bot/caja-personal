@@ -210,3 +210,9 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 **Resumen mes a mes y pagos fijos en Movimientos (09/12/2026):** el selector "Por periodo" se reemplazó por flechas ‹ › en cada cuadro (caja del mes, caja por actividad, presupuesto, pagos fijos, gastos, entradas y movimientos del mes); cada uno cambia de mes por su cuenta y "Volver todos a este mes" los junta. En Movimientos cada gasto que cuenta como pago fijo lleva la etiqueta "Pago fijo · Servicio" ("¿…?" si solo se reconoció por nombre), hay filtro "Solo pagos fijos" y, al editar, se puede vincular a otro pago fijo, desvincular o marcar "No es pago fijo" (`ID recurrente` = "ninguno").
 
 **Calculadora de obras más clara (10/12/2026):** cada partida muestra "Tu costo / und." con su desglose (cuadrilla + gastos + materiales), "Cobras / und." con la tarifa sugerida visible y un botón **Usar**, y "¿Cómo se calculó la tarifa sugerida?" con el paso a paso (jornal + comida + pasaje ÷ rendimiento, gastos operativos, gastos generales y utilidad). "Tu costo y tu utilidad" explica cada línea. **Generar imagen del presupuesto** dibuja en el navegador un PNG listo para WhatsApp (empresa de Mis precios, partidas, total, adelanto, condiciones y materiales); el PDF queda como opción secundaria.
+
+## Presupuesto en PDF formal (dic 2026)
+- El botón PDF de la calculadora y de cada obra arma un PDF real (jsPDF) en hoja A4, letra Times, solo en blanco y negro y sin la marca de la app.
+- Trae: encabezado con los datos de Mis precios, número de presupuesto y fecha; tabla de partidas; total; el monto en letras ("Son: …"); condiciones con adelanto y saldo; validez de la oferta; firmas; y "Página x de y".
+- Anexos opcionales: materiales y análisis de costos (uso interno).
+- Si el generador no carga (sin internet), se usa la impresión del navegador con el mismo estilo formal.

@@ -249,27 +249,30 @@ tr.tot td{font-weight:700;border-bottom:0}
   body.imprimir{background:#fff!important}
   body.imprimir>*:not(#print-area){display:none!important}
   body.imprimir #print-area{display:block}
-  .a4{break-after:page;color:#111;font:10.5pt/1.4 var(--body)}
+  .a4{break-after:page;color:#000;font:11pt/1.4 "Times New Roman",Times,serif}
+  .a4 *{font-family:"Times New Roman",Times,serif!important;color:#000!important;background:none!important}
   .a4:last-child{break-after:auto}
-  .a4-cab{display:flex;justify-content:space-between;gap:16px;border-bottom:2.5px solid #4C1D95;padding-bottom:8px;margin-bottom:10px}
-  .a4-emp{font-family:var(--display);font-weight:800;font-size:15pt;color:#1E1B4B}
+  .a4-cab{display:flex;justify-content:space-between;gap:16px;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:12px}
+  .a4-emp{font-weight:700;font-size:14pt;text-transform:uppercase}
   .a4-tit{text-align:right;display:grid}
-  .a4-tit b{font-family:var(--display);font-size:13pt;color:#4C1D95}
-  .a4-tit span,.a4-meta{color:#555;font-size:8.5pt}
+  .a4-tit b{font-size:12pt}
+  .a4-tit span,.a4-meta{font-size:9pt}
   .a4 table{width:100%;border-collapse:collapse;margin:8px 0}
-  .a4 th{background:#EFE7FE;color:#1E1B4B;font-size:8pt;letter-spacing:.04em;padding:5px 6px;border:1px solid #D8CCF5;white-space:normal}
-  .a4 td{padding:5px 6px;border:1px solid #E3DEEF;font-size:9.5pt;vertical-align:top}
+  .a4 th{font-size:10pt;padding:4px 6px;border-top:1.5px solid #000;border-bottom:1.5px solid #000;white-space:normal}
+  .a4 td{padding:4px 6px;border-bottom:.5px solid #000;font-size:10pt;vertical-align:top}
   .a4 td.r,.a4 th.r{text-align:right;white-space:nowrap}
-  .a4-datos td:nth-child(odd){font-weight:700;width:14%;background:#F7F5FC}
+  .a4-datos td{border:0}
+  .a4-datos td:nth-child(odd){font-weight:700;width:14%}
   .a4-tot{width:48%!important;margin-left:auto!important}
   .a4-tot td:last-child{text-align:right}
-  .a4 tr.g td{font-weight:800;background:#EFE7FE}
-  .a4-cond td:first-child{font-weight:700;width:22%;background:#F7F5FC}
-  .a4 h4{font-family:var(--display);font-size:10.5pt;margin:12px 0 2px;color:#1E1B4B}
-  .a4-nota{font-size:8.5pt;color:#555;margin:6px 0}
-  .a4-firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px;text-align:center;font-weight:700;font-size:9.5pt}
-  .a4-firmas div{border-top:1px solid #333;padding-top:6px}
-  .a4-firmas span{font-weight:400;color:#555;font-size:8.5pt}
+  .a4 tr.g td{font-weight:700;border-top:1.5px solid #000;border-bottom:1.5px solid #000}
+  .a4-cond td{border:0}
+  .a4-cond td:first-child{font-weight:700;width:22%}
+  .a4 h4{font-size:11pt;margin:12px 0 2px;text-transform:uppercase}
+  .a4-nota{font-size:9.5pt;margin:6px 0}
+  .a4-firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;text-align:center;font-weight:700;font-size:10pt}
+  .a4-firmas div{border-top:1px solid #000;padding-top:6px}
+  .a4-firmas span{font-weight:400;font-size:9pt}
 }
 
 /* ---------- Uso de la cuenta: tarjetas para elegir a qué se dedica ---------- */
@@ -3364,7 +3367,7 @@ $("#pr-usar").onclick = () => guardarPres(true);
 $("#pr-nueva").onclick = () => abrirObra(null, presEdit);
 
 /* ---------- PDF (se imprime la página A4; en el diálogo se elige "Guardar como PDF") ---------- */
-function pdfObra(){
+function imprimirObra(){
   const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
   const r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {};
   if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return; }
@@ -3402,6 +3405,159 @@ function pdfObra(){
 }
 window.addEventListener("afterprint", () => { document.body.classList.remove("imprimir"); document.title = "Caja Personal"; });
 $("#pr-pdf").onclick = pdfObra;
+
+// Monto en letras, como en los presupuestos formales: "CUATROCIENTOS VEINTITRÉS CON 70/100 SOLES"
+function enLetras(monto){
+  const U = ["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  const D = ["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+  const C = ["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  const dec = n => n < 30 ? U[n] : D[Math.floor(n/10)] + (n%10 ? " y " + U[n%10] : "");
+  const cen = n => n === 100 ? "cien" : (C[Math.floor(n/100)] + (n%100 ? " " + dec(n%100) : "")).trim();
+  const mil = n => { const m = Math.floor(n/1000), r = n%1000; return ((m ? (m === 1 ? "mil" : cen(m).replace(/uno$/, "un") + " mil") : "") + (r ? " " + cen(r) : "")).trim(); };
+  const tot = Math.round(Math.abs(Number(monto)||0) * 100), ent = Math.floor(tot/100), cts = tot % 100;
+  const mill = Math.floor(ent/1e6), resto = ent % 1e6;
+  let t = (mill ? (mill === 1 ? "un millón" : mil(mill).replace(/uno$/, "un") + " millones") : "") + (resto ? " " + mil(resto) : "");
+  t = (t.trim() || "cero");
+  return (t + " con " + String(cts).padStart(2,"0") + "/100 soles").toUpperCase();
+}
+
+// PDF formal del presupuesto: hoja A4, Times, solo blanco y negro, sin la marca de la app.
+async function pdfObra(){
+  const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
+  const r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {};
+  if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return; }
+  const b = $("#pr-pdf"); b.disabled = true;
+  try{ await cargarPDF(); }
+  catch(e){ b.disabled = false; imprimirObra(); return; }
+  try{
+    const conMat = $("#pdf-mat").checked, conAna = $("#pdf-ana").checked, todo = r.todo, g = r.cfg.params, cond = COND_BASE;
+    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"mm", format:"a4" });
+    const W = 210, M = 20, F = "times", NEG = 0;
+    const sol = n => "S/ " + Math.abs(Number(n||0)).toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const num = v => Number(v).toLocaleString("es-PE",{maximumFractionDigits:2});
+    const nd = nombreDe(state.user||{email:""}) || "", emisor = P.nombre || (nd.includes("@") ? "" : nd);
+    const d = new Date(), fechaLarga = d.toLocaleDateString("es-PE",{ day:"numeric", month:"long", year:"numeric" });
+    const codigo = "N.° " + d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
+    const tabla = { theme:"plain", margin:{ left:M, right:M, top:24, bottom:22 },
+      styles:{ font:F, fontSize:10, textColor:NEG, lineColor:NEG, lineWidth:0.2, cellPadding:{ top:1.6, bottom:1.6, left:2, right:2 }, valign:"top" },
+      headStyles:{ fontStyle:"bold", fillColor:false, textColor:NEG, lineWidth:{ top:0.5, bottom:0.5, left:0, right:0 } },
+      bodyStyles:{ lineWidth:{ top:0, bottom:0.1, left:0, right:0 } } };
+
+    // Encabezado: datos del emisor a la izquierda, tipo de documento a la derecha
+    const encabezado = (titulo, sub) => {
+      doc.setTextColor(NEG); doc.setDrawColor(NEG);
+      let y = 22;
+      doc.setFont(F, "bold"); doc.setFontSize(14);
+      if(emisor) doc.text(emisor.toUpperCase(), M, y);
+      doc.setFont(F, "normal"); doc.setFontSize(9.5);
+      const lin = [P.responsable, P.ruc ? "RUC " + P.ruc : "", P.telefono ? "Tel. " + P.telefono : ""].filter(Boolean);
+      lin.forEach((t, i) => doc.text(t, M, y + 5 + i*4.4));
+      doc.setFont(F, "bold"); doc.setFontSize(12); doc.text(titulo, W-M, y, { align:"right" });
+      doc.setFont(F, "normal"); doc.setFontSize(9.5); doc.text(codigo, W-M, y+5, { align:"right" });
+      doc.text("Lima, " + fechaLarga, W-M, y+9.4, { align:"right" });
+      y = Math.max(y + 5 + lin.length*4.4, y + 13) + 2;
+      doc.setLineWidth(0.6); doc.line(M, y, W-M, y); doc.setLineWidth(0.2); doc.line(M, y+1, W-M, y+1);
+      y += 7;
+      if(sub){ doc.setFont(F, "italic"); doc.setFontSize(10); doc.text(sub, W/2, y, { align:"center" }); y += 6; }
+      return y;
+    };
+    const titulo = (t, y) => { doc.setFont(F, "bold"); doc.setFontSize(11); doc.text(t.toUpperCase(), M, y); return y + 2; };
+    const parrafo = (t, y, tam) => { doc.setFont(F, "normal"); doc.setFontSize(tam || 10); const ls = doc.splitTextToSize(t, W - 2*M); doc.text(ls, M, y, { lineHeightFactor:1.35 }); return y + ls.length * (tam||10) * 0.47 + 2; };
+    const espacio = (y, alto) => { if(y + alto > 297 - 24){ doc.addPage(); return 26; } return y; };
+
+    // ---------- Página 1: presupuesto para el cliente ----------
+    let y = encabezado("PRESUPUESTO", todo ? "Suministro de materiales y mano de obra" : "Servicio de mano de obra");
+    doc.autoTable({ ...tabla, startY:y, theme:"plain", styles:{ ...tabla.styles, lineWidth:0 },
+      body:[["Cliente:", o.cliente || "", "Fecha:", fechaLarga], ["Obra:", calc ? "" : (o.nombre || ""), "Ubicación:", o.ubicacion || ""]],
+      columnStyles:{ 0:{ fontStyle:"bold", cellWidth:22 }, 1:{ cellWidth:63 }, 2:{ fontStyle:"bold", cellWidth:22 } } });
+    y = doc.lastAutoTable.finalY + 5;
+    y = titulo("1. Detalle de partidas", y);
+    doc.autoTable({ ...tabla, startY:y,
+      head:[["Ítem","Descripción","Und.","Metrado","P. unitario","Parcial"]],
+      body:r.filas.map(({c:x}, i) => [String(i+1).padStart(2,"0"), { content:x.nombre + (x.desc ? "\n" + x.desc : "") }, x.und, num(x.m), sol(x.tarifa), sol(x.importe)]),
+      columnStyles:{ 0:{ cellWidth:11, halign:"center" }, 2:{ cellWidth:13, halign:"center" }, 3:{ cellWidth:18, halign:"right" }, 4:{ cellWidth:25, halign:"right" }, 5:{ cellWidth:27, halign:"right" } },
+      headStyles:{ ...tabla.headStyles, halign:"center" },
+      didParseCell:h => { if(h.section === "body" && h.column.index === 1){ h.cell.styles.fontSize = 10; } } });
+    y = doc.lastAutoTable.finalY + 2;
+    const tot = [["Subtotal", sol(r.subtotal)]];
+    if(g.aplicarIgv) tot.push(["IGV (" + g.igv + " %)", sol(r.igv)]);
+    tot.push(["TOTAL", sol(r.total)]);
+    doc.autoTable({ ...tabla, startY:y, margin:{ left:W-M-75, right:M }, body:tot,
+      columnStyles:{ 0:{ cellWidth:45 }, 1:{ halign:"right" } },
+      didParseCell:h => { if(h.row.index === tot.length-1){ h.cell.styles.fontStyle = "bold"; h.cell.styles.lineWidth = { top:0.5, bottom:0.5, left:0, right:0 }; } } });
+    y = doc.lastAutoTable.finalY + 5;
+    y = espacio(y, 12);
+    doc.setFont(F, "bold"); doc.setFontSize(10); doc.text("Son:", M, y);
+    doc.setFont(F, "normal"); const son = doc.splitTextToSize(enLetras(r.total), W - 2*M - 10); doc.text(son, M + 10, y); y += son.length*4.7 + 5;
+
+    y = espacio(y, 40); y = titulo("2. Condiciones", y + 1);
+    doc.autoTable({ ...tabla, startY:y, styles:{ ...tabla.styles, lineWidth:0 },
+      body:[["Plazo de ejecución", presEdit.plazo || (r.dias ? Math.ceil(r.dias) + " días calendario aproximadamente." : cond.plazo)],
+            ["Forma de pago", "Adelanto del " + g.anticipo + " % (" + sol(r.anticipo) + ") al iniciar; saldo de " + sol(r.saldo) + " según avance o a la entrega."],
+            ["Incluye", todo ? cond.incluyeTodo : cond.incluyeServ], ["No incluye", todo ? cond.noIncluyeTodo : cond.noIncluyeServ],
+            ["Validez de la oferta", "15 días calendario desde la fecha de emisión."]],
+      columnStyles:{ 0:{ fontStyle:"bold", cellWidth:40 } } });
+    y = doc.lastAutoTable.finalY + 5;
+    y = parrafo("Los trabajos adicionales o cambios de alcance se presupuestarán por separado." + (g.aplicarIgv ? "" : " Los precios no incluyen IGV."), y, 9.5);
+
+    y = espacio(y + 18, 22) ;
+    doc.setLineWidth(0.3);
+    const fx = [M + 5, W/2 + 10], fw = 65;
+    fx.forEach(x => doc.line(x, y, x + fw, y));
+    doc.setFont(F, "bold"); doc.setFontSize(10);
+    const quien = P.responsable || emisor;
+    if(quien) doc.text(quien, fx[0] + fw/2, y + 5, { align:"center" });
+    if(o.cliente) doc.text(o.cliente, fx[1] + fw/2, y + 5, { align:"center" });
+    doc.setFont(F, "normal"); doc.setFontSize(9);
+    doc.text("Responsable de obra", fx[0] + fw/2, y + (quien ? 9.5 : 5), { align:"center" });
+    doc.text("Conformidad del cliente · DNI", fx[1] + fw/2, y + (o.cliente ? 9.5 : 5), { align:"center" });
+
+    // ---------- Anexo: materiales ----------
+    if(conMat && r.mats.length){
+      doc.addPage(); y = encabezado("ANEXO: MATERIALES", "Requerimiento calculado según los metrados del presupuesto");
+      y = parrafo(todo ? "Los materiales detallados están incluidos en el presupuesto." : "Los materiales no están incluidos en el presupuesto; los precios son referenciales.", y, 10);
+      doc.autoTable({ ...tabla, startY:y + 1, head:[["N.°","Material","Und.","Cantidad","P. ref.","Parcial"]],
+        body:r.mats.map((x, i) => [String(i+1).padStart(2,"0"), x.n, x.u, num(x.cant), sol(x.precio), sol(x.costo)]),
+        foot:[[{ content:"TOTAL REFERENCIAL", colSpan:5, styles:{ halign:"right" } }, sol(r.matTot)]],
+        footStyles:{ fontStyle:"bold", fillColor:false, textColor:NEG, halign:"right", lineWidth:{ top:0.5, bottom:0.5, left:0, right:0 } },
+        headStyles:{ ...tabla.headStyles, halign:"center" },
+        columnStyles:{ 0:{ cellWidth:11, halign:"center" }, 2:{ cellWidth:15, halign:"center" }, 3:{ cellWidth:20, halign:"right" }, 4:{ cellWidth:24, halign:"right" }, 5:{ cellWidth:27, halign:"right" } } });
+      parrafo("Las cantidades deben redondearse según la presentación del proveedor y verificarse antes de la compra.", doc.lastAutoTable.finalY + 5, 9.5);
+    }
+
+    // ---------- Anexo: análisis de costos (uso interno) ----------
+    if(conAna){
+      doc.addPage(); y = encabezado("ANÁLISIS DE COSTOS", "Documento de uso interno · no entregar al cliente");
+      doc.autoTable({ ...tabla, startY:y, styles:{ ...tabla.styles, fontSize:9 },
+        head:[["Partida","Metrado","Mano de obra","Gastos op.","Materiales","Costo","Precio","Utilidad"]],
+        body:r.filas.map(({c:x}) => { const co = (x.moU + x.goU + (todo ? x.matU : 0)) * x.m; return [x.nombre, num(x.m) + " " + x.und, sol(x.moU*x.m), sol(x.goU*x.m), todo ? sol(x.matU*x.m) : "—", sol(co), sol(x.importe), sol(x.importe - co)]; }),
+        foot:[["TOTAL", "", "", "", "", sol(r.costo), sol(r.subtotal), sol(r.utilidad)]],
+        footStyles:{ fontStyle:"bold", fillColor:false, textColor:NEG, halign:"right", lineWidth:{ top:0.5, bottom:0.5, left:0, right:0 } },
+        headStyles:{ ...tabla.headStyles, halign:"center" },
+        columnStyles:{ 1:{ halign:"right" }, 2:{ halign:"right" }, 3:{ halign:"right" }, 4:{ halign:"right" }, 5:{ halign:"right" }, 6:{ halign:"right" }, 7:{ halign:"right" } } });
+      y = doc.lastAutoTable.finalY + 6; y = espacio(y, 30); y = titulo("Cuadrilla por partida", y);
+      doc.autoTable({ ...tabla, startY:y, styles:{ ...tabla.styles, fontSize:9 },
+        head:[["Partida","Trabajador","Cuadrilla","Rend./día","Jornal","Costo por und."]],
+        body:r.filas.flatMap(({c:x}) => x.cuadrilla.map(q => [x.nombre, q.t, num(q.cu), num(q.rend) + " " + x.und, sol(q.jornal), sol(q.u)])),
+        headStyles:{ ...tabla.headStyles, halign:"center" },
+        columnStyles:{ 2:{ halign:"right" }, 3:{ halign:"right" }, 4:{ halign:"right" }, 5:{ halign:"right" } } });
+      parrafo("Gastos generales " + g.gg + " % y utilidad " + g.utilidad + " % sobre el costo directo. Rendimientos y precios referenciales.", doc.lastAutoTable.finalY + 5, 9);
+    }
+
+    // Pie de página en todas las hojas
+    const n = doc.getNumberOfPages();
+    for(let i = 1; i <= n; i++){
+      doc.setPage(i); doc.setDrawColor(NEG); doc.setLineWidth(0.2); doc.line(M, 297-16, W-M, 297-16);
+      doc.setFont(F, "normal"); doc.setFontSize(8.5); doc.setTextColor(NEG);
+      doc.text(["Presupuesto", codigo, emisor].filter(Boolean).join(" · "), M, 297-11.5);
+      doc.text("Página " + i + " de " + n, W-M, 297-11.5, { align:"right" });
+    }
+    const nom = ("Presupuesto " + (o.cliente || (calc ? "" : o.nombre) || "") + " " + today()).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
+    doc.save(nom + ".pdf");
+    toast("PDF listo");
+  } catch(err){ console.error(err); toast("No se pudo crear el PDF"); }
+  finally{ b.disabled = false; }
+}
 
 /* ---------- Diálogos de obra ---------- */
 let obraEdit = null, presNueva = null;
