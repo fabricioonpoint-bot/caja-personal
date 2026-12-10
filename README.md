@@ -216,3 +216,8 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 - Trae: encabezado con los datos de Mis precios, número de presupuesto y fecha; tabla de partidas; total; el monto en letras ("Son: …"); condiciones con adelanto y saldo; validez de la oferta; firmas; y "Página x de y".
 - Anexos opcionales: materiales y análisis de costos (uso interno).
 - Si el generador no carga (sin internet), se usa la impresión del navegador con el mismo estilo formal.
+
+## Mi cuenta y la imagen formal (dic 2026)
+- "Compartir" ahora se llama **Mi cuenta**. Arriba hay una tarjeta con nombre, correo, Mi perfil y Cerrar sesión; debajo, el reporte en PDF y compartir la cuenta. Se ve siempre, también si estás mirando una cuenta compartida (en ese caso sin la parte de dar acceso).
+- En el teléfono, la barra de abajo muestra solo Resumen, Movimientos, Conductor, Obras y Mi cuenta. Aprende y Comando (solo para el administrador) pasan a la tarjeta de Mi cuenta.
+- La imagen del presupuesto tiene el mismo diseño formal del PDF: hoja A4 en blanco y negro, letra Times, y materiales opcionales al final.

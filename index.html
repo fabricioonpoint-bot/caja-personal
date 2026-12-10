@@ -657,6 +657,15 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
 .acct-band.shared{background:var(--accent-soft);border-color:var(--accent)}
 .share-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .check{display:flex;gap:8px;align-items:center;font-size:14px}
+.cuenta-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cc-av{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.cc-info{display:grid;gap:2px;flex:1;min-width:160px}
+.cc-info b{font-size:17px}
+.cc-info .meta{font-size:13.5px;overflow-wrap:anywhere}
+.cc-acc{display:flex;gap:8px;flex-wrap:wrap}
+.btn.danger-ghost{background:none;border:1px solid #FDA4AF;color:#BE123C}
+.btn.danger-ghost:hover{background:#FFF1F2}
+.solo-movil{display:none!important}
 .mobile-acct{display:none;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:8px}
 
 /* ---------- Tableta ---------- */
@@ -684,6 +693,9 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
 
 /* ---------- Teléfono ---------- */
 @media (max-width:820px){
+  .side nav #nav-aprende,.side nav #nav-cuentas{display:none!important}
+  .solo-movil:not([hidden]){display:inline-flex!important}
+  .side nav button{min-width:0;white-space:nowrap}
   #app{grid-template-columns:1fr}
   .side{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px)) 10px;height:auto;top:auto;flex-direction:row;padding:6px;z-index:20;gap:0;border-radius:20px;box-shadow:0 12px 30px -10px rgb(30 27 75/.6)}
   .side::after{display:none}
@@ -845,7 +857,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       <button data-view="obras" id="nav-obras" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-9l7-5 7 5v9"/><path d="M10 20v-5h4v5"/></svg>Obras</button>
       <button data-view="aprende" id="nav-aprende"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/><path d="M8 21h8"/></svg>Aprende</button>
       <button data-view="atajo" hidden><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Atajo iPhone</button>
-      <button data-view="compartir" id="nav-compartir"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="7" r="2.5"/><path d="M2.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M14.5 13.2c.7-.4 1.6-.6 2.5-.6 2.3 0 4.1 1.3 4.6 3.9"/></svg>Compartir</button>
+      <button data-view="compartir" id="nav-compartir"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6"/></svg>Mi cuenta</button>
       <button type="button" id="nav-cuentas" hidden onclick="location.href='comando/index.html'"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/></svg>Comando</button>
     </nav>
     <div class="who"><span id="who-email"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="mi-perfil" type="button">Mi perfil</button><button id="logout">Cerrar sesión</button></div></div>
@@ -958,13 +970,22 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
         </table></div>
         <div class="list-mobile" id="m-list"></div>
       </div>
-      <div class="mobile-acct"><span id="who-email-m"></span><span style="display:flex;gap:8px"><button class="btn small ghost" id="mi-perfil-m" type="button">Mi perfil</button><button class="btn small ghost" id="logout-m">Cerrar sesión</button></span></div>
     </section>
 
     <!-- COMPARTIR -->
     <section id="v-compartir" hidden style="display:grid;gap:18px">
       <div class="top">
-        <div><h2>Compartir</h2><div class="sub">Tu reporte en PDF para enviarlo o guardarlo, y quién más puede ver tu cuenta</div></div>
+        <div><h2>Mi cuenta</h2><div class="sub">Tus datos, tu reporte en PDF y quién más puede ver tu cuenta</div></div>
+      </div>
+      <div class="panel cuenta-card">
+        <div class="cc-av" id="cc-av" aria-hidden="true"></div>
+        <div class="cc-info"><b id="cc-nombre"></b><span class="meta" id="cc-correo"></span></div>
+        <div class="cc-acc">
+          <button class="btn small ghost" type="button" id="cc-perfil"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6"/></svg>Mi perfil</button>
+          <button class="btn small ghost solo-movil" type="button" id="cc-aprende"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>Aprende</button>
+          <button class="btn small ghost solo-movil" type="button" id="cc-comando" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/></svg>Comando</button>
+          <button class="btn small danger-ghost" type="button" id="cc-salir"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>Cerrar sesión</button>
+        </div>
       </div>
       <div class="panel rep">
         <div class="rep-cab">
@@ -1893,7 +1914,7 @@ function renderAcct(){
   const propia = state.demo || !state.cuenta || state.cuenta.propia;
   const sinRegistro = !propia && !state.cuenta.registrar;
   $$("[data-new],.foto-btn").forEach(b=> b.hidden = sinRegistro);
-  $("#nav-compartir").hidden = !state.demo && !propia;
+  $("#nav-compartir").hidden = false;
   // Atajo iPhone fuera del menú por ahora: se explicará con videos tutoriales
   $$('.side nav button[data-view="atajo"]').forEach(b=> b.hidden = true);
   const band = $("#acct-band");
@@ -1913,18 +1934,18 @@ $("#acct-sel").onchange = async e => {
   state.pulso = null;
   try{ await api.load(); } catch(err){ toast(traducir(err)); }
   refirmar();
-  if(!state.cuenta.propia && ["atajo","compartir","cuentas"].includes(state.view)) go("resumen"); else { renderAcct(); render(); }
+  if(!state.cuenta.propia && ["atajo","cuentas"].includes(state.view)) go("resumen"); else { renderAcct(); render(); }
 };
 
 function showApp(label){
   $("#auth").hidden = true; $("#onboard").hidden = true; $("#app").hidden = false;
   if(state.user && !state.demo) label = nombreDe(state.user);
-  $("#who-email").textContent = label; $("#who-email-m").textContent = label;
+  $("#who-email").textContent = label;
   $("#demo-band").hidden = !state.demo;
   renderAcct(); render();
 }
 async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; showAuth(); }
-$("#logout").onclick = logout; $("#logout-m").onclick = logout;
+$("#logout").onclick = logout; $("#cc-salir").onclick = logout; $("#cc-aprende").onclick = () => go("aprende"); $("#cc-comando").onclick = () => { location.href = "comando/index.html"; };
 
 
 /* ---------- Vistas ---------- */
@@ -2751,7 +2772,13 @@ async function guardarMulti(otro, err){
 function sMsg(t, err){ const el=$("#s-msg"); el.textContent=t; el.className="msg"+(err?" err":" ok"); el.hidden=!t; }
 async function renderCompartir(){
   pintarReporte();
-  $("#cmp-t").hidden = $("#cmp-grid").hidden = !!state.demo; $("#cmp-t").nextElementSibling.hidden = !!state.demo;
+  const nom = state.demo ? "Cuenta de ejemplo" : (nombreDe(state.user || { email:"" }) || ""), correo = state.demo ? "Nada se guarda" : ((state.user && state.user.email) || "");
+  $("#cc-nombre").textContent = nom; $("#cc-correo").textContent = correo === nom ? "" : correo;
+  $("#cc-av").textContent = (nom.replace(/@.*/, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("") || "?").toUpperCase();
+  $("#cc-salir").textContent = ""; $("#cc-salir").insertAdjacentHTML("beforeend", '<svg class="i" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>' + (state.demo ? "Salir del ejemplo" : "Cerrar sesión"));
+  $("#cc-comando").hidden = !state.admin;
+  const ajena = !state.demo && state.cuenta && !state.cuenta.propia;
+  $("#cmp-t").hidden = $("#cmp-grid").hidden = !!state.demo || ajena; $("#cmp-t").nextElementSibling.hidden = !!state.demo || ajena;
   if(state.demo || !state.cuenta || !state.cuenta.propia) return;
   const { data, error } = await sb.from("accesos").select("id,invitado_correo,puede_registrar,created_at").eq("dueno_id", state.user.id).order("created_at");
   if(error){ $("#s-list").innerHTML = `<div class="empty">${esc(traducir(error))}</div>`; return; }
@@ -4100,67 +4127,127 @@ $("#pr-body").addEventListener("click", e => {
 });
 
 // Imagen del presupuesto (para mandar por WhatsApp): se dibuja en un canvas en el navegador
+// Imagen del presupuesto con el mismo diseño formal del PDF: hoja A4 en blanco y negro, letra Times.
 async function imagenPresupuesto(){
   const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
-  const r = calcPresupuesto(presEdit || o.presupuesto), E = state.precios.empresa || {}, g = r.cfg.params;
+  const r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {}, g = r.cfg.params, cond = COND_BASE, todo = r.todo;
   if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return null; }
+  const conMat = $("#pdf-mat").checked && r.mats.length;
+  // Medidas en milímetros, como en el PDF; K = píxeles por mm (A4 a ~190 ppp)
+  const PW = 210, M = 20, K = 7.5, PH = 297 + (conMat ? 40 + r.mats.length * 7 : 0);
+  const cv = document.createElement("canvas"); cv.width = Math.round(PW*K); cv.height = Math.round(PH*K);
+  const x = cv.getContext("2d"); x.scale(K, K);
+  x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.textBaseline = "alphabetic";
+  const FAM = "'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif", GRIS = "#e1e1e1";
+  const fnt = (pt, est) => { x.font = `${est || ""} ${(pt*0.3528).toFixed(3)}px ${FAM}`.trim(); };
+  const txt = (t, px, py, pt, est, al) => { fnt(pt, est); x.textAlign = al || "left"; x.fillText(t, px, py); x.textAlign = "left"; };
+  const ancho = (t, pt, est) => { fnt(pt, est); return x.measureText(t).width; };
+  const partir = (t, max, pt, est) => { fnt(pt, est); const out = []; String(t).split("\n").forEach(par => { let l = ""; par.split(/\s+/).forEach(p => { const n = l ? l + " " + p : p; if(x.measureText(n).width > max && l){ out.push(l); l = p; } else l = n; }); out.push(l); }); return out; };
+  const linea = (x1, y1, x2, y2, w) => { x.lineWidth = w || 0.25; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
+  const caja = (bx, by, bw, bh, relleno) => { if(relleno){ x.fillStyle = relleno; x.fillRect(bx, by, bw, bh); x.fillStyle = "#000"; } x.lineWidth = 0.25; x.strokeRect(bx, by, bw, bh); };
+  const barra = (t, bx, by, bw) => { caja(bx, by, bw, 5.5, GRIS); txt(t, bx + 2, by + 3.9, 9.5, "bold"); return by + 5.5; };
+  const sol = n => "S/ " + Math.abs(Number(n||0)).toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const sin = n => sol(n).replace("S/ ", "");
+  const num = v => Number(v).toLocaleString("es-PE",{maximumFractionDigits:2});
+  const nd = nombreDe(state.user||{email:""}) || "", emisor = P.nombre || (nd.includes("@") ? "" : nd);
+  const d = new Date(), fechaCorta = d.toLocaleDateString("es-PE",{ day:"2-digit", month:"2-digit", year:"numeric" });
+  const codigo = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
   try{ await document.fonts.ready; }catch(e){}
-  const W = 1080, M = 64, conMat = $("#pdf-mat").checked && r.mats.length;
-  const cv = document.createElement("canvas"), x = cv.getContext("2d");
-  const D = "Sora, 'Segoe UI', sans-serif", B = "'Plus Jakarta Sans', 'Segoe UI', sans-serif";
-  const lineas = (t, max, font) => { x.font = font; const w = String(t).split(/\s+/), out = []; let l = ""; w.forEach(p => { const n = l ? l + " " + p : p; if(x.measureText(n).width > max && l){ out.push(l); l = p; } else l = n; }); if(l) out.push(l); return out; };
-  // Primero se mide el alto
-  const filas = r.filas.map(({c}) => ({ c, d: lineas(c.desc, 430, `400 22px ${B}`) }));
-  let H = 360 + filas.reduce((a,f) => a + 64 + f.d.length*28, 0) + 330 + 250 + (conMat ? 90 + r.mats.length*44 : 0) + 150;
-  cv.width = W * 2; cv.height = H * 2; x.scale(2, 2);
-  x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
-  // Cabecera
-  const grad = x.createLinearGradient(0, 0, W, 220); grad.addColorStop(0, "#1E1B4B"); grad.addColorStop(.6, "#3B1A78"); grad.addColorStop(1, "#0F5F5C");
-  x.fillStyle = grad; x.fillRect(0, 0, W, 220);
-  x.fillStyle = "#fff"; x.font = `700 40px ${D}`; x.fillText(E.nombre || nombreDe(state.user||{email:""}) || "Maestro de obra", M, 86);
-  x.font = `500 22px ${B}`; x.globalAlpha = .85; x.fillText([E.responsable, E.telefono, E.ruc ? "RUC " + E.ruc : ""].filter(Boolean).join("  ·  ") || "Presupuesto de obra", M, 124); x.globalAlpha = 1;
-  x.font = `800 30px ${D}`; x.textAlign = "right"; x.fillText("PRESUPUESTO", W - M, 86);
-  x.font = `500 20px ${B}`; x.fillText(fDate(today()), W - M, 120); x.textAlign = "left";
-  x.font = `600 22px ${B}`; x.fillText(r.todo ? "Materiales y mano de obra" : "Servicio de mano de obra", M, 184);
-  // Datos
-  let y = 270;
-  const dato = (k, v, xx) => { x.fillStyle = "#6B6785"; x.font = `600 18px ${B}`; x.fillText(k.toUpperCase(), xx, y); x.fillStyle = "#16132B"; x.font = `600 24px ${B}`; x.fillText(String(v||"—").slice(0, 34), xx, y + 32); };
-  if(!calc || o.cliente || o.ubicacion){ dato("Cliente", o.cliente, M); dato("Obra", calc ? "—" : o.nombre, M + 340); dato("Lugar", o.ubicacion, M + 680); y += 80; }
-  else y -= 10;
-  // Partidas
-  x.fillStyle = "#F0EEF8"; x.fillRect(M - 12, y, W - 2*M + 24, 44);
-  x.fillStyle = "#4C1D95"; x.font = `700 18px ${B}`;
-  x.fillText("TRABAJO", M, y + 29); x.textAlign = "right"; x.fillText("CANTIDAD", 680, y + 29); x.fillText("P. UNIT.", 850, y + 29); x.fillText("IMPORTE", W - M, y + 29); x.textAlign = "left";
-  y += 44;
-  filas.forEach(({c, d}, i) => {
-    y += 40; x.fillStyle = "#16132B"; x.font = `700 24px ${B}`; x.fillText(`${i+1}. ${c.nombre}`, M, y);
-    x.textAlign = "right"; x.font = `600 22px ${B}`; x.fillText(`${n2(c.m)} ${c.und}`, 680, y); x.fillText(fmt(c.tarifa), 850, y); x.font = `800 24px ${B}`; x.fillText(fmt(c.importe), W - M, y); x.textAlign = "left";
-    x.fillStyle = "#6B6785"; x.font = `400 20px ${B}`; d.forEach(l => { y += 28; x.fillText(l, M + 28, y); });
-    y += 20; x.strokeStyle = "#E4E1F0"; x.lineWidth = 1; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke();
+
+  // Encabezado
+  let y = 24; const tit = "PRESUPUESTO DE OBRA";
+  txt(tit, PW - M, y, 21, "bold", "right");
+  if(emisor){ const max = PW - 2*M - ancho(tit, 21, "bold") - 6; txt(partir(emisor, max, 12)[0], M, y, 12); }
+  linea(M, y + 2.5, PW - M, y + 2.5, 0.6);
+  y += 9;
+  const lin = [P.responsable, P.ruc ? "RUC: " + P.ruc : "", P.telefono ? "Teléfono: " + P.telefono : "", "Lima, Perú"].filter(Boolean);
+  lin.forEach((t, i) => txt(t, M + 2, y + i*4.4, 9.5));
+  const bx = PW - M - 70;
+  caja(bx, y - 3.5, 35, 5.5, GRIS); caja(bx + 35, y - 3.5, 35, 5.5, GRIS); caja(bx, y + 2, 35, 6); caja(bx + 35, y + 2, 35, 6);
+  txt("PRESUPUESTO N.°", bx + 17.5, y + 0.4, 9, "bold", "center"); txt("FECHA", bx + 52.5, y + 0.4, 9, "bold", "center");
+  txt(codigo, bx + 17.5, y + 6.2, 10, "", "center"); txt(fechaCorta, bx + 52.5, y + 6.2, 10, "", "center");
+  y = Math.max(y + lin.length*4.4, y + 10) + 3;
+  txt(todo ? "Suministro de materiales y mano de obra" : "Servicio de mano de obra", PW - M, y, 9.5, "italic", "right"); y += 5;
+  // Para
+  y = barra("PARA", M, y, 82) + 4.5;
+  [o.cliente ? "Cliente: " + o.cliente : "Cliente: ____________________________", !calc && o.nombre ? "Obra: " + o.nombre : "", o.ubicacion ? "Ubicación: " + o.ubicacion : "", o.telefono ? "Teléfono: " + o.telefono : ""]
+    .filter(Boolean).forEach(t => { txt(partir(t, 120, 10)[0], M + 2, y, 10); y += 4.6; });
+  y += 3;
+  // Descripción del trabajo
+  const yb = y; y = barra("DESCRIPCIÓN DEL TRABAJO", M, y, PW - 2*M);
+  const desc = (o.descripcion && o.descripcion.trim()) || ((todo ? "Suministro de materiales y ejecución de: " : "Mano de obra para la ejecución de: ") + r.filas.map(({c}) => c.nombre.toLowerCase()).join(", ") + (o.ubicacion ? ", en " + o.ubicacion : "") + ".");
+  const dl = partir(desc, PW - 2*M - 4, 10).slice(0, 5);
+  dl.forEach((l, i) => txt(l, M + 2, y + 5 + i*4.7, 10));
+  const altoDesc = Math.max(13, dl.length*4.7 + 5);
+  caja(M, yb, PW - 2*M, 5.5 + altoDesc);
+  y = yb + 5.5 + altoDesc + 5;
+  // Tabla de costos
+  const cw = [PW - 2*M - 84, 15, 17, 24, 28], cx = [M]; cw.forEach((w, i) => cx.push(cx[i] + w));
+  const t0 = y;
+  caja(M, y, PW - 2*M, 6, GRIS);
+  ["Costos detallados","UND.","CANT.","PRECIO U.","IMPORTE"].forEach((h, i) => i ? txt(h, cx[i] + cw[i]/2, y + 4.2, 9.5, "bold", "center") : txt(h, M + 2, y + 4.2, 9.5, "bold"));
+  y += 6;
+  const filas = r.filas.map(({c}) => [c.nombre + (c.desc && !/^Servicio ejecutado sin materiales/i.test(c.desc) ? "\n" + c.desc : ""), c.und, num(c.m), sin(c.tarifa), sin(c.importe)]);
+  if(g.aplicarIgv){ filas.push(["Subtotal","","","",sin(r.subtotal)]); filas.push(["IGV (" + g.igv + " %)","","","",sin(r.igv)]); }
+  while(filas.length < 7) filas.push(["","","","","-"]);
+  filas.forEach(f => {
+    const ls = partir(f[0], cw[0] - 4, 10), h = Math.max(6.2, ls.length*4.3 + 2);
+    ls.forEach((l, j) => txt(l, M + 2, y + 4.3 + j*4.3, 10));
+    txt(f[1], cx[1] + cw[1]/2, y + 4.3, 10, "", "center");
+    [2,3,4].forEach(i => txt(f[i], cx[i] + cw[i] - 2, y + 4.3, 10, "", "right"));
+    y += h;
   });
-  // Totales
-  y += 30;
-  const tot = (k, v, big) => { x.textAlign = "right"; x.fillStyle = big ? "#16132B" : "#6B6785"; x.font = big ? `800 30px ${D}` : `600 22px ${B}`; x.fillText(k, 820, y); x.fillText(v, W - M, y); x.textAlign = "left"; y += big ? 48 : 36; };
-  tot("Subtotal", fmt(r.subtotal)); if(g.aplicarIgv) tot(`IGV ${g.igv} %`, fmt(r.igv));
-  x.fillStyle = "#EFE7FE"; x.fillRect(560, y - 6, W - M - 560 + 16, 60); y += 34; tot("TOTAL", fmt(r.total), true); y += 6;
-  tot(`Adelanto ${g.anticipo} %`, fmt(r.anticipo)); tot("Saldo al avanzar o entregar", fmt(r.saldo));
-  // Condiciones
-  y += 20; x.fillStyle = "#16132B"; x.font = `700 24px ${D}`; x.fillText("Condiciones", M, y); y += 36;
-  const cond = [["Plazo", presEdit.plazo || (r.dias ? `${Math.ceil(r.dias)} días aprox.` : COND_BASE.plazo)], ["Incluye", r.todo ? COND_BASE.incluyeTodo : COND_BASE.incluyeServ], ["No incluye", r.todo ? COND_BASE.noIncluyeTodo : COND_BASE.noIncluyeServ]];
-  cond.forEach(([k, v]) => { x.fillStyle = "#6B6785"; x.font = `700 20px ${B}`; x.fillText(k, M, y); x.fillStyle = "#16132B"; x.font = `400 20px ${B}`; lineas(v, W - 2*M - 170, `400 20px ${B}`).forEach((l, j) => { x.fillText(l, M + 170, y + j*28); y += j ? 28 : 0; }); y += 36; });
-  // Materiales
+  cx.forEach(px => linea(px, t0 + 6, px, y));
+  linea(M, y, PW - M, y);
+  caja(M, y, cx[2] - M, 7); caja(cx[2], y, cx[4] - cx[2], 7); caja(cx[4], y, cw[4], 7);
+  txt("¡Gracias por su confianza!", (M + cx[2])/2, y + 4.8, 10.5, "italic", "center");
+  txt("TOTAL", (cx[2] + cx[4])/2, y + 4.8, 10.5, "bold", "center");
+  txt(sol(r.total), PW - M - 2, y + 4.8, 10.5, "bold", "right");
+  y += 7 + 6;
+  // Son
+  txt("Son:", M, y, 10, "bold");
+  const son = partir(enLetras(r.total), PW - 2*M - 10, 10); son.forEach((l, i) => txt(l, M + 10, y + i*4.7, 10)); y += son.length*4.7 + 3;
+  // Nota y condiciones
+  const nota = "Nota: este presupuesto no es un contrato ni una factura. Es nuestra mejor estimación del precio total para completar el trabajo descrito, y puede variar si cambian las medidas o el alcance; cualquier trabajo adicional se informará y presupuestará antes de ejecutarlo." + (g.aplicarIgv ? "" : " Los precios no incluyen IGV.");
+  linea(M, y + 0.8, M + 9, y + 0.8);
+  const nl = partir(nota, PW - 2*M - 11, 9.5); nl.forEach((l, i) => txt(l, M + 11, y + i*4.3, 9.5)); y += nl.length*4.3 + 2;
+  const plazo = presEdit.plazo || (r.dias ? Math.ceil(r.dias) + " días calendario aproximadamente" : cond.plazo);
+  [["Plazo de ejecución:", plazo + "."], ["Forma de pago:", "adelanto del " + g.anticipo + " % (" + sol(r.anticipo) + ") al iniciar y saldo de " + sol(r.saldo) + " según avance o a la entrega."],
+   ["Incluye:", todo ? cond.incluyeTodo : cond.incluyeServ], ["No incluye:", todo ? cond.noIncluyeTodo : cond.noIncluyeServ], ["Validez:", "15 días calendario desde la fecha de emisión."]]
+    .forEach(([k, v]) => { txt(k, M + 11, y, 9.5, "bold"); const vl = partir(v, PW - 2*M - 48, 9.5); vl.forEach((l, i) => txt(l, M + 46, y + i*4.3, 9.5)); y += vl.length*4.3 + 0.6; });
+  // Firmas
+  y += 13;
+  const fx = [M + 5, PW/2 + 10], fw = 65, quien = P.responsable || emisor;
+  fx.forEach(px => linea(px, y, px + fw, y, 0.3));
+  if(quien) txt(quien, fx[0] + fw/2, y + 5, 10, "bold", "center");
+  if(o.cliente) txt(o.cliente, fx[1] + fw/2, y + 5, 10, "bold", "center");
+  txt("Responsable de obra", fx[0] + fw/2, y + (quien ? 9.5 : 5), 9, "", "center");
+  txt("Conformidad del cliente · DNI", fx[1] + fw/2, y + (o.cliente ? 9.5 : 5), 9, "", "center");
+  y += 15;
+  txt("Para coordinar el inicio del trabajo o resolver cualquier consulta, comuníquese con nosotros.", PW/2, y, 9.5, "bold", "center");
+  const contacto = [P.responsable || emisor, P.telefono].filter(Boolean).join(" · ");
+  if(contacto) txt("[" + contacto + "]", PW/2, y + 4.5, 9.5, "bold", "center");
+  y += 10;
+  // Materiales (opcional), en la misma imagen
   if(conMat){
-    y += 10; x.fillStyle = "#16132B"; x.font = `700 24px ${D}`; x.fillText(r.todo ? "Materiales incluidos" : "Materiales que necesitas comprar", M, y); y += 14;
-    r.mats.forEach(m => { y += 40; x.fillStyle = "#16132B"; x.font = `500 21px ${B}`; x.fillText(m.n, M, y); x.textAlign = "right"; x.font = `700 21px ${B}`; x.fillText(`${n2(m.cant)} ${m.u}`, W - M, y); x.textAlign = "left"; });
-    y += 20;
+    y += 4; linea(M, y, PW - M, y, 0.6); y += 7;
+    txt("MATERIALES", M, y, 11, "bold");
+    txt(todo ? "Incluidos en el presupuesto" : "No incluidos · precios referenciales", PW - M, y, 9.5, "italic", "right"); y += 3;
+    const mw = [PW - 2*M - 66, 15, 22, 29], mx = [M]; mw.forEach((w, i) => mx.push(mx[i] + w));
+    const m0 = y; caja(M, y, PW - 2*M, 6, GRIS);
+    ["Material","UND.","CANTIDAD","COSTO EST."].forEach((h, i) => i ? txt(h, mx[i] + mw[i]/2, y + 4.2, 9.5, "bold", "center") : txt(h, M + 2, y + 4.2, 9.5, "bold"));
+    y += 6;
+    r.mats.forEach(m => { txt(m.n, M + 2, y + 4.3, 10); txt(m.u, mx[1] + mw[1]/2, y + 4.3, 10, "", "center"); txt(num(m.cant), mx[2] + mw[2] - 2, y + 4.3, 10, "", "right"); txt(sin(m.costo), mx[3] + mw[3] - 2, y + 4.3, 10, "", "right"); y += 6.2; });
+    mx.forEach(px => linea(px, m0 + 6, px, y)); linea(M, y, PW - M, y);
+    caja(M, y, mx[3] - M, 7); caja(mx[3], y, mw[3], 7);
+    txt("TOTAL REFERENCIAL", mx[3] - 2, y + 4.8, 10, "bold", "right"); txt(sol(r.matTot), PW - M - 2, y + 4.8, 10, "bold", "right");
+    y += 12;
   }
-  // Pie
-  y += 30; x.fillStyle = "#6B6785"; x.font = `400 18px ${B}`;
-  x.fillText(`Precios ${g.aplicarIgv ? "con" : "sin"} IGV. Trabajos adicionales se presupuestan aparte.`, M, y);
-  x.fillText("Hecho con Caja Personal", M, y + 30);
-  const fin = Math.ceil(y + 70);
-  if(fin < H){ const c2 = document.createElement("canvas"); c2.width = W*2; c2.height = fin*2; c2.getContext("2d").drawImage(cv, 0, 0); return { cv: c2, nombre: `Presupuesto ${o.cliente || o.nombre || ""}`.trim() }; }
-  return { cv, nombre: `Presupuesto ${o.cliente || o.nombre || ""}`.trim() };
+  // Recortar al contenido, sin bajar de una hoja A4
+  const fin = Math.max(297, y + 8);
+  const c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = Math.round(fin*K);
+  const x2 = c2.getContext("2d"); x2.fillStyle = "#fff"; x2.fillRect(0, 0, c2.width, c2.height); x2.drawImage(cv, 0, 0);
+  return { cv: c2, nombre: `Presupuesto ${o.cliente || (calc ? "" : o.nombre) || ""}`.trim() };
 }
 let imgBlob = null, imgNombre = "Presupuesto.png";
 $("#pr-img").onclick = async () => {
@@ -4188,7 +4275,7 @@ const TUTORIALES = [
   { id:"T03", t:"Lee tu Resumen", dur:"1 min", video:"", pasos:["Arriba: tu caja de todos los meses y si este mes sale más o menos","Abajo: elige un mes en Por periodo","Gastos y entradas por categoría"], accion:"resumen", btn:"Ver mi resumen" },
   { id:"T04", t:"Busca, corrige y elimina", dur:"1 min", video:"", pasos:["Entra a Movimientos y filtra o busca","Toca un movimiento para editarlo","Para borrar, confirma escribiendo el monto"], accion:"movimientos", btn:"Ir a movimientos" },
   { id:"T05", t:"Tu hoja de cálculo personal", dur:"1 min", video:"", pasos:["Abre Mi perfil → Tu hoja de cálculo personal","Crea tu clave y abre una hoja nueva en tu Drive","Pega la fórmula en A1: se llena sola"], accion:"perfil", btn:"Abrir mi perfil" },
-  { id:"T06", t:"Tu reporte en PDF y compartir tu cuenta", dur:"1 min", video:"", pasos:["En Compartir, elige el mes","Descarga o envía el PDF por WhatsApp","Da acceso a un familiar si quieres"], accion:"compartir", btn:"Ir a compartir" },
+  { id:"T06", t:"Tu reporte en PDF y compartir tu cuenta", dur:"1 min", video:"", pasos:["Entra a Mi cuenta y elige el mes","Descarga o envía el PDF por WhatsApp","Da acceso a un familiar si quieres"], accion:"compartir", btn:"Ir a Mi cuenta" },
   { id:"T07", t:"Anota desde tu iPhone con el atajo", dur:"3 min", video:"", pasos:["Genera tu clave personal","Arma el atajo Gastos e Ingresos","Úsalo con Siri o desde la pantalla de inicio"], accion:"atajo", btn:"Ver la guía del atajo", avanzado:true },
   { id:"T08", t:"Conductor: tu jornada y tu meta", dur:"1 min", video:"", pasos:["Registra la jornada por app, km y horas","Mira tu utilidad por hora y por km","Sigue tu meta en el calendario"], accion:"taxi", btn:"Ir a Conductor", plan:"taxista" },
   { id:"T09", t:"Obras: presupuesto, cobros y PDF", dur:"2 min", video:"", pasos:["Crea la obra y su presupuesto por metrado","Anota cobros y gastos","Descarga el PDF para tu cliente"], accion:"obras", btn:"Ir a Obras", plan:"obra" }
@@ -4462,7 +4549,7 @@ function abrirPerfil(aviso){
   $("#pf-pass").value = ""; $("#pf-pass2").value = ""; $("#pf-msg").hidden = true; $("#pf-no").textContent = aviso ? "Ahora no" : "Cerrar";
   $("#perfil-dlg").showModal(); setTimeout(() => (aviso && !f.telefono ? $("#pf-tel") : $("#pf-nombre")).focus(), 50);
 }
-$("#mi-perfil").onclick = () => abrirPerfil(false); $("#mi-perfil-m").onclick = () => abrirPerfil(false);
+$("#mi-perfil").onclick = () => abrirPerfil(false); $("#cc-perfil").onclick = () => abrirPerfil(false);
 $("#pf-no").onclick = () => { recordar("perfil-luego-"+state.user.id+"-"+today(), "1"); $("#perfil-dlg").close(); };
 $("#pf-act").onclick = () => { $("#perfil-dlg").close(); go("resumen"); $("#mis-act").click(); };
 $("#perfil-form").addEventListener("submit", async e => {
@@ -4484,7 +4571,7 @@ $("#perfil-form").addEventListener("submit", async e => {
     state.perfil = data;
     await sb.auth.updateUser({ data:{ nombre, nombres, apellidos, telefono: tel || null, ...(nac ? { fecha_nacimiento: nac, edad } : {}) } });
     if(p1){ const r = await sb.auth.updateUser({ password: p1 }); if(r.error) throw r.error; }
-    $("#who-email").textContent = nombre; $("#who-email-m").textContent = nombre;
+    $("#who-email").textContent = nombre;
     $("#perfil-dlg").close(); toast(p1 ? "Perfil y contraseña guardados" : "Perfil guardado");
   } catch(err){ msg(traducir(err), true); }
   finally{ b.disabled = false; }
