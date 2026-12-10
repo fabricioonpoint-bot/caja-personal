@@ -222,6 +222,44 @@ tr.pr-exp td{background:var(--surface-2);border-radius:0 0 12px 12px;padding:12p
 .cr-row small{grid-column:1/-1;color:var(--muted);font-size:12px}
 .cr-row.tot{font-weight:800;border-bottom:0;font-size:15px}
 .cr-row .v{font-weight:700;white-space:nowrap}
+.img-pags{display:grid;gap:14px;max-height:64vh;overflow:auto;padding:2px}
+.img-pag{margin:0;display:grid;gap:8px;justify-items:center}
+.img-pag .img-prev{max-height:none;width:100%;max-width:560px}
+#doc-dlg{overflow:hidden}
+#doc-dlg .sheet{gap:12px;display:flex;flex-direction:column;max-height:calc(100dvh - 32px);padding-bottom:16px}
+.de-scroll{overflow:auto;flex:1;min-height:0;padding:2px 4px 4px 2px;margin:0 -4px 0 -2px}
+#doc-tabs button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 2px 8px -3px rgb(30 27 75/.25)}
+#doc-dlg textarea{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%;resize:vertical;background:var(--surface);color:inherit;line-height:1.4}
+.de-body{display:grid;gap:14px}
+.de-g{border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:0;display:grid;gap:10px;min-width:0}
+.de-g legend{font-weight:800;padding:0 6px;font-size:14px}
+.de-list{display:grid;gap:10px}
+.de-row{display:grid;grid-template-columns:26px 1fr 1fr 70px 82px 96px 96px 30px;gap:6px 8px;align-items:end;padding:10px;border-radius:12px;background:var(--surface-2)}
+.de-row.mat{grid-template-columns:26px 2fr 70px 90px 96px 96px 30px}
+.de-row input,.de-op input{width:100%;min-width:0;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font:inherit;font-size:14px;color:inherit}
+.de-row label,.de-op label{display:grid;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.de-n{font-weight:800;color:var(--muted);font-size:12px;align-self:center}
+.de-imp{font-weight:800;text-align:right;align-self:center;font-variant-numeric:tabular-nums;font-size:14px}
+.de-x{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);align-self:center;padding:2px}
+.de-x:hover{color:#BE123C}
+.de-op{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.de-op label:not(.check){width:96px}
+.de-foot{display:grid;gap:10px;background:var(--surface);padding-top:12px;border-top:1px solid var(--line)}
+.de-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.de-tot b{color:var(--fg)}
+.de-big{font-size:20px}
+.de-opc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+@media (max-width:820px){
+  .de-row,.de-row.mat{grid-template-columns:1fr 1fr 1fr;position:relative;padding:10px 34px 10px 10px}
+  .de-row .de-n{display:none}
+  .de-row .de-t,.de-row .de-s{grid-column:1/-1}
+  .de-row .de-imp{grid-column:1/-1;text-align:left}
+  .de-row .de-x{position:absolute;top:6px;right:6px}
+  #doc-dlg .sheet{max-height:92dvh}
+  #doc-dlg .foto-head p{display:none}
+  .de-opc{font-size:12.5px}
+  .de-foot .actions .btn{flex:1 1 auto}
+}
 .img-prev{max-width:100%;max-height:62vh;border-radius:12px;border:1px solid var(--line);justify-self:center;background:#fff}
 @media (max-width:820px){ tr.pr-exp td{grid-column:1/-1} .pr-t tr.pr-exp{display:block;border:0;padding:0;margin-top:-6px} }
 .pr-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
@@ -1173,14 +1211,11 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
             <div class="tw"><table><thead><tr><th>Material</th><th>Und.</th><th class="r">Cantidad</th><th class="r">Precio ref.</th><th class="r">Costo</th><th>Partidas</th></tr></thead><tbody id="pr-mats"></tbody></table></div>
           </div>
           <div class="panel">
-            <div id="pdf-opc" style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
-              <label class="check"><input type="checkbox" id="pdf-mat" checked> Incluir materiales</label>
-              <label class="check"><input type="checkbox" id="pdf-ana"> Análisis de costos (solo para ti)</label>
-            </div>
+            <p class="meta" style="margin:0 0 10px;font-size:13.5px">Antes de descargar puedes revisar y corregir el documento: textos, trabajos, precios y materiales.</p>
             <div class="sticky-acc">
               <span class="chip warn" id="pr-sucio" hidden>Cambios sin guardar</span>
-              <button class="btn small" id="pr-img" type="button">Generar imagen del presupuesto</button>
-              <button class="btn small ghost" id="pr-pdf" type="button">PDF</button>
+              <button class="btn small" id="pr-img" type="button">Preparar presupuesto</button>
+              <button class="btn small ghost" id="pr-pdf" type="button">Lista de materiales</button>
               <button class="btn small ghost" id="pr-usar" type="button">Guardar y usar como precio final</button>
               <button class="btn small" id="pr-guardar" type="button">Guardar presupuesto</button>
               <button class="btn small" id="pr-nueva" type="button">Guardar como obra nueva</button>
@@ -1415,11 +1450,51 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
   </div>
 </dialog>
 
+<dialog id="doc-dlg" aria-labelledby="doc-t" class="ancho">
+  <div class="sheet">
+    <div class="foto-head"><div><h3 style="font-size:20px" id="doc-t">Revisa tu documento</h3><p class="meta" style="margin:4px 0 0;font-size:14px">Corrige lo que necesites y recién descarga. Estos cambios son solo para el documento, no cambian tu calculadora.</p></div><button type="button" class="x" id="doc-x" aria-label="Cerrar">×</button></div>
+    <div class="seg" id="doc-tabs"><button type="button" data-h="pres">Presupuesto</button><button type="button" data-h="mat">Lista de materiales</button></div>
+    <div class="de-body de-scroll">
+      <fieldset class="de-g"><legend>Cliente y obra</legend>
+        <div class="row2"><div class="field"><label for="de-cli">Cliente</label><input id="de-cli" data-f="cliente"></div><div class="field"><label for="de-ctel">Teléfono del cliente</label><input id="de-ctel" data-f="ctel" inputmode="tel"></div></div>
+        <div class="row2"><div class="field"><label for="de-obra">Obra</label><input id="de-obra" data-f="obra"></div><div class="field"><label for="de-ubic">Ubicación</label><input id="de-ubic" data-f="ubic"></div></div>
+      </fieldset>
+      <div id="doc-pres" class="de-body">
+        <div class="field"><label for="de-tipo">Tipo de servicio</label><input id="de-tipo" data-f="tipo"></div>
+        <div class="field"><label for="de-desc">Descripción del trabajo</label><textarea id="de-desc" data-f="desc" rows="3"></textarea></div>
+        <fieldset class="de-g"><legend>Trabajos</legend>
+          <div id="doc-filas" class="de-list"></div>
+          <div><button type="button" class="btn small ghost" id="doc-add-fila">+ Agregar trabajo</button></div>
+          <div class="de-op"><label class="check"><input type="checkbox" data-f="igv"> Cobrar IGV</label><label>IGV %<input type="number" step="any" data-f="igvPct"></label><label>Adelanto %<input type="number" step="any" data-f="anticipo"></label></div>
+        </fieldset>
+        <fieldset class="de-g"><legend>Condiciones</legend>
+          <div class="row2"><div class="field"><label for="de-plazo">Plazo</label><input id="de-plazo" data-f="plazo"></div><div class="field"><label for="de-val">Validez</label><input id="de-val" data-f="validez"></div></div>
+          <div class="field"><label for="doc-pago">Forma de pago <span class="meta">(vacío = se calcula sola)</span></label><input id="doc-pago" data-f="pago"></div>
+          <div class="row2"><div class="field"><label for="de-inc">Incluye</label><textarea id="de-inc" data-f="incluye" rows="2"></textarea></div><div class="field"><label for="de-noinc">No incluye</label><textarea id="de-noinc" data-f="noIncluye" rows="2"></textarea></div></div>
+          <div class="field"><label for="de-nota">Nota</label><textarea id="de-nota" data-f="nota" rows="2"></textarea></div>
+        </fieldset>
+      </div>
+      <div id="doc-mat" class="de-body" hidden>
+        <div class="field"><label for="de-mnota">Nota de la lista</label><textarea id="de-mnota" data-f="matNota" rows="2"></textarea></div>
+        <fieldset class="de-g"><legend>Materiales</legend>
+          <div id="doc-mats" class="de-list"></div>
+          <div><button type="button" class="btn small ghost" id="doc-add-mat">+ Agregar material</button></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="de-foot">
+      <div class="de-tot" id="doc-tot"></div>
+      <div class="de-opc"><label class="check"><input type="checkbox" id="pdf-mat" checked> En el PDF, agregar la lista de materiales</label><label class="check"><input type="checkbox" id="pdf-ana"> Agregar análisis de costos (solo para ti)</label></div>
+      <div class="actions"><button type="button" class="btn small ghost" id="doc-reset">Restablecer</button><button type="button" class="btn ghost" id="doc-pdf">Descargar PDF</button><button type="button" class="btn" id="doc-img">Ver como imagen</button></div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="img-dlg" aria-labelledby="img-t" class="ancho">
   <div class="sheet">
     <div class="foto-head"><div><h3 style="font-size:20px" id="img-t">Tu presupuesto como imagen</h3><p class="meta" style="margin:4px 0 0;font-size:14px">Así lo verá tu cliente. Descárgalo o envíalo directo por WhatsApp.</p></div><button type="button" class="x" id="img-x" aria-label="Cerrar">×</button></div>
-    <img id="img-prev" class="img-prev" alt="Vista del presupuesto">
-    <div class="actions"><a class="btn ghost" id="img-bajar" download="Presupuesto.png" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Descargar imagen</a><button type="button" class="btn" id="img-enviar">Enviar…</button></div>
+    <div id="img-pags" class="img-pags"></div>
+    <div class="actions"><button type="button" class="btn" id="img-enviar">Enviar por WhatsApp…</button></div>
   </div>
 </dialog>
 
@@ -3394,44 +3469,7 @@ $("#pr-usar").onclick = () => guardarPres(true);
 $("#pr-nueva").onclick = () => abrirObra(null, presEdit);
 
 /* ---------- PDF (se imprime la página A4; en el diálogo se elige "Guardar como PDF") ---------- */
-function imprimirObra(){
-  const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
-  const r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {};
-  if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return; }
-  const conMat = $("#pdf-mat").checked, conAna = $("#pdf-ana").checked, hoy = fDate(today());
-  const cab = (t, s) => `<div class="a4-cab"><div><div class="a4-emp">${esc(P.nombre || nombreDe(state.user||{email:""}) || "Maestro de obra")}</div><div class="a4-meta">${esc([P.responsable, P.telefono, P.ruc ? "RUC "+P.ruc : ""].filter(Boolean).join(" · "))}</div></div><div class="a4-tit"><b>${t}</b><span>${s}</span></div></div>
-    <table class="a4-datos"><tr><td>Cliente</td><td>${esc(o.cliente||"—")}</td><td>Obra</td><td>${esc(o.nombre)}</td></tr><tr><td>Ubicación</td><td>${esc(o.ubicacion||"—")}</td><td>Fecha</td><td>${hoy}</td></tr></table>`;
-  const cond = COND_BASE, todo = r.todo;
-  let h = `<section class="a4">${cab("PRESUPUESTO DE OBRA", todo ? "Suministro de materiales y mano de obra" : "Servicio de mano de obra · materiales en hoja aparte")}
-    <table class="a4-t"><thead><tr><th>Ítem</th><th>Trabajo y alcance</th><th>Und.</th><th class="r">Metrado</th><th class="r">P. unit.</th><th class="r">Importe</th></tr></thead><tbody>
-    ${r.filas.map(({c: x}, i) => `<tr><td>${i+1}</td><td><b>${esc(x.nombre)}</b><br><span class="a4-meta">${esc(x.desc)}</span></td><td>${esc(x.und)}</td><td class="r">${n2(x.m)}</td><td class="r">${fmt(x.tarifa)}</td><td class="r">${fmt(x.importe)}</td></tr>`).join("")}</tbody></table>
-    <table class="a4-tot"><tr><td>Subtotal</td><td>${fmt(r.subtotal)}</td></tr>${r.cfg.params.aplicarIgv?`<tr><td>IGV ${r.cfg.params.igv} %</td><td>${fmt(r.igv)}</td></tr>`:""}<tr class="g"><td>TOTAL</td><td>${fmt(r.total)}</td></tr><tr><td>Anticipo ${r.cfg.params.anticipo} %</td><td>${fmt(r.anticipo)}</td></tr><tr><td>Saldo</td><td>${fmt(r.saldo)}</td></tr></table>
-    <h4>Condiciones del servicio</h4><table class="a4-cond">
-      <tr><td>Plazo estimado</td><td>${esc(presEdit.plazo || (r.dias ? Math.ceil(r.dias)+" días calendario aprox." : cond.plazo))}</td></tr>
-      <tr><td>Forma de pago</td><td>Anticipo del ${r.cfg.params.anticipo} % y saldo según avance o entrega</td></tr>
-      <tr><td>Incluye</td><td>${todo ? cond.incluyeTodo : cond.incluyeServ}</td></tr><tr><td>No incluye</td><td>${todo ? cond.noIncluyeTodo : cond.noIncluyeServ}</td></tr></table>
-    <p class="a4-nota">Los trabajos adicionales o cambios de alcance se presupuestan por separado.${r.cfg.params.aplicarIgv?"":" Precios sin IGV."}</p>
-    <div class="a4-firmas"><div>Aceptado por el cliente<br><span>Firma / DNI</span></div><div>Responsable de obra<br><span>Firma / sello</span></div></div></section>`;
-  if(conMat && r.mats.length) h += `<section class="a4">${cab("REQUERIMIENTO DE MATERIALES", "Cantidades calculadas según los metrados del presupuesto")}
-    <p class="a4-nota">${todo ? "Materiales incluidos en el presupuesto." : "Este requerimiento no incluye mano de obra. Los precios de materiales son referenciales."}</p>
-    <table class="a4-t"><thead><tr><th>Material</th><th>Und.</th><th class="r">Cantidad</th><th class="r">Precio ref.</th><th class="r">Costo est.</th><th>Partidas</th></tr></thead><tbody>
-    ${r.mats.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(x.u)}</td><td class="r">${n2(x.cant)}</td><td class="r">${fmt(x.precio)}</td><td class="r">${fmt(x.costo)}</td><td class="a4-meta">${esc([...x.partidas].join(", "))}</td></tr>`).join("")}
-    <tr class="g"><td colspan="4">TOTAL REFERENCIAL</td><td class="r">${fmt(r.matTot)}</td><td></td></tr></tbody></table>
-    <p class="a4-nota">Redondea las cantidades según la presentación del proveedor (bolsa, varilla, millar, viaje o m³). Verifica medidas antes de comprar.</p></section>`;
-  if(conAna) h += `<section class="a4">${cab("ANÁLISIS DE COSTOS", "Solo para el maestro · no entregar al cliente")}
-    <table class="a4-t"><thead><tr><th>Partida</th><th class="r">Metrado</th><th class="r">Mano de obra</th><th class="r">Gastos op.</th><th class="r">Materiales</th><th class="r">Costo</th><th class="r">Precio</th><th class="r">Utilidad</th></tr></thead><tbody>
-    ${r.filas.map(({c: x}) => { const co = (x.moU + x.goU + (todo?x.matU:0)) * x.m; return `<tr><td>${esc(x.nombre)}</td><td class="r">${n2(x.m)} ${esc(x.und)}</td><td class="r">${fmt(x.moU*x.m)}</td><td class="r">${fmt(x.goU*x.m)}</td><td class="r">${todo?fmt(x.matU*x.m):"—"}</td><td class="r">${fmt(co)}</td><td class="r">${fmt(x.importe)}</td><td class="r">${fmt(x.importe-co)}</td></tr>`; }).join("")}
-    <tr class="g"><td colspan="5">TOTAL</td><td class="r">${fmt(r.costo)}</td><td class="r">${fmt(r.subtotal)}</td><td class="r">${fmt(r.utilidad)}</td></tr></tbody></table>
-    <h4>Cuadrilla por partida</h4><table class="a4-t"><thead><tr><th>Partida</th><th>Trabajador</th><th class="r">Cuadrilla</th><th class="r">Rend./día</th><th class="r">Jornal</th><th class="r">Costo por unidad</th></tr></thead><tbody>
-    ${r.filas.flatMap(({c: x}) => x.cuadrilla.map(q => `<tr><td>${esc(x.nombre)}</td><td>${esc(q.t)}</td><td class="r">${n2(q.cu)}</td><td class="r">${n2(q.rend)} ${esc(x.und)}</td><td class="r">${fmt(q.jornal)}</td><td class="r">${fmt(q.u)}</td></tr>`)).join("")}</tbody></table>
-    <p class="a4-nota">Gastos generales ${r.cfg.params.gg} % y utilidad ${r.cfg.params.utilidad} % sobre el costo. Rendimientos y precios referenciales: valídalos con planos, proveedores y condiciones de la obra.</p></section>`;
-  $("#print-area").innerHTML = h;
-  document.title = `Presupuesto ${o.nombre}`.replace(/[\\/:*?"<>|]/g, "");
-  document.body.classList.add("imprimir");
-  setTimeout(() => { window.print(); }, 60);
-}
 window.addEventListener("afterprint", () => { document.body.classList.remove("imprimir"); document.title = "Caja Personal"; });
-$("#pr-pdf").onclick = pdfObra;
 
 // Monto en letras, como en los presupuestos formales: "CUATROCIENTOS VEINTITRÉS CON 70/100 SOLES"
 function enLetras(monto){
@@ -3446,175 +3484,6 @@ function enLetras(monto){
   let t = (mill ? (mill === 1 ? "un millón" : mil(mill).replace(/uno$/, "un") + " millones") : "") + (resto ? " " + mil(resto) : "");
   t = (t.trim() || "cero");
   return (t + " con " + String(cts).padStart(2,"0") + "/100 soles").toUpperCase();
-}
-
-// PDF formal del presupuesto: hoja A4, Times, solo blanco y negro, sin la marca de la app.
-async function pdfObra(){
-  const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
-  const r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {};
-  if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return; }
-  const b = $("#pr-pdf"); b.disabled = true;
-  try{ await cargarPDF(); }
-  catch(e){ b.disabled = false; imprimirObra(); return; }
-  try{
-    const conMat = $("#pdf-mat").checked, conAna = $("#pdf-ana").checked, todo = r.todo, g = r.cfg.params, cond = COND_BASE;
-    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"mm", format:"a4" });
-    const W = 210, M = 20, F = "times", NEG = 0;
-    const sol = n => "S/ " + Math.abs(Number(n||0)).toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
-    const num = v => Number(v).toLocaleString("es-PE",{maximumFractionDigits:2});
-    const nd = nombreDe(state.user||{email:""}) || "", emisor = P.nombre || (nd.includes("@") ? "" : nd);
-    const d = new Date(), fechaCorta = d.toLocaleDateString("es-PE",{ day:"2-digit", month:"2-digit", year:"numeric" }), fechaLarga = d.toLocaleDateString("es-PE",{ day:"numeric", month:"long", year:"numeric" });
-    const codigo = "N.° " + d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
-    const tabla = { theme:"plain", margin:{ left:M, right:M, top:24, bottom:22 },
-      styles:{ font:F, fontSize:10, textColor:NEG, lineColor:NEG, lineWidth:0.2, cellPadding:{ top:1.6, bottom:1.6, left:2, right:2 }, valign:"top" },
-      headStyles:{ fontStyle:"bold", fillColor:false, textColor:NEG, lineWidth:{ top:0.5, bottom:0.5, left:0, right:0 } },
-      bodyStyles:{ lineWidth:{ top:0, bottom:0.1, left:0, right:0 } } };
-
-    // Diseño tipo "estimación de trabajo": barras grises, recuadros y tabla con líneas, todo en blanco y negro.
-    const GRIS = 225;
-    const barra = (t, x, y, w) => { doc.setFillColor(GRIS); doc.setDrawColor(NEG); doc.setLineWidth(0.25); doc.rect(x, y, w, 5.5, "FD"); doc.setFont(F, "bold"); doc.setFontSize(9.5); doc.setTextColor(NEG); doc.text(t, x + 2, y + 3.9); return y + 5.5; };
-    // Encabezado: nombre del negocio + título grande; datos del emisor; cuadro con número y fecha
-    const encabezado = (tit, sub) => {
-      doc.setTextColor(NEG); doc.setDrawColor(NEG);
-      let y = 24;
-      doc.setFont(F, "bold"); doc.setFontSize(21); doc.text(tit, W - M, y, { align:"right" });
-      const tw = doc.getTextWidth(tit);
-      doc.setFont(F, "normal"); doc.setFontSize(12);
-      const nomEmp = doc.splitTextToSize(emisor || "", W - 2*M - tw - 6);
-      if(emisor) doc.text(nomEmp[0], M, y);
-      doc.setLineWidth(0.6); doc.line(M, y + 2.5, W - M, y + 2.5);
-      y += 9;
-      doc.setFontSize(9.5);
-      const lin = [P.responsable, P.ruc ? "RUC: " + P.ruc : "", P.telefono ? "Teléfono: " + P.telefono : "", "Lima, Perú"].filter(Boolean);
-      lin.forEach((t, i) => doc.text(t, M + 2, y + i*4.4));
-      // Cuadro N.° / Fecha
-      const bx = W - M - 70;
-      doc.setLineWidth(0.25); doc.setFillColor(GRIS);
-      doc.rect(bx, y - 3.5, 35, 5.5, "FD"); doc.rect(bx + 35, y - 3.5, 35, 5.5, "FD");
-      doc.rect(bx, y + 2, 35, 6); doc.rect(bx + 35, y + 2, 35, 6);
-      doc.setFont(F, "bold"); doc.setFontSize(9);
-      doc.text("PRESUPUESTO N.°", bx + 17.5, y + 0.4, { align:"center" }); doc.text("FECHA", bx + 52.5, y + 0.4, { align:"center" });
-      doc.setFont(F, "normal"); doc.setFontSize(10);
-      doc.text(codigo.replace("N.° ", ""), bx + 17.5, y + 6.2, { align:"center" }); doc.text(fechaCorta, bx + 52.5, y + 6.2, { align:"center" });
-      y = Math.max(y + lin.length*4.4, y + 10) + 3;
-      if(sub){ doc.setFont(F, "italic"); doc.setFontSize(9.5); doc.text(sub, W - M, y, { align:"right" }); y += 3; }
-      return y + 2;
-    };
-    const titulo = (t, y) => { doc.setFont(F, "bold"); doc.setFontSize(11); doc.text(t.toUpperCase(), M, y); return y + 2; };
-    const parrafo = (t, y, tam) => { doc.setFont(F, "normal"); doc.setFontSize(tam || 10); const ls = doc.splitTextToSize(t, W - 2*M); doc.text(ls, M, y, { lineHeightFactor:1.35 }); return y + ls.length * (tam||10) * 0.47 + 2; };
-    const espacio = (y, alto) => { if(y + alto > 297 - 19){ doc.addPage(); return 26; } return y; };
-
-    // ---------- Página 1: presupuesto para el cliente ----------
-    let y = encabezado("PRESUPUESTO DE OBRA", todo ? "Suministro de materiales y mano de obra" : "Servicio de mano de obra");
-    // Bloque "Para"
-    y = barra("PARA", M, y, 82) + 4.5;
-    doc.setFont(F, "normal"); doc.setFontSize(10);
-    const para = [o.cliente ? "Cliente: " + o.cliente : "Cliente: ____________________________",
-      !calc && o.nombre ? "Obra: " + o.nombre : "", o.ubicacion ? "Ubicación: " + o.ubicacion : "", o.telefono ? "Teléfono: " + o.telefono : ""].filter(Boolean);
-    para.forEach(t => { doc.text(doc.splitTextToSize(t, 120)[0], M + 2, y); y += 4.6; });
-    y += 3;
-    // Descripción del trabajo (recuadro)
-    const yb = y; y = barra("DESCRIPCIÓN DEL TRABAJO", M, y, W - 2*M);
-    const desc = (o.descripcion && o.descripcion.trim()) || ((todo ? "Suministro de materiales y ejecución de: " : "Mano de obra para la ejecución de: ") + r.filas.map(({c:x}) => x.nombre.toLowerCase()).join(", ") + (o.ubicacion ? ", en " + o.ubicacion : "") + ".");
-    doc.setFont(F, "normal"); doc.setFontSize(10);
-    const dl = doc.splitTextToSize(desc, W - 2*M - 4).slice(0, 5);
-    doc.text(dl, M + 2, y + 5, { lineHeightFactor:1.35 });
-    const altoDesc = Math.max(13, dl.length * 4.7 + 5);
-    doc.setLineWidth(0.25); doc.rect(M, yb, W - 2*M, 5.5 + altoDesc);
-    y = yb + 5.5 + altoDesc + 5;
-    // Costos detallados: tabla con líneas verticales y filas vacías hasta llenar
-    const filas = r.filas.map(({c:x}) => [x.nombre + (x.desc && !/^Servicio ejecutado sin materiales/i.test(x.desc) ? "\n" + x.desc : ""), x.und, num(x.m), sol(x.tarifa).replace("S/ ", ""), sol(x.importe).replace("S/ ", "")]);
-    if(g.aplicarIgv){ filas.push(["Subtotal", "", "", "", sol(r.subtotal).replace("S/ ", "")]); filas.push(["IGV (" + g.igv + " %)", "", "", "", sol(r.igv).replace("S/ ", "")]); }
-    while(filas.length < 7) filas.push(["", "", "", "", "-"]);
-    const vert = { top:0, bottom:0, left:0.25, right:0.25 };
-    doc.autoTable({ ...tabla, startY:y,
-      head:[["Costos detallados", "UND.", "CANT.", "PRECIO U.", "IMPORTE"]],
-      body:filas,
-      foot:[[{ content:"¡Gracias por su confianza!", colSpan:2, styles:{ fontStyle:"italic", halign:"center" } }, { content:"TOTAL", colSpan:2, styles:{ fontStyle:"bold", halign:"center" } }, { content:"S/ " + sol(r.total).replace("S/ ", ""), styles:{ fontStyle:"bold", halign:"right" } }]],
-      headStyles:{ fontStyle:"bold", fillColor:GRIS, textColor:NEG, fontSize:9.5, lineWidth:0.25, halign:"center" },
-      bodyStyles:{ lineWidth:vert, minCellHeight:5.2 },
-      footStyles:{ fillColor:false, textColor:NEG, fontSize:10.5, lineWidth:0.25 },
-      columnStyles:{ 0:{ halign:"left" }, 1:{ cellWidth:15, halign:"center" }, 2:{ cellWidth:17, halign:"right" }, 3:{ cellWidth:24, halign:"right" }, 4:{ cellWidth:28, halign:"right" } },
-      didParseCell:h => { if(h.section === "head" && h.column.index === 0) h.cell.styles.halign = "left";
-        if(h.section === "body" && h.row.index === filas.length - 1) h.cell.styles.lineWidth = { ...vert, bottom:0.25 }; } });
-    y = doc.lastAutoTable.finalY + 5;
-    y = espacio(y, 10);
-    doc.setFont(F, "bold"); doc.setFontSize(10); doc.text("Son:", M, y);
-    doc.setFont(F, "normal"); const son = doc.splitTextToSize(enLetras(r.total), W - 2*M - 10); doc.text(son, M + 10, y); y += son.length*4.7 + 3;
-    // Nota con las condiciones
-    y = espacio(y, 30);
-    const plazo = presEdit.plazo || (r.dias ? Math.ceil(r.dias) + " días calendario aproximadamente" : cond.plazo);
-    const nota = "Nota: este presupuesto no es un contrato ni una factura. Es nuestra mejor estimación del precio total para completar el trabajo descrito, y puede variar si cambian las medidas o el alcance; cualquier trabajo adicional se informará y presupuestará antes de ejecutarlo." + (g.aplicarIgv ? "" : " Los precios no incluyen IGV.");
-    doc.setFont(F, "normal"); doc.setFontSize(9.5);
-    doc.setLineWidth(0.25); doc.line(M, y + 0.8, M + 9, y + 0.8);
-    const nl = doc.splitTextToSize(nota, W - 2*M - 11); doc.text(nl, M + 11, y, { lineHeightFactor:1.3 }); y += nl.length * 4.3 + 2;
-    const conds = [["Plazo de ejecución:", plazo + "."], ["Forma de pago:", "adelanto del " + g.anticipo + " % (" + sol(r.anticipo) + ") al iniciar y saldo de " + sol(r.saldo) + " según avance o a la entrega."],
-      ["Incluye:", todo ? cond.incluyeTodo : cond.incluyeServ], ["No incluye:", todo ? cond.noIncluyeTodo : cond.noIncluyeServ], ["Validez:", "15 días calendario desde la fecha de emisión."]];
-    conds.forEach(([k, v]) => { doc.setFont(F, "bold"); doc.text(k, M + 11, y); doc.setFont(F, "normal"); const vl = doc.splitTextToSize(v, W - 2*M - 48); doc.text(vl, M + 46, y); y += vl.length * 4.3 + 0.6; });
-    // Firmas
-    y = espacio(y + 13, 30);
-    doc.setLineWidth(0.3);
-    const fx = [M + 5, W/2 + 10], fw = 65;
-    fx.forEach(x => doc.line(x, y, x + fw, y));
-    doc.setFont(F, "bold"); doc.setFontSize(10);
-    const quien = P.responsable || emisor;
-    if(quien) doc.text(quien, fx[0] + fw/2, y + 5, { align:"center" });
-    if(o.cliente) doc.text(o.cliente, fx[1] + fw/2, y + 5, { align:"center" });
-    doc.setFont(F, "normal"); doc.setFontSize(9);
-    doc.text("Responsable de obra", fx[0] + fw/2, y + (quien ? 9.5 : 5), { align:"center" });
-    doc.text("Conformidad del cliente · DNI", fx[1] + fw/2, y + (o.cliente ? 9.5 : 5), { align:"center" });
-    // Línea de contacto, centrada, como cierre
-    const contacto = [P.responsable || emisor, P.telefono].filter(Boolean).join(" · ");
-    y = y + 15;
-    doc.setFont(F, "bold"); doc.setFontSize(9.5);
-    doc.text("Para coordinar el inicio del trabajo o resolver cualquier consulta, comuníquese con nosotros.", W/2, y, { align:"center" });
-    if(contacto) doc.text("[" + contacto + "]", W/2, y + 4.5, { align:"center" });
-
-    // ---------- Anexo: materiales ----------
-    if(conMat && r.mats.length){
-      doc.addPage(); y = encabezado("ANEXO: MATERIALES", "Requerimiento calculado según los metrados del presupuesto");
-      y = parrafo(todo ? "Los materiales detallados están incluidos en el presupuesto." : "Los materiales no están incluidos en el presupuesto; los precios son referenciales.", y, 10);
-      doc.autoTable({ ...tabla, startY:y + 1, head:[["N.°","Material","Und.","Cantidad","P. ref.","Parcial"]],
-        body:r.mats.map((x, i) => [String(i+1).padStart(2,"0"), x.n, x.u, num(x.cant), sol(x.precio), sol(x.costo)]),
-        foot:[[{ content:"TOTAL REFERENCIAL", colSpan:5, styles:{ halign:"right" } }, sol(r.matTot)]],
-        footStyles:{ fontStyle:"bold", fillColor:false, textColor:NEG, halign:"right", lineWidth:{ top:0.5, bottom:0.5, left:0, right:0 } },
-        headStyles:{ fontStyle:"bold", fillColor:GRIS, textColor:NEG, lineWidth:0.25, halign:"center" }, tableLineWidth:0.25, tableLineColor:NEG,
-        columnStyles:{ 0:{ cellWidth:11, halign:"center" }, 2:{ cellWidth:15, halign:"center" }, 3:{ cellWidth:20, halign:"right" }, 4:{ cellWidth:24, halign:"right" }, 5:{ cellWidth:27, halign:"right" } } });
-      parrafo("Las cantidades deben redondearse según la presentación del proveedor y verificarse antes de la compra.", doc.lastAutoTable.finalY + 5, 9.5);
-    }
-
-    // ---------- Anexo: análisis de costos (uso interno) ----------
-    if(conAna){
-      doc.addPage(); y = encabezado("ANÁLISIS DE COSTOS", "Documento de uso interno · no entregar al cliente");
-      doc.autoTable({ ...tabla, startY:y, styles:{ ...tabla.styles, fontSize:9 },
-        head:[["Partida","Metrado","Mano de obra","Gastos op.","Materiales","Costo","Precio","Utilidad"]],
-        body:r.filas.map(({c:x}) => { const co = (x.moU + x.goU + (todo ? x.matU : 0)) * x.m; return [x.nombre, num(x.m) + " " + x.und, sol(x.moU*x.m), sol(x.goU*x.m), todo ? sol(x.matU*x.m) : "—", sol(co), sol(x.importe), sol(x.importe - co)]; }),
-        foot:[["TOTAL", "", "", "", "", sol(r.costo), sol(r.subtotal), sol(r.utilidad)]],
-        footStyles:{ fontStyle:"bold", fillColor:false, textColor:NEG, halign:"right", lineWidth:{ top:0.5, bottom:0.5, left:0, right:0 } },
-        headStyles:{ fontStyle:"bold", fillColor:GRIS, textColor:NEG, lineWidth:0.25, halign:"center" }, tableLineWidth:0.25, tableLineColor:NEG,
-        columnStyles:{ 1:{ halign:"right" }, 2:{ halign:"right" }, 3:{ halign:"right" }, 4:{ halign:"right" }, 5:{ halign:"right" }, 6:{ halign:"right" }, 7:{ halign:"right" } } });
-      y = doc.lastAutoTable.finalY + 6; y = espacio(y, 30); y = titulo("Cuadrilla por partida", y);
-      doc.autoTable({ ...tabla, startY:y, styles:{ ...tabla.styles, fontSize:9 },
-        head:[["Partida","Trabajador","Cuadrilla","Rend./día","Jornal","Costo por und."]],
-        body:r.filas.flatMap(({c:x}) => x.cuadrilla.map(q => [x.nombre, q.t, num(q.cu), num(q.rend) + " " + x.und, sol(q.jornal), sol(q.u)])),
-        headStyles:{ fontStyle:"bold", fillColor:GRIS, textColor:NEG, lineWidth:0.25, halign:"center" }, tableLineWidth:0.25, tableLineColor:NEG,
-        columnStyles:{ 2:{ halign:"right" }, 3:{ halign:"right" }, 4:{ halign:"right" }, 5:{ halign:"right" } } });
-      parrafo("Gastos generales " + g.gg + " % y utilidad " + g.utilidad + " % sobre el costo directo. Rendimientos y precios referenciales.", doc.lastAutoTable.finalY + 5, 9);
-    }
-
-    // Pie de página en todas las hojas
-    const n = doc.getNumberOfPages();
-    for(let i = 1; i <= n; i++){
-      doc.setPage(i); doc.setDrawColor(NEG); doc.setLineWidth(0.2); doc.line(M, 297-16, W-M, 297-16);
-      doc.setFont(F, "normal"); doc.setFontSize(8.5); doc.setTextColor(NEG);
-      doc.text(["Presupuesto", codigo].join(" "), M, 297-11.5);
-      doc.text("Página " + i + " de " + n, W-M, 297-11.5, { align:"right" });
-    }
-    const nom = ("Presupuesto " + (o.cliente || (calc ? "" : o.nombre) || "") + " " + today()).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
-    doc.save(nom + ".pdf");
-    toast("PDF listo");
-  } catch(err){ console.error(err); toast("No se pudo crear el PDF"); }
-  finally{ b.disabled = false; }
 }
 
 /* ---------- Diálogos de obra ---------- */
@@ -4127,144 +3996,292 @@ $("#pr-body").addEventListener("click", e => {
 });
 
 // Imagen del presupuesto (para mandar por WhatsApp): se dibuja en un canvas en el navegador
-// Imagen del presupuesto con el mismo diseño formal del PDF: hoja A4 en blanco y negro, letra Times.
-async function imagenPresupuesto(){
-  const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
-  const r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {}, g = r.cfg.params, cond = COND_BASE, todo = r.todo;
-  if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return null; }
-  const conMat = $("#pdf-mat").checked && r.mats.length;
-  // Medidas en milímetros, como en el PDF; K = píxeles por mm (A4 a ~190 ppp)
-  const PW = 210, M = 20, K = 7.5, PH = 297 + (conMat ? 40 + r.mats.length * 7 : 0);
-  const cv = document.createElement("canvas"); cv.width = Math.round(PW*K); cv.height = Math.round(PH*K);
-  const x = cv.getContext("2d"); x.scale(K, K);
-  x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH); x.fillStyle = "#000"; x.strokeStyle = "#000"; x.textBaseline = "alphabetic";
-  const FAM = "'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif", GRIS = "#e1e1e1";
+/* ---------- Documento del presupuesto: editor + hojas (imagen y PDF) ---------- */
+// El documento se arma desde la calculadora y se puede corregir antes de descargar.
+// Los cambios son solo para el documento (no cambian la calculadora) y se recuerdan mientras no cambien las partidas.
+const docsCache = {};
+let docAct = null, docHoja = "pres";
+const DOC_NOTA = "Precios referenciales. Cualquier trabajo adicional o cambio de medidas se cotiza aparte.";
+function docObra(){ const calc = obraSel === "calc"; return { calc, o: calc ? { nombre:"", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel) }; }
+function docNuevo(){
+  const { calc, o } = docObra(), r = calcPresupuesto(presEdit || o.presupuesto), P = state.precios.empresa || {}, g = r.cfg.params, c = COND_BASE;
+  const nd = nombreDe(state.user||{email:""}) || "", d = new Date();
+  return {
+    emisor: P.nombre || (nd.includes("@") ? "" : nd), responsable: P.responsable || "", ruc: P.ruc || "", tel: P.telefono || "", ciudad: "Lima, Perú",
+    codigo: d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0"),
+    fecha: d.toLocaleDateString("es-PE",{ day:"2-digit", month:"2-digit", year:"numeric" }),
+    cliente: o.cliente || "", ctel: o.telefono || "", obra: calc ? "" : (o.nombre || ""), ubic: o.ubicacion || "",
+    tipo: r.todo ? "Suministro de materiales y mano de obra" : "Servicio de mano de obra",
+    desc: (o.descripcion && o.descripcion.trim()) || ((r.todo ? "Suministro de materiales y ejecución de: " : "Mano de obra para la ejecución de: ") + r.filas.map(({c:x}) => x.nombre.toLowerCase()).join(", ") + (o.ubicacion ? ", en " + o.ubicacion : "") + "."),
+    filas: r.filas.map(({c:x}) => ({ t:x.nombre, sub: x.desc && !/^Servicio ejecutado sin materiales/i.test(x.desc) ? x.desc : "", und:x.und, cant:r2(x.m), pu:r2(x.tarifa) })),
+    igv: !!g.aplicarIgv, igvPct: g.igv, anticipo: g.anticipo,
+    plazo: presEdit.plazo || (r.dias ? Math.ceil(r.dias) + " días calendario aproximadamente" : c.plazo), pago: "",
+    incluye: r.todo ? c.incluyeTodo : c.incluyeServ, noIncluye: r.todo ? c.noIncluyeTodo : c.noIncluyeServ,
+    validez: "15 días calendario desde la fecha de emisión.", nota: DOC_NOTA,
+    mats: r.mats.map(m => ({ n:m.n, u:m.u, cant:Math.round(m.cant*100)/100, p:r2(m.precio) })),
+    matNota: (r.todo ? "Materiales incluidos en el presupuesto." : "Materiales no incluidos en el presupuesto; precios referenciales.") + " Cantidades con desperdicio; verifica medidas antes de comprar."
+  };
+}
+function docFirma(){ const { o } = docObra(); const r = calcPresupuesto(presEdit || o.presupuesto); return obraSel + "|" + JSON.stringify(r.filas.map(({c}) => [c.nombre, c.m, c.tarifa])) + "|" + r.todo; }
+function docTotales(D){
+  const sub = D.filas.reduce((a, f) => a + (Number(f.cant)||0) * (Number(f.pu)||0), 0), igv = D.igv ? sub * (Number(D.igvPct)||0) / 100 : 0, total = sub + igv;
+  const anticipo = total * (Number(D.anticipo)||0) / 100;
+  return { sub, igv, total, anticipo, saldo: total - anticipo, mat: D.mats.reduce((a, m) => a + (Number(m.cant)||0) * (Number(m.p)||0), 0) };
+}
+const docPago = (D, T) => D.pago.trim() || ("Adelanto del " + D.anticipo + " % (" + fmtP(T.anticipo) + ") al iniciar y saldo de " + fmtP(T.saldo) + " según avance o a la entrega.");
+
+// Dibuja las hojas A4 (lienzos) del documento: "pres", "mat" o "ana" (análisis, uso interno)
+function docHojas(D, cual){
+  const PW = 210, PH = 297, M = 20, K = 7.5, FAM = "'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif";
+  const T = docTotales(D), pages = []; let x, y;
+  const nueva = () => { const cv = document.createElement("canvas"); cv.width = Math.round(PW*K); cv.height = Math.round(PH*K); x = cv.getContext("2d"); x.scale(K, K); x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH); x.fillStyle = "#000"; x.strokeStyle = "#000"; pages.push(cv); };
   const fnt = (pt, est) => { x.font = `${est || ""} ${(pt*0.3528).toFixed(3)}px ${FAM}`.trim(); };
-  const txt = (t, px, py, pt, est, al) => { fnt(pt, est); x.textAlign = al || "left"; x.fillText(t, px, py); x.textAlign = "left"; };
-  const ancho = (t, pt, est) => { fnt(pt, est); return x.measureText(t).width; };
-  const partir = (t, max, pt, est) => { fnt(pt, est); const out = []; String(t).split("\n").forEach(par => { let l = ""; par.split(/\s+/).forEach(p => { const n = l ? l + " " + p : p; if(x.measureText(n).width > max && l){ out.push(l); l = p; } else l = n; }); out.push(l); }); return out; };
-  const linea = (x1, y1, x2, y2, w) => { x.lineWidth = w || 0.25; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
-  const caja = (bx, by, bw, bh, relleno) => { if(relleno){ x.fillStyle = relleno; x.fillRect(bx, by, bw, bh); x.fillStyle = "#000"; } x.lineWidth = 0.25; x.strokeRect(bx, by, bw, bh); };
-  const barra = (t, bx, by, bw) => { caja(bx, by, bw, 5.5, GRIS); txt(t, bx + 2, by + 3.9, 9.5, "bold"); return by + 5.5; };
+  const txt = (t, px, py, pt, est, al, color) => { fnt(pt, est); x.fillStyle = color || "#000"; x.textAlign = al || "left"; x.fillText(String(t), px, py); x.textAlign = "left"; x.fillStyle = "#000"; };
+  const ancho = (t, pt, est) => { fnt(pt, est); return x.measureText(String(t)).width; };
+  const partir = (t, max, pt, est) => { fnt(pt, est); const out = []; String(t||"").split("\n").forEach(par => { let l = ""; par.split(/\s+/).filter(Boolean).forEach(p => { const n = l ? l + " " + p : p; if(x.measureText(n).width > max && l){ out.push(l); l = p; } else l = n; }); out.push(l); }); return out; };
+  const linea = (x1, y1, x2, y2, w, color) => { x.strokeStyle = color || "#000"; x.lineWidth = w || 0.25; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); x.strokeStyle = "#000"; };
   const sol = n => "S/ " + Math.abs(Number(n||0)).toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});
   const sin = n => sol(n).replace("S/ ", "");
-  const num = v => Number(v).toLocaleString("es-PE",{maximumFractionDigits:2});
-  const nd = nombreDe(state.user||{email:""}) || "", emisor = P.nombre || (nd.includes("@") ? "" : nd);
-  const d = new Date(), fechaCorta = d.toLocaleDateString("es-PE",{ day:"2-digit", month:"2-digit", year:"numeric" });
-  const codigo = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
-  try{ await document.fonts.ready; }catch(e){}
+  const num = v => Number(v||0).toLocaleString("es-PE",{maximumFractionDigits:2});
+  const titulos = { pres:"PRESUPUESTO", mat:"LISTA DE MATERIALES", ana:"ANÁLISIS DE COSTOS" };
+  const subs = { pres: D.tipo, mat: "Requerimiento según los metrados del presupuesto", ana: "Uso interno · no entregar al cliente" };
 
-  // Encabezado
-  let y = 24; const tit = "PRESUPUESTO DE OBRA";
-  txt(tit, PW - M, y, 21, "bold", "right");
-  if(emisor){ const max = PW - 2*M - ancho(tit, 21, "bold") - 6; txt(partir(emisor, max, 12)[0], M, y, 12); }
-  linea(M, y + 2.5, PW - M, y + 2.5, 0.6);
-  y += 9;
-  const lin = [P.responsable, P.ruc ? "RUC: " + P.ruc : "", P.telefono ? "Teléfono: " + P.telefono : "", "Lima, Perú"].filter(Boolean);
-  lin.forEach((t, i) => txt(t, M + 2, y + i*4.4, 9.5));
-  const bx = PW - M - 70;
-  caja(bx, y - 3.5, 35, 5.5, GRIS); caja(bx + 35, y - 3.5, 35, 5.5, GRIS); caja(bx, y + 2, 35, 6); caja(bx + 35, y + 2, 35, 6);
-  txt("PRESUPUESTO N.°", bx + 17.5, y + 0.4, 9, "bold", "center"); txt("FECHA", bx + 52.5, y + 0.4, 9, "bold", "center");
-  txt(codigo, bx + 17.5, y + 6.2, 10, "", "center"); txt(fechaCorta, bx + 52.5, y + 6.2, 10, "", "center");
-  y = Math.max(y + lin.length*4.4, y + 10) + 3;
-  txt(todo ? "Suministro de materiales y mano de obra" : "Servicio de mano de obra", PW - M, y, 9.5, "italic", "right"); y += 5;
-  // Para
-  y = barra("PARA", M, y, 82) + 4.5;
-  [o.cliente ? "Cliente: " + o.cliente : "Cliente: ____________________________", !calc && o.nombre ? "Obra: " + o.nombre : "", o.ubicacion ? "Ubicación: " + o.ubicacion : "", o.telefono ? "Teléfono: " + o.telefono : ""]
-    .filter(Boolean).forEach(t => { txt(partir(t, 120, 10)[0], M + 2, y, 10); y += 4.6; });
-  y += 3;
-  // Descripción del trabajo
-  const yb = y; y = barra("DESCRIPCIÓN DEL TRABAJO", M, y, PW - 2*M);
-  const desc = (o.descripcion && o.descripcion.trim()) || ((todo ? "Suministro de materiales y ejecución de: " : "Mano de obra para la ejecución de: ") + r.filas.map(({c}) => c.nombre.toLowerCase()).join(", ") + (o.ubicacion ? ", en " + o.ubicacion : "") + ".");
-  const dl = partir(desc, PW - 2*M - 4, 10).slice(0, 5);
-  dl.forEach((l, i) => txt(l, M + 2, y + 5 + i*4.7, 10));
-  const altoDesc = Math.max(13, dl.length*4.7 + 5);
-  caja(M, yb, PW - 2*M, 5.5 + altoDesc);
-  y = yb + 5.5 + altoDesc + 5;
-  // Tabla de costos
-  const cw = [PW - 2*M - 84, 15, 17, 24, 28], cx = [M]; cw.forEach((w, i) => cx.push(cx[i] + w));
-  const t0 = y;
-  caja(M, y, PW - 2*M, 6, GRIS);
-  ["Costos detallados","UND.","CANT.","PRECIO U.","IMPORTE"].forEach((h, i) => i ? txt(h, cx[i] + cw[i]/2, y + 4.2, 9.5, "bold", "center") : txt(h, M + 2, y + 4.2, 9.5, "bold"));
-  y += 6;
-  const filas = r.filas.map(({c}) => [c.nombre + (c.desc && !/^Servicio ejecutado sin materiales/i.test(c.desc) ? "\n" + c.desc : ""), c.und, num(c.m), sin(c.tarifa), sin(c.importe)]);
-  if(g.aplicarIgv){ filas.push(["Subtotal","","","",sin(r.subtotal)]); filas.push(["IGV (" + g.igv + " %)","","","",sin(r.igv)]); }
-  while(filas.length < 7) filas.push(["","","","","-"]);
-  filas.forEach(f => {
-    const ls = partir(f[0], cw[0] - 4, 10), h = Math.max(6.2, ls.length*4.3 + 2);
-    ls.forEach((l, j) => txt(l, M + 2, y + 4.3 + j*4.3, 10));
-    txt(f[1], cx[1] + cw[1]/2, y + 4.3, 10, "", "center");
-    [2,3,4].forEach(i => txt(f[i], cx[i] + cw[i] - 2, y + 4.3, 10, "", "right"));
-    y += h;
+  const encabezado = cont => {
+    y = 22;
+    if(D.emisor) txt(partir(D.emisor, 95, 15, "bold")[0], M, y, 15, "bold");
+    txt(titulos[cual], PW - M, y, 19, "bold", "right");
+    linea(M, y + 3, PW - M, y + 3, 0.7); linea(M, y + 4.1, PW - M, y + 4.1, 0.2);
+    y += 10;
+    const lin = cont ? [] : [D.responsable, D.ruc ? "RUC " + D.ruc : "", D.tel ? "Teléfono " + D.tel : "", D.ciudad].filter(Boolean);
+    lin.forEach((t, i) => txt(t, M, y + i*4.4, 9.5));
+    txt("N.° " + D.codigo, PW - M, y, 10, "bold", "right");
+    txt("Fecha: " + D.fecha, PW - M, y + 4.4, 9.5, "", "right");
+    if(!cont && subs[cual]) txt(subs[cual], PW - M, y + 8.8, 9.5, "italic", "right");
+    y += Math.max(lin.length * 4.4, cont ? 6 : 10) + 4;
+    if(cont){ txt("(continuación)", M, y - 2, 9.5, "italic"); y += 3; }
+  };
+  const salto = h => { if(y + h > PH - 24){ nueva(); encabezado(true); return true; } return false; };
+  const rotulo = (t, py) => { txt(t, M, py, 9.5, "bold"); linea(M, py + 1.6, PW - M, py + 1.6, 0.25); return py + 6.2; };
+
+  const datosCliente = () => {
+    const izq = [["Cliente", D.cliente || "______________________________"], ["Teléfono", D.ctel]].filter(([, v]) => v);
+    const der = [["Obra", D.obra], ["Ubicación", D.ubic]].filter(([, v]) => v);
+    y = rotulo("PARA", y + 1);
+    const fila = (k, v, px, py, w) => { txt(k + ":", px, py, 10, "bold"); txt(partir(v, w, 10)[0], px + 20, py, 10); };
+    for(let i = 0; i < Math.max(izq.length, der.length); i++){
+      if(izq[i]) fila(izq[i][0], izq[i][1], M, y, 62);
+      if(der[i]) fila(der[i][0], der[i][1], PW/2 + 2, y, PW/2 - M - 24);
+      y += 5;
+    }
+    y += 2;
+  };
+  // Tabla sin cuadros: regla gruesa arriba del encabezado, regla fina debajo y líneas tenues entre filas
+  const tabla = (cols, filas) => {
+    const fijo = cols.reduce((a, c) => a + (c.w || 0), 0), flex = PW - 2*M - fijo;
+    const xs = []; let acc = M; cols.forEach(c => { xs.push(acc); acc += c.w || flex; });
+    const cab = () => {
+      linea(M, y, PW - M, y, 0.6);
+      cols.forEach((c, i) => { const w = c.w || flex; txt(c.h, c.al === "right" ? xs[i] + w - 1.5 : c.al === "center" ? xs[i] + w/2 : xs[i] + 1.5, y + 4.6, 9, "bold", c.al || "left"); });
+      y += 6.6; linea(M, y, PW - M, y, 0.3); y += 0.4;
+    };
+    cab();
+    filas.forEach((f, ri) => {
+      const w0 = cols.reduce((a, c, i) => c.flex ? (c.w || flex) : a, flex) - 3;
+      const fi = cols.findIndex(c => !c.w);
+      const obj = f[fi] && typeof f[fi] === "object";
+      const principal = partir(obj ? f[fi].t : f[fi], w0, 10.5);
+      const detalle = obj && f[fi].sub ? partir(f[fi].sub, w0, 9, "italic") : [];
+      const h = Math.max(7, principal.length * 4.6 + detalle.length * 4 + 2.6);
+      if(salto(h)) cab();
+      cols.forEach((c, i) => {
+        const w = c.w || flex, py = y + 4.9;
+        if(i === fi){ principal.forEach((l, j) => txt(l, xs[i] + 1.5, py + j*4.6, 10.5)); detalle.forEach((l, j) => txt(l, xs[i] + 1.5, py + principal.length*4.6 + j*4 - 0.6, 9, "italic", "#333")); }
+        else txt(f[i], c.al === "right" ? xs[i] + w - 1.5 : c.al === "center" ? xs[i] + w/2 : xs[i] + 1.5, py, 10.5, "", c.al || "left");
+      });
+      y += h;
+      if(ri < filas.length - 1) linea(M, y, PW - M, y, 0.12, "#8c8c8c");
+    });
+    linea(M, y, PW - M, y, 0.6); y += 2;
+  };
+  // Totales a la derecha, sin recuadro; el TOTAL entre dos reglas
+  const totales = (lista) => {
+    const lx = PW - M - 34, w = 74;
+    lista.forEach(([k, v, fuerte]) => {
+      salto(9);
+      if(fuerte){ y += 1.5; linea(PW - M - w, y, PW - M, y, 0.6); y += 6; txt(k, lx, y, 12, "bold", "right"); txt(v, PW - M - 1.5, y, 12, "bold", "right"); y += 2.6; linea(PW - M - w, y, PW - M, y, 0.6); linea(PW - M - w, y + 0.9, PW - M, y + 0.9, 0.2); y += 3; }
+      else { y += 5; txt(k, lx, y, 10.5, "", "right"); txt(v, PW - M - 1.5, y, 10.5, "", "right"); }
+    });
+    y += 4;
+  };
+  const parrafo = (t, pt, est, ind) => { partir(t, PW - 2*M - (ind||0), pt, est).forEach(l => { salto(5); txt(l, M + (ind||0), y, pt, est); y += pt * 0.45; }); };
+  const pies = () => pages.forEach((cv, i) => {
+    const c = cv.getContext("2d"); c.setTransform(K, 0, 0, K, 0, 0); x = c;
+    linea(M, PH - 15, PW - M, PH - 15, 0.2);
+    txt(titulos[cual].charAt(0) + titulos[cual].slice(1).toLowerCase() + " N.° " + D.codigo + (D.emisor ? " · " + D.emisor : ""), M, PH - 10.5, 8.5);
+    txt("Hoja " + (i+1) + " de " + pages.length, PW - M, PH - 10.5, 8.5, "", "right");
   });
-  cx.forEach(px => linea(px, t0 + 6, px, y));
-  linea(M, y, PW - M, y);
-  caja(M, y, cx[2] - M, 7); caja(cx[2], y, cx[4] - cx[2], 7); caja(cx[4], y, cw[4], 7);
-  txt("¡Gracias por su confianza!", (M + cx[2])/2, y + 4.8, 10.5, "italic", "center");
-  txt("TOTAL", (cx[2] + cx[4])/2, y + 4.8, 10.5, "bold", "center");
-  txt(sol(r.total), PW - M - 2, y + 4.8, 10.5, "bold", "right");
-  y += 7 + 6;
-  // Son
-  txt("Son:", M, y, 10, "bold");
-  const son = partir(enLetras(r.total), PW - 2*M - 10, 10); son.forEach((l, i) => txt(l, M + 10, y + i*4.7, 10)); y += son.length*4.7 + 3;
-  // Nota y condiciones
-  const nota = "Nota: este presupuesto no es un contrato ni una factura. Es nuestra mejor estimación del precio total para completar el trabajo descrito, y puede variar si cambian las medidas o el alcance; cualquier trabajo adicional se informará y presupuestará antes de ejecutarlo." + (g.aplicarIgv ? "" : " Los precios no incluyen IGV.");
-  linea(M, y + 0.8, M + 9, y + 0.8);
-  const nl = partir(nota, PW - 2*M - 11, 9.5); nl.forEach((l, i) => txt(l, M + 11, y + i*4.3, 9.5)); y += nl.length*4.3 + 2;
-  const plazo = presEdit.plazo || (r.dias ? Math.ceil(r.dias) + " días calendario aproximadamente" : cond.plazo);
-  [["Plazo de ejecución:", plazo + "."], ["Forma de pago:", "adelanto del " + g.anticipo + " % (" + sol(r.anticipo) + ") al iniciar y saldo de " + sol(r.saldo) + " según avance o a la entrega."],
-   ["Incluye:", todo ? cond.incluyeTodo : cond.incluyeServ], ["No incluye:", todo ? cond.noIncluyeTodo : cond.noIncluyeServ], ["Validez:", "15 días calendario desde la fecha de emisión."]]
-    .forEach(([k, v]) => { txt(k, M + 11, y, 9.5, "bold"); const vl = partir(v, PW - 2*M - 48, 9.5); vl.forEach((l, i) => txt(l, M + 46, y + i*4.3, 9.5)); y += vl.length*4.3 + 0.6; });
-  // Firmas
-  y += 13;
-  const fx = [M + 5, PW/2 + 10], fw = 65, quien = P.responsable || emisor;
-  fx.forEach(px => linea(px, y, px + fw, y, 0.3));
-  if(quien) txt(quien, fx[0] + fw/2, y + 5, 10, "bold", "center");
-  if(o.cliente) txt(o.cliente, fx[1] + fw/2, y + 5, 10, "bold", "center");
-  txt("Responsable de obra", fx[0] + fw/2, y + (quien ? 9.5 : 5), 9, "", "center");
-  txt("Conformidad del cliente · DNI", fx[1] + fw/2, y + (o.cliente ? 9.5 : 5), 9, "", "center");
-  y += 15;
-  txt("Para coordinar el inicio del trabajo o resolver cualquier consulta, comuníquese con nosotros.", PW/2, y, 9.5, "bold", "center");
-  const contacto = [P.responsable || emisor, P.telefono].filter(Boolean).join(" · ");
-  if(contacto) txt("[" + contacto + "]", PW/2, y + 4.5, 9.5, "bold", "center");
-  y += 10;
-  // Materiales (opcional), en la misma imagen
-  if(conMat){
-    y += 4; linea(M, y, PW - M, y, 0.6); y += 7;
-    txt("MATERIALES", M, y, 11, "bold");
-    txt(todo ? "Incluidos en el presupuesto" : "No incluidos · precios referenciales", PW - M, y, 9.5, "italic", "right"); y += 3;
-    const mw = [PW - 2*M - 66, 15, 22, 29], mx = [M]; mw.forEach((w, i) => mx.push(mx[i] + w));
-    const m0 = y; caja(M, y, PW - 2*M, 6, GRIS);
-    ["Material","UND.","CANTIDAD","COSTO EST."].forEach((h, i) => i ? txt(h, mx[i] + mw[i]/2, y + 4.2, 9.5, "bold", "center") : txt(h, M + 2, y + 4.2, 9.5, "bold"));
-    y += 6;
-    r.mats.forEach(m => { txt(m.n, M + 2, y + 4.3, 10); txt(m.u, mx[1] + mw[1]/2, y + 4.3, 10, "", "center"); txt(num(m.cant), mx[2] + mw[2] - 2, y + 4.3, 10, "", "right"); txt(sin(m.costo), mx[3] + mw[3] - 2, y + 4.3, 10, "", "right"); y += 6.2; });
-    mx.forEach(px => linea(px, m0 + 6, px, y)); linea(M, y, PW - M, y);
-    caja(M, y, mx[3] - M, 7); caja(mx[3], y, mw[3], 7);
-    txt("TOTAL REFERENCIAL", mx[3] - 2, y + 4.8, 10, "bold", "right"); txt(sol(r.matTot), PW - M - 2, y + 4.8, 10, "bold", "right");
-    y += 12;
+
+  nueva(); encabezado(false);
+  if(cual === "pres"){
+    datosCliente();
+    // Descripción del trabajo (se mantiene en recuadro)
+    const dl = partir(D.desc, PW - 2*M - 6, 10.5).slice(0, 6), alto = Math.max(12, dl.length * 4.8 + 5), yb = y;
+    x.fillStyle = "#e6e6e6"; x.fillRect(M, yb, PW - 2*M, 6); x.fillStyle = "#000"; x.lineWidth = 0.25; x.strokeRect(M, yb, PW - 2*M, 6 + alto);
+    linea(M, yb + 6, PW - M, yb + 6, 0.25);
+    txt("DESCRIPCIÓN DEL TRABAJO", M + 2.5, yb + 4.3, 9.5, "bold");
+    dl.forEach((l, i) => txt(l, M + 3, yb + 11 + i*4.8, 10.5));
+    y = yb + 6 + alto + 8;
+    y = rotulo("DETALLE DE TRABAJOS", y);
+    tabla([{ h:"N.°", w:11, al:"center" }, { h:"Descripción" }, { h:"Und.", w:14, al:"center" }, { h:"Cant.", w:17, al:"right" }, { h:"P. unit.", w:25, al:"right" }, { h:"Importe", w:28, al:"right" }],
+      D.filas.map((f, i) => [String(i+1).padStart(2,"0"), { t:f.t || "—", sub:f.sub }, f.und, num(f.cant), sin(f.pu), sin((Number(f.cant)||0) * (Number(f.pu)||0))]));
+    const lt = [["Subtotal", sol(T.sub)]]; if(D.igv) lt.push(["IGV " + D.igvPct + " %", sol(T.igv)]); lt.push(["TOTAL", sol(T.total), true]);
+    totales(D.igv ? lt : [["TOTAL", sol(T.total), true]]);
+    salto(10); txt("Son:", M, y, 10.5, "bold"); const son = partir(enLetras(T.total), PW - 2*M - 11, 10.5); son.forEach((l, i) => txt(l, M + 11, y + i*4.7, 10.5)); y += son.length * 4.7 + 5;
+    salto(40); y = rotulo("CONDICIONES", y);
+    [["Plazo", D.plazo], ["Forma de pago", docPago(D, T)], ["Incluye", D.incluye], ["No incluye", D.noIncluye], ["Validez", D.validez]].filter(([, v]) => String(v||"").trim()).forEach(([k, v]) => {
+      const vl = partir(v, PW - 2*M - 36, 10); salto(vl.length * 4.5 + 1);
+      txt(k, M, y, 10, "bold"); vl.forEach((l, i) => txt(l, M + 36, y + i*4.5, 10)); y += vl.length * 4.5 + 1.2;
+    });
+    if(D.nota.trim()){ y += 2; parrafo("Nota: " + D.nota.trim(), 9.5, "italic"); }
+    // Firmas
+    if(y + 30 > PH - 24){ nueva(); encabezado(true); }
+    y = Math.max(y + 20, PH - 50);
+    const fx = [M + 4, PW/2 + 10], fw = 64, quien = D.responsable || D.emisor;
+    fx.forEach(px => linea(px, y, px + fw, y, 0.3));
+    if(quien) txt(quien, fx[0] + fw/2, y + 5, 10, "bold", "center");
+    if(D.cliente) txt(D.cliente, fx[1] + fw/2, y + 5, 10, "bold", "center");
+    txt("Responsable de obra", fx[0] + fw/2, y + (quien ? 9.5 : 5), 9, "", "center");
+    txt("Conformidad del cliente", fx[1] + fw/2, y + (D.cliente ? 9.5 : 5), 9, "", "center");
+  } else if(cual === "mat"){
+    datosCliente();
+    if(D.matNota.trim()){ parrafo(D.matNota.trim(), 10, "italic"); y += 2; }
+    y = rotulo("MATERIALES", y);
+    tabla([{ h:"N.°", w:11, al:"center" }, { h:"Material" }, { h:"Und.", w:16, al:"center" }, { h:"Cantidad", w:21, al:"right" }, { h:"P. ref.", w:24, al:"right" }, { h:"Parcial", w:27, al:"right" }],
+      D.mats.map((m, i) => [String(i+1).padStart(2,"0"), m.n || "—", m.u, num(m.cant), sin(m.p), sin((Number(m.cant)||0) * (Number(m.p)||0))]));
+    totales([["TOTAL REFERENCIAL", sol(T.mat), true]]);
+  } else {
+    const { o } = docObra(), r = calcPresupuesto(presEdit || o.presupuesto), todo = r.todo, g = r.cfg.params;
+    y = rotulo("COSTO Y UTILIDAD POR PARTIDA", y + 1);
+    tabla([{ h:"Partida" }, { h:"Metrado", w:20, al:"right" }, { h:"Mano obra", w:22, al:"right" }, { h:"Gastos op.", w:21, al:"right" }, { h:"Costo", w:22, al:"right" }, { h:"Precio", w:22, al:"right" }, { h:"Utilidad", w:21, al:"right" }],
+      r.filas.map(({c:q}) => { const co = (q.moU + q.goU + (todo ? q.matU : 0)) * q.m; return [q.nombre, num(q.m) + " " + q.und, sin(q.moU*q.m), sin(q.goU*q.m), sin(co), sin(q.importe), sin(q.importe - co)]; }));
+    totales([["Costo", sol(r.costo)], ["Precio", sol(r.subtotal)], ["UTILIDAD", sol(r.utilidad), true]]);
+    salto(20); y = rotulo("CUADRILLA POR PARTIDA", y + 2);
+    tabla([{ h:"Partida" }, { h:"Trabajador", w:32 }, { h:"Cuadr.", w:15, al:"right" }, { h:"Rend./día", w:22, al:"right" }, { h:"Jornal", w:20, al:"right" }, { h:"Por und.", w:20, al:"right" }],
+      r.filas.flatMap(({c:q}) => q.cuadrilla.map(k => [q.nombre, k.t, num(k.cu), num(k.rend) + " " + q.und, sin(k.jornal), sin(k.u)])));
+    y += 5; parrafo("Gastos generales " + g.gg + " % y utilidad " + g.utilidad + " % sobre el costo directo. Rendimientos y precios referenciales.", 9, "italic");
   }
-  // Recortar al contenido, sin bajar de una hoja A4
-  const fin = Math.max(297, y + 8);
-  const c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = Math.round(fin*K);
-  const x2 = c2.getContext("2d"); x2.fillStyle = "#fff"; x2.fillRect(0, 0, c2.width, c2.height); x2.drawImage(cv, 0, 0);
-  return { cv: c2, nombre: `Presupuesto ${o.cliente || (calc ? "" : o.nombre) || ""}`.trim() };
+  pies();
+  return pages;
 }
-let imgBlob = null, imgNombre = "Presupuesto.png";
-$("#pr-img").onclick = async () => {
-  const b = $("#pr-img"); b.disabled = true;
+
+// ----- Editor -----
+const escA = v => esc(v == null ? "" : String(v));
+function docAbrir(hoja){
+  const { o } = docObra();
+  if(!calcPresupuesto(presEdit || o.presupuesto).filas.length){ toast("Agrega al menos una partida con su metrado"); return; }
+  const firma = docFirma();
+  if(!docsCache[firma]) docsCache[firma] = docNuevo();
+  docAct = docsCache[firma]; docHoja = hoja || "pres";
+  docPintar(); $("#doc-dlg").showModal();
+}
+function docPintar(){
+  const D = docAct;
+  $$("#doc-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.h === docHoja));
+  $("#doc-pres").hidden = docHoja !== "pres"; $("#doc-mat").hidden = docHoja !== "mat";
+  $$("#doc-dlg [data-f]").forEach(el => { const v = D[el.dataset.f]; if(el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
+  $("#doc-filas").innerHTML = D.filas.map((f, i) => `<div class="de-row" data-i="${i}">
+      <span class="de-n">${String(i+1).padStart(2,"0")}</span>
+      <input class="de-t" data-r="t" value="${escA(f.t)}" placeholder="Trabajo" aria-label="Trabajo ${i+1}">
+      <input class="de-s" data-r="sub" value="${escA(f.sub)}" placeholder="Detalle (opcional)" aria-label="Detalle del trabajo ${i+1}">
+      <label>Und.<input data-r="und" value="${escA(f.und)}"></label>
+      <label>Cant.<input data-r="cant" type="number" step="any" inputmode="decimal" value="${escA(f.cant)}"></label>
+      <label>P. unit.<input data-r="pu" type="number" step="any" inputmode="decimal" value="${escA(f.pu)}"></label>
+      <span class="de-imp" data-imp>${fmt((Number(f.cant)||0)*(Number(f.pu)||0))}</span>
+      <button type="button" class="de-x" data-quitar-fila aria-label="Quitar trabajo ${i+1}">×</button></div>`).join("") || `<div class="empty">Sin trabajos. Agrega uno.</div>`;
+  $("#doc-mats").innerHTML = D.mats.map((m, i) => `<div class="de-row mat" data-i="${i}">
+      <span class="de-n">${String(i+1).padStart(2,"0")}</span>
+      <input class="de-t" data-m="n" value="${escA(m.n)}" placeholder="Material" aria-label="Material ${i+1}">
+      <label>Und.<input data-m="u" value="${escA(m.u)}"></label>
+      <label>Cantidad<input data-m="cant" type="number" step="any" inputmode="decimal" value="${escA(m.cant)}"></label>
+      <label>P. ref.<input data-m="p" type="number" step="any" inputmode="decimal" value="${escA(m.p)}"></label>
+      <span class="de-imp" data-imp>${fmt((Number(m.cant)||0)*(Number(m.p)||0))}</span>
+      <button type="button" class="de-x" data-quitar-mat aria-label="Quitar material ${i+1}">×</button></div>`).join("") || `<div class="empty">Sin materiales. Agrega uno.</div>`;
+  docTot();
+}
+function docTot(){
+  const D = docAct, T = docTotales(D);
+  $("#doc-tot").innerHTML = docHoja === "pres"
+    ? `<span>${D.igv ? `Subtotal <b>${fmt(T.sub)}</b> · IGV <b>${fmt(T.igv)}</b> · ` : ""}Total</span><b class="de-big">${fmt(T.total)}</b>`
+    : `<span>Total referencial de materiales</span><b class="de-big">${fmt(T.mat)}</b>`;
+  $("#doc-pago").placeholder = docPago({ ...D, pago:"" }, T);
+}
+$("#doc-dlg").addEventListener("input", e => {
+  const el = e.target, D = docAct; if(!D) return;
+  if(el.dataset.f){ D[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value; docTot(); return; }
+  const row = el.closest(".de-row"); if(!row) return;
+  const i = +row.dataset.i, num = ["cant","pu","p"].includes(el.dataset.r || el.dataset.m);
+  const val = num ? (el.value === "" ? 0 : parseFloat(el.value) || 0) : el.value;
+  if(el.dataset.r){ D.filas[i][el.dataset.r] = val; row.querySelector("[data-imp]").textContent = fmt((Number(D.filas[i].cant)||0)*(Number(D.filas[i].pu)||0)); }
+  if(el.dataset.m){ D.mats[i][el.dataset.m] = val; row.querySelector("[data-imp]").textContent = fmt((Number(D.mats[i].cant)||0)*(Number(D.mats[i].p)||0)); }
+  docTot();
+});
+$("#doc-dlg").addEventListener("change", e => { if(e.target.dataset.f === "igv") docTot(); });
+$("#doc-dlg").addEventListener("click", e => {
+  const D = docAct; if(!D) return;
+  const t = e.target.closest("[data-quitar-fila],[data-quitar-mat],#doc-add-fila,#doc-add-mat,#doc-tabs button"); if(!t) return;
+  if(t.matches("#doc-tabs button")){ docHoja = t.dataset.h; docPintar(); return; }
+  if(t.id === "doc-add-fila"){ D.filas.push({ t:"", sub:"", und:"und", cant:1, pu:0 }); docPintar(); const l = $$("#doc-filas .de-t"); l[l.length-1].focus(); return; }
+  if(t.id === "doc-add-mat"){ D.mats.push({ n:"", u:"und", cant:1, p:0 }); docPintar(); const l = $$("#doc-mats .de-t"); l[l.length-1].focus(); return; }
+  const i = +t.closest(".de-row").dataset.i;
+  if(t.hasAttribute("data-quitar-fila")) D.filas.splice(i, 1); else D.mats.splice(i, 1);
+  docPintar();
+});
+$("#doc-x").onclick = () => $("#doc-dlg").close();
+$("#doc-reset").onclick = () => { if(!confirm("¿Volver a cargar todo desde la calculadora? Se pierden los cambios que hiciste en este documento.")) return; const f = docFirma(); docsCache[f] = docNuevo(); docAct = docsCache[f]; docPintar(); toast("Documento restablecido"); };
+const docNombre = h => ((h === "mat" ? "Materiales " : "Presupuesto ") + (docAct.cliente || docAct.obra || "") + " " + today()).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ").trim();
+
+// Ver como imagen (cada hoja es una imagen)
+let imgFiles = [];
+$("#doc-img").onclick = async () => {
+  const b = $("#doc-img"); b.disabled = true;
   try{
-    const res = await imagenPresupuesto(); if(!res) return;
-    imgNombre = res.nombre.replace(/[\\/:*?"<>|]/g, "") + ".png";
-    const url = res.cv.toDataURL("image/png");
-    $("#img-prev").src = url; $("#img-bajar").href = url; $("#img-bajar").download = imgNombre;
-    imgBlob = await new Promise(ok => res.cv.toBlob(ok, "image/png"));
-    $("#img-enviar").hidden = !(navigator.canShare && imgBlob && navigator.canShare({ files:[new File([imgBlob], imgNombre, { type:"image/png" })] }));
+    try{ await document.fonts.ready; }catch(e){}
+    const hojas = docHojas(docAct, docHoja), base = docNombre(docHoja);
+    $("#img-t").textContent = docHoja === "mat" ? "Tu lista de materiales como imagen" : "Tu presupuesto como imagen";
+    imgFiles = [];
+    const urls = hojas.map(cv => cv.toDataURL("image/png"));
+    for(let i = 0; i < hojas.length; i++){ const bl = await new Promise(ok => hojas[i].toBlob(ok, "image/png")); imgFiles.push(new File([bl], base + (hojas.length > 1 ? ` (hoja ${i+1})` : "") + ".png", { type:"image/png" })); }
+    $("#img-pags").innerHTML = urls.map((u, i) => `<figure class="img-pag"><img class="img-prev" src="${u}" alt="Hoja ${i+1}"><a class="btn small ghost" href="${u}" download="${escA(imgFiles[i].name)}">Descargar${hojas.length > 1 ? " hoja " + (i+1) : " imagen"}</a></figure>`).join("");
+    $("#img-enviar").hidden = !(navigator.canShare && navigator.canShare({ files: imgFiles }));
     $("#img-dlg").showModal();
-  } catch(err){ toast("No se pudo crear la imagen: " + err.message); }
+  } catch(err){ console.error(err); toast("No se pudo crear la imagen"); }
   finally{ b.disabled = false; }
 };
 $("#img-x").onclick = () => $("#img-dlg").close();
-$("#img-enviar").onclick = async () => { try{ await navigator.share({ files:[new File([imgBlob], imgNombre, { type:"image/png" })], title: imgNombre.replace(/\.png$/, "") }); }catch(e){} };
+$("#img-enviar").onclick = async () => { try{ await navigator.share({ files: imgFiles, title: imgFiles[0].name.replace(/( \(hoja 1\))?\.png$/, "") }); }catch(e){} };
+
+// PDF: las mismas hojas, en A4
+$("#doc-pdf").onclick = async () => {
+  const b = $("#doc-pdf"); b.disabled = true;
+  try{
+    try{ await document.fonts.ready; }catch(e){}
+    let hojas = docHojas(docAct, docHoja);
+    if(docHoja === "pres" && $("#pdf-mat").checked && docAct.mats.length) hojas = hojas.concat(docHojas(docAct, "mat"));
+    if($("#pdf-ana").checked) hojas = hojas.concat(docHojas(docAct, "ana"));
+    try{ await cargarPDF(); }
+    catch(e){
+      $("#print-area").innerHTML = hojas.map(cv => `<img src="${cv.toDataURL("image/png")}" style="width:100%;display:block;break-after:page">`).join("");
+      document.body.classList.add("imprimir"); setTimeout(() => window.print(), 80); return;
+    }
+    const pdf = new window.jspdf.jsPDF({ unit:"mm", format:"a4" });
+    hojas.forEach((cv, i) => { if(i) pdf.addPage(); pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297); });
+    pdf.save(docNombre(docHoja) + ".pdf");
+    toast("PDF listo");
+  } catch(err){ console.error(err); toast("No se pudo crear el PDF"); }
+  finally{ b.disabled = false; }
+};
+$("#pr-img").onclick = () => docAbrir("pres");
+$("#pr-pdf").onclick = () => docAbrir("mat");
 
 /* ---------- Aprende: tutoriales en video ---------- */
 // Cuando un video esté publicado, pega su enlace (YouTube, TikTok o Drive) en "video".

@@ -221,3 +221,11 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 - "Compartir" ahora se llama **Mi cuenta**. Arriba hay una tarjeta con nombre, correo, Mi perfil y Cerrar sesión; debajo, el reporte en PDF y compartir la cuenta. Se ve siempre, también si estás mirando una cuenta compartida (en ese caso sin la parte de dar acceso).
 - En el teléfono, la barra de abajo muestra solo Resumen, Movimientos, Conductor, Obras y Mi cuenta. Aprende y Comando (solo para el administrador) pasan a la tarjeta de Mi cuenta.
 - La imagen del presupuesto tiene el mismo diseño formal del PDF: hoja A4 en blanco y negro, letra Times, y materiales opcionales al final.
+
+## Revisa tu documento (editor del presupuesto)
+- En Obras → presupuesto: "Preparar presupuesto" y "Lista de materiales" abren el editor antes de descargar.
+- Pestaña Presupuesto: cliente, obra, ubicación, tipo de servicio, descripción, trabajos (nombre, detalle, und., cantidad, precio; agregar y quitar), IGV, adelanto, condiciones y nota.
+- Pestaña Lista de materiales: nota y materiales editables (agregar y quitar).
+- Los cambios son solo para el documento y se recuerdan mientras no cambien las partidas de la calculadora. "Restablecer" vuelve a cargar todo.
+- "Ver como imagen" arma la hoja (o las hojas) en PNG; "Descargar PDF" arma las mismas hojas en A4, con la lista de materiales y el análisis de costos si se marcan.
+- Diseño: blanco y negro, Times, tablas sin recuadros (solo líneas), descripción en recuadro, nota corta.
