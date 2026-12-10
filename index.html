@@ -208,6 +208,22 @@ form{display:grid;gap:14px}
 .pr-num{max-width:110px;text-align:right}
 .pr-und{max-width:70px}
 .pr-desc{font-size:12.5px}
+.pr-sug{display:flex;gap:6px;align-items:center;justify-content:flex-end;font-size:11.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.pr-sug button{border:1px solid var(--accent);color:var(--accent);background:none;border-radius:7px;padding:1px 7px;font-size:11.5px;font-weight:700}
+.pr-cu{font-size:11px;color:var(--muted);display:block;margin-top:2px;white-space:nowrap}
+.pr-como{border:0;background:none;color:var(--accent);font-weight:700;font-size:12.5px;padding:0;justify-self:start;text-align:left}
+tr.pr-exp td{background:var(--surface-2);border-radius:0 0 12px 12px;padding:12px 14px}
+.pr-exp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;font-size:13px}
+.pr-exp-g h5{margin:0 0 4px;font-size:13px;font-family:var(--display)}
+.pr-exp-g div>span{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.pr-exp-g b{white-space:nowrap}
+.pr-exp-f{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;font-weight:700}
+.cr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cr-row small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.cr-row.tot{font-weight:800;border-bottom:0;font-size:15px}
+.cr-row .v{font-weight:700;white-space:nowrap}
+.img-prev{max-width:100%;max-height:62vh;border-radius:12px;border:1px solid var(--line);justify-self:center;background:#fff}
+@media (max-width:820px){ tr.pr-exp td{grid-column:1/-1} .pr-t tr.pr-exp{display:block;border:0;padding:0;margin-top:-6px} }
 .pr-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
 .pr-params label{display:grid;gap:4px;font-size:12.5px;font-weight:700}
 .pr-params .check{display:flex;align-items:center;gap:8px;padding-bottom:9px}
@@ -433,6 +449,9 @@ td.r,th.r{text-align:right}
 .cg-rows>div span:first-child{color:var(--muted)}
 .cg-rows>div.total{border-bottom:0;font-size:16px;padding-top:14px}
 .cg-rows>div.total span:first-child{color:var(--fg)}
+.cg-rows>div.cr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.cg-rows>div.cr-row small{grid-column:1/-1;font-weight:500}
+.cg-rows>div.cr-row.tot span:first-child{color:var(--fg)}
 /* caja por actividad */
 .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
 .mod{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;display:grid;gap:8px;align-content:start;min-width:0}
@@ -1117,8 +1136,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
             </div>
           </div>
           <div class="panel" style="padding:12px 16px">
-            <div class="panel-head"><h3>Partidas y metrados</h3><span class="meta">Tarifa vacía = sugerida. Escribe la tuya para reemplazarla.</span></div>
-            <table class="pr-t"><thead><tr><th>Partida</th><th>Und.</th><th class="r">Metrado</th><th class="r">Costo / und.</th><th class="r">Tarifa / und.</th><th class="r">Importe</th><th></th></tr></thead><tbody id="pr-body"></tbody></table>
+            <div class="panel-head"><h3>Partidas y metrados</h3><span class="meta">"Cobras / und." vacío usa la tarifa sugerida. Escribe la tuya para reemplazarla.</span></div>
+            <table class="pr-t"><thead><tr><th>Partida</th><th>Und.</th><th class="r">Metrado</th><th class="r">Tu costo / und.</th><th class="r">Cobras / und.</th><th class="r">Importe</th><th></th></tr></thead><tbody id="pr-body"></tbody></table>
             <div><button class="btn small ghost" id="pr-add" type="button">+ Agregar partida</button></div>
           </div>
           <div class="grid2">
@@ -1131,17 +1150,18 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
           </div>
           <div class="panel">
             <div id="pdf-opc" style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
-              <label class="check"><input type="checkbox" id="pdf-mat" checked> Hoja de materiales</label>
+              <label class="check"><input type="checkbox" id="pdf-mat" checked> Incluir materiales</label>
               <label class="check"><input type="checkbox" id="pdf-ana"> Análisis de costos (solo para ti)</label>
             </div>
             <div class="sticky-acc">
               <span class="chip warn" id="pr-sucio" hidden>Cambios sin guardar</span>
-              <button class="btn small ghost" id="pr-pdf" type="button">Descargar PDF</button>
+              <button class="btn small" id="pr-img" type="button">Generar imagen del presupuesto</button>
+              <button class="btn small ghost" id="pr-pdf" type="button">PDF</button>
               <button class="btn small ghost" id="pr-usar" type="button">Guardar y usar como precio final</button>
               <button class="btn small" id="pr-guardar" type="button">Guardar presupuesto</button>
               <button class="btn small" id="pr-nueva" type="button">Guardar como obra nueva</button>
             </div>
-            <p class="meta" style="margin:0;font-size:12.5px">El PDF se abre en la ventana de impresión: elige <b>Guardar como PDF</b>. Rendimientos y precios de inicio tomados de tu hoja de cálculo; cámbialos en <b>Mis precios</b>.</p>
+            <p class="meta" style="margin:0;font-size:12.5px"><b>Generar imagen</b> arma el presupuesto como una foto lista para mandar por WhatsApp. El PDF se abre en la ventana de impresión: elige <b>Guardar como PDF</b>. Rendimientos y precios de inicio tomados de tu hoja de cálculo; cámbialos en <b>Mis precios</b>.</p>
           </div>
         </div>
         <div id="ot-movs" hidden class="panel" style="padding:8px 16px">
@@ -1368,6 +1388,14 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
     <div id="pres-msg" class="msg err" role="alert" hidden></div>
     <p class="meta" style="margin:0;font-size:12.5px" id="pres-nota"></p>
     <div class="actions"><button type="button" class="btn ghost" id="pres-no">Cancelar</button><button type="button" class="btn" id="pres-ok">Guardar</button></div>
+  </div>
+</dialog>
+
+<dialog id="img-dlg" aria-labelledby="img-t" class="ancho">
+  <div class="sheet">
+    <div class="foto-head"><div><h3 style="font-size:20px" id="img-t">Tu presupuesto como imagen</h3><p class="meta" style="margin:4px 0 0;font-size:14px">Así lo verá tu cliente. Descárgalo o envíalo directo por WhatsApp.</p></div><button type="button" class="x" id="img-x" aria-label="Cerrar">×</button></div>
+    <img id="img-prev" class="img-prev" alt="Vista del presupuesto">
+    <div class="actions"><a class="btn ghost" id="img-bajar" download="Presupuesto.png" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Descargar imagen</a><button type="button" class="btn" id="img-enviar">Enviar…</button></div>
   </div>
 </dialog>
 
@@ -3133,7 +3161,7 @@ function calcPartida(p, cfg){
   }
   const cuadrilla = P.mo.map(([t, cu, rend, jor, com, pas, otr]) => {
     const j = cfg.jornales[t] != null && cfg.jornales[t] !== "" ? Number(cfg.jornales[t]) : jor;
-    return { t, cu, rend, jornal:j, u:(j + com + pas + otr) * cu / rend };
+    return { t, cu, rend, jornal:j, com, pas, otr, u:(j + com + pas + otr) * cu / rend };
   });
   const moU = cuadrilla.reduce((a,x) => a + x.u, 0);
   const goU = P.go.reduce((a,[, , co, cu]) => a + co*cu, 0);
@@ -3144,7 +3172,7 @@ function calcPartida(p, cfg){
   const sugU = r2(servU + (todo ? matU * f : 0));
   const tarifa = p.tarifa != null && p.tarifa !== "" ? r2(p.tarifa) : sugU;
   const rendMin = Math.min(...P.mo.filter(x => x[0] !== "Maestro / capataz").map(x => x[2]));
-  return { nombre:P.n, und:P.u, desc:p.desc || (todo ? "Suministro de materiales y ejecución." : "Servicio ejecutado sin materiales."), m, moU, goU, matU, sugU, tarifa, importe:r2(tarifa*m), mats, cuadrilla, dias: rendMin ? m / rendMin : 0, miTarifa };
+  return { cod:p.cod, nombre:P.n, und:P.u, desc:p.desc || (todo ? "Suministro de materiales y ejecución." : "Servicio ejecutado sin materiales."), m, moU, goU, matU, sugU, tarifa, importe:r2(tarifa*m), mats, cuadrilla, dias: rendMin ? m / rendMin : 0, miTarifa };
 }
 function calcPresupuesto(pres){
   const cfg = cfgObra(pres), filas = ((pres && pres.partidas) || []).map(p => ({ p, c: calcPartida(p, cfg) })), todo = cfg.modalidad === "todo";
@@ -3280,17 +3308,24 @@ function renderPresObra(o){
       <td class="pr-part"><select data-k="cod">${opc(p.cod)}</select>${x.libre?`<input data-k="nombre" placeholder="Nombre del trabajo" value="${esc(p.nombre||"")}">`:""}<input data-k="desc" class="pr-desc" placeholder="${esc(x.desc)}" value="${esc(p.desc||"")}"></td>
       <td data-l="Und.">${x.libre?`<input data-k="und" class="pr-und" value="${esc(p.und||"glb")}">`:esc(x.und)}</td>
       <td data-l="Metrado"><input data-k="metrado" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.metrado ?? "")}" class="pr-num"></td>
-      <td class="r num meta" data-l="Costo / und." title="Mano de obra ${fmt(x.moU)} + gastos ${fmt(x.goU)}${r.todo?` + materiales ${fmt(x.matU)}`:""} por ${esc(x.und)}">${x.libre?`<input data-k="costo" type="number" step="0.01" min="0" class="pr-num" placeholder="Costo/u" value="${esc(p.costo ?? "")}">`:fmt(x.moU + x.goU + (r.todo?x.matU:0))}</td>
-      <td data-l="Tarifa / und."><input data-k="tarifa" type="number" inputmode="decimal" step="0.01" min="0" class="pr-num" placeholder="${x.sugU.toFixed(2)}" value="${esc(p.tarifa ?? "")}" title="${x.libre?"Tu precio por unidad":`Sugerida ${fmt(x.sugU)}${x.miTarifa!=null?" (de Mis precios)":""}. Escribe la tuya para reemplazarla.`}"></td>
+      <td class="r num" data-l="Tu costo / und.">${x.libre?`<input data-k="costo" type="number" step="0.01" min="0" class="pr-num" placeholder="Costo/u" value="${esc(p.costo ?? "")}">`:`${fmt(x.moU + x.goU + (r.todo?x.matU:0))}<span class="pr-cu">cuadrilla ${n2(x.moU)} + gastos ${n2(x.goU)}${r.todo?` + mat. ${n2(x.matU)}`:""}</span>`}</td>
+      <td data-l="Cobras / und."><input data-k="tarifa" type="number" inputmode="decimal" step="0.01" min="0" class="pr-num" placeholder="${x.sugU.toFixed(2)}" value="${esc(p.tarifa ?? "")}" aria-label="Precio por ${esc(x.und)} para el cliente">
+        ${x.libre ? "" : `<span class="pr-sug">Sugerida ${fmt(x.sugU)}${x.miTarifa!=null?" (tuya)":""}${p.tarifa!=null && p.tarifa!=="" && r2(p.tarifa)!==x.sugU && editable?` <button type="button" data-usar-sug="${i}">Usar</button>`:""}</span>`}</td>
       <td class="r num" data-l="Importe">${fmt(x.importe)}</td>
-      <td class="r">${editable?`<button type="button" class="x-btn" data-quitar="${i}" aria-label="Quitar partida">×</button>`:""}</td></tr>`).join("")
+      <td class="r">${editable?`<button type="button" class="x-btn" data-quitar="${i}" aria-label="Quitar partida">×</button>`:""}</td></tr>
+      ${x.libre ? "" : `<tr class="pr-exp-btn"><td colspan="7" style="padding:0 6px 8px"><button type="button" class="pr-como" data-como="${i}">${prAbierto.has(i) ? "▾ Ocultar cómo se calculó" : "▸ ¿Cómo se calculó la tarifa sugerida?"}</button></td></tr>
+        ${prAbierto.has(i) ? `<tr class="pr-exp"><td colspan="7">${explicarPartida(x, r)}</td></tr>` : ""}`}`).join("")
     : `<tr><td colspan="7" class="empty">Agrega una partida y su metrado.</td></tr>`;
   $("#pr-tot").innerHTML = `${fila("Subtotal", fmt(r.subtotal))}${fila(`IGV ${c.params.igv} %`, c.params.aplicarIgv ? fmt(r.igv) : "No aplica")}
     <div class="total"><span>Total para el cliente</span><span>${fmt(r.total)}</span></div>${fila(`Anticipo ${c.params.anticipo} %`, fmt(r.anticipo))}${fila("Saldo", fmt(r.saldo))}`;
-  $("#pr-costos").innerHTML = `${fila("Mano de obra (cuadrilla, con tu jornal)", fmt(r.mo))}${fila("Gastos operativos", fmt(r.go))}${fila(r.todo?"Materiales (los compras tú)":"Materiales (los compra el cliente)", r.todo?fmt(r.matTot):`<span class="meta">${fmt(r.matTot)} aparte</span>`)}
-    <div class="total"><span>Costo para ejecutarla</span><span>${fmt(r.costo)}</span></div>
-    ${fila("Utilidad estimada (sin IGV)", `<span class="${r.utilidad<0?"out":"in"}">${fmt(r.utilidad)}${r.subtotal?` · ${Math.round(r.utilidad/r.subtotal*100)} %`:""}</span>`)}
-    ${r.dias?fila("Plazo estimado con la cuadrilla base", `${Math.ceil(r.dias)} días`):""}`;
+  const cr = (t, v, nota, cls) => `<div class="cr-row ${cls||""}"><span>${t}</span><span class="v">${v}</span>${nota?`<small>${nota}</small>`:""}</div>`;
+  $("#pr-costos").innerHTML =
+    cr("1. Pago a la cuadrilla", fmt(r.mo), "Jornales, comida y pasajes de quienes trabajan, incluido tu propio jornal como maestro.") +
+    cr("2. Gastos operativos", fmt(r.go), "Herramientas menores que se gastan, flete para llevar los materiales y alquiler de equipos.") +
+    cr(r.todo ? "3. Materiales (los compras tú)" : "3. Materiales (los compra el cliente)", r.todo ? fmt(r.matTot) : `<span class="meta">${fmt(r.matTot)} aparte</span>`, r.todo ? "Ladrillo, cemento, arena y lo demás, con desperdicio." : "No salen de tu bolsillo: van en la hoja de materiales para el cliente.") +
+    cr("Lo que te cuesta hacer la obra", fmt(r.costo), `Suma de ${r.todo ? "1 + 2 + 3" : "1 + 2"}: todo lo que sale de tu bolsillo para terminarla.`, "tot") +
+    cr("Tu ganancia como dueño del trabajo", `<span class="${r.utilidad<0?"out":"in"}">${fmt(r.utilidad)}${r.subtotal?` · ${Math.round(r.utilidad/r.subtotal*100)} %`:""}</span>`, `Lo que cobras (${fmt(r.subtotal)}) menos lo que te cuesta. Es aparte de tu jornal.${c.params.utilidad ? "" : " Sube <b>Tu utilidad %</b> arriba para ganar más."}`) +
+    (r.dias ? cr("Plazo estimado", `${Math.ceil(r.dias)} días`, "Según cuánto avanza la cuadrilla base por día.") : "");
   $("#pr-mats").innerHTML = r.mats.length ? r.mats.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(x.u)}</td><td class="r">${n2(x.cant)}</td><td class="r">${fmt(x.precio)}</td><td class="r num">${fmt(x.costo)}</td><td class="meta">${esc([...x.partidas].join(", "))}</td></tr>`).join("")
     + `<tr class="tot"><td colspan="4">Total referencial de materiales</td><td class="r num">${fmt(r.matTot)}</td><td></td></tr>`
     : `<tr><td colspan="6" class="empty">Sin materiales: agrega partidas de la lista.</td></tr>`;
@@ -3310,7 +3345,7 @@ $("#pr-body").addEventListener("change", e => {
   else p[k] = v;
   cambioPres();
 });
-$("#pr-body").addEventListener("click", e => { const b = e.target.closest("[data-quitar]"); if(b){ presEdit.partidas.splice(+b.dataset.quitar, 1); cambioPres(); } });
+$("#pr-body").addEventListener("click", e => { const b = e.target.closest("[data-quitar]"); if(b){ presEdit.partidas.splice(+b.dataset.quitar, 1); prAbierto.clear(); cambioPres(); } });
 $("#pr-add").onclick = () => { presEdit.partidas.push({ cod:"TARR", metrado:null }); cambioPres(); const t = $$("#pr-body [data-k=metrado]").pop(); if(t) t.focus(); };
 ["#pr-gg","#pr-ut","#pr-ant","#pr-igv","#pr-mod","#pr-plazo"].forEach(id => $(id).addEventListener("change", () => {
   presEdit.params = { ...(presEdit.params||{}), gg:numOr($("#pr-gg").value, PARAMS_BASE.gg), utilidad:numOr($("#pr-ut").value, 0), anticipo:numOr($("#pr-ant").value, PARAMS_BASE.anticipo), aplicarIgv:$("#pr-igv").checked };
@@ -3846,6 +3881,116 @@ $("#pres-ok").onclick = async () => {
   catch(e2){ err(traducir(e2)); }
   finally{ b.disabled = false; }
 };
+
+
+/* ---------- Calculadora: explicar la tarifa y crear la imagen del presupuesto ---------- */
+let prAbierto = new Set();
+function explicarPartida(x, r){
+  const g = r.cfg.params, f = (1 + g.gg/100) * (1 + g.utilidad/100), base = x.moU + x.goU;
+  const lin = (t, v) => `<span><span>${t}</span><b>${v}</b></span>`;
+  return `<div class="pr-exp-g">
+    <div><h5>1. Cuadrilla por cada ${esc(x.und)}</h5>
+      ${x.cuadrilla.map(q => { const ex = [q.com ? `comida ${fmt(q.com)}` : "", q.pas ? `pasaje ${fmt(q.pas)}` : "", q.otr ? `otros ${fmt(q.otr)}` : ""].filter(Boolean).join(" + ");
+        return lin(`${esc(q.t)}: (jornal ${fmt(q.jornal)}${ex ? " + " + ex : ""})${q.cu!==1?` × ${n2(q.cu)}`:""} ÷ ${n2(q.rend)} ${esc(x.und)} por día`, fmt(q.u)); }).join("")}
+      <span class="pr-exp-f"><span>Mano de obra</span><b>${fmt(x.moU)}</b></span>
+      <span class="meta" style="display:block">Incluye comida y pasaje del día. Divide lo que se paga en un día entre lo que se avanza en ese día.</span></div>
+    <div><h5>2. Gastos operativos por ${esc(x.und)}</h5>
+      ${((PARTIDAS[x.cod]||{}).go||[]).map(([n,u,co,cu]) => lin(`${esc(n)} (${n2(co)} ${esc(u)} × ${fmt(cu)})`, fmt(co*cu))).join("")}
+      <span class="pr-exp-f"><span>Gastos</span><b>${fmt(x.goU)}</b></span></div>
+    <div><h5>3. Precio sugerido</h5>
+      ${lin("Cuadrilla + gastos", fmt(base))}
+      ${lin(`+ Gastos generales ${g.gg} %`, fmt(base*(g.gg/100)))}
+      ${lin(`+ Tu utilidad ${g.utilidad} %`, fmt(base*(1+g.gg/100)*(g.utilidad/100)))}
+      ${r.todo ? lin(`+ Materiales con margen (${fmt(x.matU)})`, fmt(x.matU*f)) : ""}
+      ${x.miTarifa!=null ? `<span class="meta" style="display:block">Usas tu tarifa de Mis precios: ${fmt(x.miTarifa)} por servicio.</span>` : ""}
+      <span class="pr-exp-f"><span>Tarifa sugerida</span><b>${fmt(x.sugU)} / ${esc(x.und)}</b></span>
+      <span class="meta" style="display:block">× ${n2(x.m)} ${esc(x.und)} = ${fmt(x.sugU*x.m)}</span></div>
+  </div>`;
+}
+$("#pr-body").addEventListener("click", e => {
+  const c = e.target.closest("[data-como]"); if(c){ const i = +c.dataset.como; prAbierto.has(i) ? prAbierto.delete(i) : prAbierto.add(i); renderPresObra(); return; }
+  const u = e.target.closest("[data-usar-sug]"); if(u){ presEdit.partidas[+u.dataset.usarSug].tarifa = null; cambioPres(); }
+});
+
+// Imagen del presupuesto (para mandar por WhatsApp): se dibuja en un canvas en el navegador
+async function imagenPresupuesto(){
+  const calc = obraSel === "calc", o = calc ? { nombre:"Presupuesto", presupuesto:presEdit } : state.obras.find(x => x.id === obraSel);
+  const r = calcPresupuesto(presEdit || o.presupuesto), E = state.precios.empresa || {}, g = r.cfg.params;
+  if(!r.filas.length){ toast("Agrega al menos una partida con su metrado"); return null; }
+  try{ await document.fonts.ready; }catch(e){}
+  const W = 1080, M = 64, conMat = $("#pdf-mat").checked && r.mats.length;
+  const cv = document.createElement("canvas"), x = cv.getContext("2d");
+  const D = "Sora, 'Segoe UI', sans-serif", B = "'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+  const lineas = (t, max, font) => { x.font = font; const w = String(t).split(/\s+/), out = []; let l = ""; w.forEach(p => { const n = l ? l + " " + p : p; if(x.measureText(n).width > max && l){ out.push(l); l = p; } else l = n; }); if(l) out.push(l); return out; };
+  // Primero se mide el alto
+  const filas = r.filas.map(({c}) => ({ c, d: lineas(c.desc, 430, `400 22px ${B}`) }));
+  let H = 360 + filas.reduce((a,f) => a + 64 + f.d.length*28, 0) + 330 + 250 + (conMat ? 90 + r.mats.length*44 : 0) + 150;
+  cv.width = W * 2; cv.height = H * 2; x.scale(2, 2);
+  x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+  // Cabecera
+  const grad = x.createLinearGradient(0, 0, W, 220); grad.addColorStop(0, "#1E1B4B"); grad.addColorStop(.6, "#3B1A78"); grad.addColorStop(1, "#0F5F5C");
+  x.fillStyle = grad; x.fillRect(0, 0, W, 220);
+  x.fillStyle = "#fff"; x.font = `700 40px ${D}`; x.fillText(E.nombre || nombreDe(state.user||{email:""}) || "Maestro de obra", M, 86);
+  x.font = `500 22px ${B}`; x.globalAlpha = .85; x.fillText([E.responsable, E.telefono, E.ruc ? "RUC " + E.ruc : ""].filter(Boolean).join("  ·  ") || "Presupuesto de obra", M, 124); x.globalAlpha = 1;
+  x.font = `800 30px ${D}`; x.textAlign = "right"; x.fillText("PRESUPUESTO", W - M, 86);
+  x.font = `500 20px ${B}`; x.fillText(fDate(today()), W - M, 120); x.textAlign = "left";
+  x.font = `600 22px ${B}`; x.fillText(r.todo ? "Materiales y mano de obra" : "Servicio de mano de obra", M, 184);
+  // Datos
+  let y = 270;
+  const dato = (k, v, xx) => { x.fillStyle = "#6B6785"; x.font = `600 18px ${B}`; x.fillText(k.toUpperCase(), xx, y); x.fillStyle = "#16132B"; x.font = `600 24px ${B}`; x.fillText(String(v||"—").slice(0, 34), xx, y + 32); };
+  if(!calc || o.cliente || o.ubicacion){ dato("Cliente", o.cliente, M); dato("Obra", calc ? "—" : o.nombre, M + 340); dato("Lugar", o.ubicacion, M + 680); y += 80; }
+  else y -= 10;
+  // Partidas
+  x.fillStyle = "#F0EEF8"; x.fillRect(M - 12, y, W - 2*M + 24, 44);
+  x.fillStyle = "#4C1D95"; x.font = `700 18px ${B}`;
+  x.fillText("TRABAJO", M, y + 29); x.textAlign = "right"; x.fillText("CANTIDAD", 680, y + 29); x.fillText("P. UNIT.", 850, y + 29); x.fillText("IMPORTE", W - M, y + 29); x.textAlign = "left";
+  y += 44;
+  filas.forEach(({c, d}, i) => {
+    y += 40; x.fillStyle = "#16132B"; x.font = `700 24px ${B}`; x.fillText(`${i+1}. ${c.nombre}`, M, y);
+    x.textAlign = "right"; x.font = `600 22px ${B}`; x.fillText(`${n2(c.m)} ${c.und}`, 680, y); x.fillText(fmt(c.tarifa), 850, y); x.font = `800 24px ${B}`; x.fillText(fmt(c.importe), W - M, y); x.textAlign = "left";
+    x.fillStyle = "#6B6785"; x.font = `400 20px ${B}`; d.forEach(l => { y += 28; x.fillText(l, M + 28, y); });
+    y += 20; x.strokeStyle = "#E4E1F0"; x.lineWidth = 1; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke();
+  });
+  // Totales
+  y += 30;
+  const tot = (k, v, big) => { x.textAlign = "right"; x.fillStyle = big ? "#16132B" : "#6B6785"; x.font = big ? `800 30px ${D}` : `600 22px ${B}`; x.fillText(k, 820, y); x.fillText(v, W - M, y); x.textAlign = "left"; y += big ? 48 : 36; };
+  tot("Subtotal", fmt(r.subtotal)); if(g.aplicarIgv) tot(`IGV ${g.igv} %`, fmt(r.igv));
+  x.fillStyle = "#EFE7FE"; x.fillRect(560, y - 6, W - M - 560 + 16, 60); y += 34; tot("TOTAL", fmt(r.total), true); y += 6;
+  tot(`Adelanto ${g.anticipo} %`, fmt(r.anticipo)); tot("Saldo al avanzar o entregar", fmt(r.saldo));
+  // Condiciones
+  y += 20; x.fillStyle = "#16132B"; x.font = `700 24px ${D}`; x.fillText("Condiciones", M, y); y += 36;
+  const cond = [["Plazo", presEdit.plazo || (r.dias ? `${Math.ceil(r.dias)} días aprox.` : COND_BASE.plazo)], ["Incluye", r.todo ? COND_BASE.incluyeTodo : COND_BASE.incluyeServ], ["No incluye", r.todo ? COND_BASE.noIncluyeTodo : COND_BASE.noIncluyeServ]];
+  cond.forEach(([k, v]) => { x.fillStyle = "#6B6785"; x.font = `700 20px ${B}`; x.fillText(k, M, y); x.fillStyle = "#16132B"; x.font = `400 20px ${B}`; lineas(v, W - 2*M - 170, `400 20px ${B}`).forEach((l, j) => { x.fillText(l, M + 170, y + j*28); y += j ? 28 : 0; }); y += 36; });
+  // Materiales
+  if(conMat){
+    y += 10; x.fillStyle = "#16132B"; x.font = `700 24px ${D}`; x.fillText(r.todo ? "Materiales incluidos" : "Materiales que necesitas comprar", M, y); y += 14;
+    r.mats.forEach(m => { y += 40; x.fillStyle = "#16132B"; x.font = `500 21px ${B}`; x.fillText(m.n, M, y); x.textAlign = "right"; x.font = `700 21px ${B}`; x.fillText(`${n2(m.cant)} ${m.u}`, W - M, y); x.textAlign = "left"; });
+    y += 20;
+  }
+  // Pie
+  y += 30; x.fillStyle = "#6B6785"; x.font = `400 18px ${B}`;
+  x.fillText(`Precios ${g.aplicarIgv ? "con" : "sin"} IGV. Trabajos adicionales se presupuestan aparte.`, M, y);
+  x.fillText("Hecho con Caja Personal", M, y + 30);
+  const fin = Math.ceil(y + 70);
+  if(fin < H){ const c2 = document.createElement("canvas"); c2.width = W*2; c2.height = fin*2; c2.getContext("2d").drawImage(cv, 0, 0); return { cv: c2, nombre: `Presupuesto ${o.cliente || o.nombre || ""}`.trim() }; }
+  return { cv, nombre: `Presupuesto ${o.cliente || o.nombre || ""}`.trim() };
+}
+let imgBlob = null, imgNombre = "Presupuesto.png";
+$("#pr-img").onclick = async () => {
+  const b = $("#pr-img"); b.disabled = true;
+  try{
+    const res = await imagenPresupuesto(); if(!res) return;
+    imgNombre = res.nombre.replace(/[\\/:*?"<>|]/g, "") + ".png";
+    const url = res.cv.toDataURL("image/png");
+    $("#img-prev").src = url; $("#img-bajar").href = url; $("#img-bajar").download = imgNombre;
+    imgBlob = await new Promise(ok => res.cv.toBlob(ok, "image/png"));
+    $("#img-enviar").hidden = !(navigator.canShare && imgBlob && navigator.canShare({ files:[new File([imgBlob], imgNombre, { type:"image/png" })] }));
+    $("#img-dlg").showModal();
+  } catch(err){ toast("No se pudo crear la imagen: " + err.message); }
+  finally{ b.disabled = false; }
+};
+$("#img-x").onclick = () => $("#img-dlg").close();
+$("#img-enviar").onclick = async () => { try{ await navigator.share({ files:[new File([imgBlob], imgNombre, { type:"image/png" })], title: imgNombre.replace(/\.png$/, "") }); }catch(e){} };
 
 /* ---------- Aprende: tutoriales en video ---------- */
 // Cuando un video esté publicado, pega su enlace (YouTube, TikTok o Drive) en "video".
