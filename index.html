@@ -722,6 +722,20 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
 .btn.danger-ghost{background:none;border:1px solid #FDA4AF;color:#BE123C}
 .btn.danger-ghost:hover{background:#FFF1F2}
 .solo-movil{display:none!important}
+.pr-modo{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.pr-modo .seg{width:240px;padding:4px}
+.pr-modo .seg button{padding:7px}
+#pr-modo button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 2px 8px -3px rgb(30 27 75/.25)}
+#ot-presupuesto.simple .pr-av{display:none!important}
+#ot-presupuesto:not(.simple) .pr-simple{display:none}
+.pr-simple{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.ps-k{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.ps-k span{font-size:13.5px;color:var(--muted);font-weight:600}
+.ps-k b{font-size:24px;font-family:var(--display)}
+.ps-k small{color:var(--muted);font-size:12.5px}
+.ps-k.main{background:var(--grad);color:#fff;border:0}
+.ps-k.main span,.ps-k.main small{color:rgb(255 255 255/.85)}
+@media (max-width:820px){.pr-simple{grid-template-columns:1fr 1fr}.ps-k.main{grid-column:1/-1}.ps-k b{font-size:20px}.pr-modo{justify-content:space-between}}
 .mobile-acct{display:none;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:8px}
 
 /* ---------- Tableta ---------- */
@@ -1204,33 +1218,34 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
             <div class="panel"><h3>Avance</h3><div id="or-avance" style="display:grid;gap:8px"></div></div>
           </div>
         </div>
-        <div id="ot-presupuesto" hidden style="display:grid;gap:16px">
+        <div id="ot-presupuesto" hidden style="display:grid;gap:16px" class="simple">
+          <div class="pr-modo"><span class="meta">Vista</span><div class="seg" id="pr-modo"><button type="button" data-m="simple">Sencilla</button><button type="button" data-m="completo">Completa</button></div></div>
           <div class="panel">
             <div class="pr-params">
-              <label>Modalidad<select id="pr-mod"><option value="servicio">Solo mano de obra</option><option value="todo">Con materiales (todo costo)</option></select></label>
-              <label>Gastos generales %<input id="pr-gg" type="number" step="0.5" min="0"></label>
-              <label>Tu utilidad %<input id="pr-ut" type="number" step="0.5" min="0"></label>
-              <label>Anticipo %<input id="pr-ant" type="number" step="5" min="0" max="100"></label>
-              <label>Plazo<input id="pr-plazo" placeholder="Automático"></label>
-              <label class="check"><input id="pr-igv" type="checkbox"> Cobrar IGV 18 %</label>
+              <label>¿Quién compra los materiales?<select id="pr-mod"><option value="servicio">El cliente (solo cobro mano de obra)</option><option value="todo">Yo (todo costo)</option></select></label>
+              <label class="pr-av">Gastos generales %<input id="pr-gg" type="number" step="0.5" min="0"></label>
+              <label class="pr-av">Tu utilidad %<input id="pr-ut" type="number" step="0.5" min="0"></label>
+              <label>Adelanto %<input id="pr-ant" type="number" step="5" min="0" max="100"></label>
+              <label class="pr-av">Plazo<input id="pr-plazo" placeholder="Automático"></label>
+              <label class="check pr-av"><input id="pr-igv" type="checkbox"> Cobrar IGV 18 %</label>
             </div>
           </div>
           <div class="panel" style="padding:12px 16px">
-            <div class="panel-head"><h3>Partidas y metrados</h3><span class="meta">"Cobras / und." vacío usa la tarifa sugerida. Escribe la tuya para reemplazarla.</span></div>
-            <table class="pr-t"><thead><tr><th>Partida</th><th>Und.</th><th class="r">Metrado</th><th class="r">Tu costo / und.</th><th class="r">Cobras / und.</th><th class="r">Importe</th><th></th></tr></thead><tbody id="pr-body"></tbody></table>
-            <div><button class="btn small ghost" id="pr-add" type="button">+ Agregar partida</button></div>
+            <div class="panel-head"><h3>Trabajos</h3><span class="meta pr-guia">Elige el trabajo y escribe cuánto mide. El precio sale solo; si quieres, escribe el tuyo.</span></div>
+            <table class="pr-t"><thead><tr><th>Trabajo</th><th>Und.</th><th class="r">Cantidad</th><th class="r pr-av">Tu costo / und.</th><th class="r">Precio por und.</th><th class="r">Importe</th><th></th></tr></thead><tbody id="pr-body"></tbody></table>
+            <div><button class="btn small ghost" id="pr-add" type="button">+ Agregar trabajo</button></div>
           </div>
-          <div class="grid2">
+          <div class="pr-simple" id="pr-simple"></div>
+          <div class="grid2 pr-av">
             <div class="panel"><h3>Precio para el cliente</h3><div class="cg-rows" id="pr-tot"></div></div>
             <div class="panel"><h3>Tu costo y tu utilidad</h3><div class="cg-rows" id="pr-costos"></div></div>
           </div>
           <div class="panel" style="padding:12px 16px">
             <div class="panel-head"><h3>Materiales que necesitas</h3><span class="meta">Con desperdicio incluido</span></div>
-            <div class="tw"><table><thead><tr><th>Material</th><th>Und.</th><th class="r">Cantidad</th><th class="r">Precio ref.</th><th class="r">Costo</th><th>Partidas</th></tr></thead><tbody id="pr-mats"></tbody></table></div>
+            <div class="tw"><table><thead><tr><th>Material</th><th>Und.</th><th class="r">Cantidad</th><th class="r">Precio ref.</th><th class="r">Costo</th><th class="pr-av">Para</th></tr></thead><tbody id="pr-mats"></tbody></table></div>
           </div>
           <div class="panel">
-            <p class="meta" style="margin:0 0 10px;font-size:13.5px">Antes de descargar puedes revisar y corregir el documento: textos, trabajos, precios y materiales.</p>
-            <div class="sticky-acc">
+                        <div class="sticky-acc">
               <span class="chip warn" id="pr-sucio" hidden>Cambios sin guardar</span>
               <button class="btn small" id="pr-img" type="button">Preparar presupuesto</button>
               <button class="btn small ghost" id="pr-pdf" type="button">Lista de materiales</button>
@@ -1238,7 +1253,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
               <button class="btn small" id="pr-guardar" type="button">Guardar presupuesto</button>
               <button class="btn small" id="pr-nueva" type="button">Guardar como obra nueva</button>
             </div>
-            <p class="meta" style="margin:0;font-size:12.5px"><b>Generar imagen</b> arma el presupuesto como una foto lista para mandar por WhatsApp. El PDF se abre en la ventana de impresión: elige <b>Guardar como PDF</b>. Rendimientos y precios de inicio tomados de tu hoja de cálculo; cámbialos en <b>Mis precios</b>.</p>
+            <p class="meta" style="margin:0;font-size:12.5px"><b>Preparar presupuesto</b> te deja revisarlo y mandarlo como foto por WhatsApp o en PDF. Los precios de inicio salen de <b>Mis precios</b>; ahí los cambias.</p>
           </div>
         </div>
         <div id="ot-movs" hidden class="panel" style="padding:8px 16px">
@@ -3434,19 +3449,23 @@ function renderPresObra(o){
   $("#pr-igv").checked = !!c.params.aplicarIgv; $("#pr-ant").value = c.params.anticipo; $("#pr-plazo").value = presEdit.plazo || "";
   const opc = cod => Object.entries(PARTIDAS).map(([k,P]) => `<option value="${k}" ${k===cod?"selected":""}>${esc(P.n)} (${P.u})</option>`).join("") + `<option value="OTRO" ${!PARTIDAS[cod]?"selected":""}>Otro trabajo (pones tu precio)</option>`;
   $("#pr-body").innerHTML = r.filas.length ? r.filas.map(({p, c: x}, i) => `<tr data-i="${i}">
-      <td class="pr-part"><select data-k="cod">${opc(p.cod)}</select>${x.libre?`<input data-k="nombre" placeholder="Nombre del trabajo" value="${esc(p.nombre||"")}">`:""}<input data-k="desc" class="pr-desc" placeholder="${esc(x.desc)}" value="${esc(p.desc||"")}"></td>
+      <td class="pr-part"><select data-k="cod">${opc(p.cod)}</select>${x.libre?`<input data-k="nombre" placeholder="Nombre del trabajo" value="${esc(p.nombre||"")}">`:""}<input data-k="desc" class="pr-desc pr-av" placeholder="${esc(x.desc)}" value="${esc(p.desc||"")}"></td>
       <td data-l="Und.">${x.libre?`<input data-k="und" class="pr-und" value="${esc(p.und||"glb")}">`:esc(x.und)}</td>
-      <td data-l="Metrado"><input data-k="metrado" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.metrado ?? "")}" class="pr-num"></td>
-      <td class="r num" data-l="Tu costo / und.">${x.libre?`<input data-k="costo" type="number" step="0.01" min="0" class="pr-num" placeholder="Costo/u" value="${esc(p.costo ?? "")}">`:`${fmt(x.moU + x.goU + (r.todo?x.matU:0))}<span class="pr-cu">cuadrilla ${n2(x.moU)} + gastos ${n2(x.goU)}${r.todo?` + mat. ${n2(x.matU)}`:""}</span>`}</td>
-      <td data-l="Cobras / und."><input data-k="tarifa" type="number" inputmode="decimal" step="0.01" min="0" class="pr-num" placeholder="${x.sugU.toFixed(2)}" value="${esc(p.tarifa ?? "")}" aria-label="Precio por ${esc(x.und)} para el cliente">
-        ${x.libre ? "" : `<span class="pr-sug">Sugerida ${fmt(x.sugU)}${x.miTarifa!=null?" (tuya)":""}${p.tarifa!=null && p.tarifa!=="" && r2(p.tarifa)!==x.sugU && editable?` <button type="button" data-usar-sug="${i}">Usar</button>`:""}</span>`}</td>
+      <td data-l="Cantidad"><input data-k="metrado" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(p.metrado ?? "")}" class="pr-num"></td>
+      <td class="r num pr-av" data-l="Tu costo / und.">${x.libre?`<input data-k="costo" type="number" step="0.01" min="0" class="pr-num" placeholder="Costo/u" value="${esc(p.costo ?? "")}">`:`${fmt(x.moU + x.goU + (r.todo?x.matU:0))}<span class="pr-cu">cuadrilla ${n2(x.moU)} + gastos ${n2(x.goU)}${r.todo?` + mat. ${n2(x.matU)}`:""}</span>`}</td>
+      <td data-l="Precio por und."><input data-k="tarifa" type="number" inputmode="decimal" step="0.01" min="0" class="pr-num" placeholder="${x.sugU.toFixed(2)}" value="${esc(p.tarifa ?? "")}" aria-label="Precio por ${esc(x.und)} para el cliente">
+        ${x.libre ? "" : `<span class="pr-sug">Sugerido ${fmt(x.sugU)}${x.miTarifa!=null?" (tuya)":""}${p.tarifa!=null && p.tarifa!=="" && r2(p.tarifa)!==x.sugU && editable?` <button type="button" data-usar-sug="${i}">Usar</button>`:""}</span>`}</td>
       <td class="r num" data-l="Importe">${fmt(x.importe)}</td>
       <td class="r">${editable?`<button type="button" class="x-btn" data-quitar="${i}" aria-label="Quitar partida">×</button>`:""}</td></tr>
-      ${x.libre ? "" : `<tr class="pr-exp-btn"><td colspan="7" style="padding:0 6px 8px"><button type="button" class="pr-como" data-como="${i}">${prAbierto.has(i) ? "▾ Ocultar cómo se calculó" : "▸ ¿Cómo se calculó la tarifa sugerida?"}</button></td></tr>
-        ${prAbierto.has(i) ? `<tr class="pr-exp"><td colspan="7">${explicarPartida(x, r)}</td></tr>` : ""}`}`).join("")
+      ${x.libre ? "" : `<tr class="pr-exp-btn pr-av"><td colspan="7" style="padding:0 6px 8px"><button type="button" class="pr-como" data-como="${i}">${prAbierto.has(i) ? "▾ Ocultar cómo se calculó" : "▸ ¿Cómo se calculó la tarifa sugerida?"}</button></td></tr>
+        ${prAbierto.has(i) ? `<tr class="pr-exp pr-av"><td colspan="7">${explicarPartida(x, r)}</td></tr>` : ""}`}`).join("")
     : `<tr><td colspan="7" class="empty">Agrega una partida y su metrado.</td></tr>`;
   $("#pr-tot").innerHTML = `${fila("Subtotal", fmt(r.subtotal))}${fila(`IGV ${c.params.igv} %`, c.params.aplicarIgv ? fmt(r.igv) : "No aplica")}
     <div class="total"><span>Total para el cliente</span><span>${fmt(r.total)}</span></div>${fila(`Anticipo ${c.params.anticipo} %`, fmt(r.anticipo))}${fila("Saldo", fmt(r.saldo))}`;
+  $("#pr-simple").innerHTML = r.filas.length ? `
+    <div class="ps-k main"><span>Le cobras al cliente</span><b>${fmt(r.total)}</b><small>Adelanto ${c.params.anticipo} %: ${fmt(r.anticipo)} · Saldo: ${fmt(r.saldo)}</small></div>
+    <div class="ps-k"><span>Te cuesta hacerla</span><b>${fmt(r.costo)}</b><small>Cuadrilla${r.todo ? ", materiales" : ""} y gastos</small></div>
+    <div class="ps-k"><span>Ganas</span><b class="${r.utilidad<0?"out":"in"}">${fmt(r.utilidad)}</b><small>Aparte de tu jornal${r.dias ? ` · unos ${Math.ceil(r.dias)} días` : ""}</small></div>` : "";
   const cr = (t, v, nota, cls) => `<div class="cr-row ${cls||""}"><span>${t}</span><span class="v">${v}</span>${nota?`<small>${nota}</small>`:""}</div>`;
   $("#pr-costos").innerHTML =
     cr("1. Pago a la cuadrilla", fmt(r.mo), "Jornales, comida y pasajes de quienes trabajan, incluido tu propio jornal como maestro.") +
@@ -3455,7 +3474,7 @@ function renderPresObra(o){
     cr("Lo que te cuesta hacer la obra", fmt(r.costo), `Suma de ${r.todo ? "1 + 2 + 3" : "1 + 2"}: todo lo que sale de tu bolsillo para terminarla.`, "tot") +
     cr("Tu ganancia como dueño del trabajo", `<span class="${r.utilidad<0?"out":"in"}">${fmt(r.utilidad)}${r.subtotal?` · ${Math.round(r.utilidad/r.subtotal*100)} %`:""}</span>`, `Lo que cobras (${fmt(r.subtotal)}) menos lo que te cuesta. Es aparte de tu jornal.${c.params.utilidad ? "" : " Sube <b>Tu utilidad %</b> arriba para ganar más."}`) +
     (r.dias ? cr("Plazo estimado", `${Math.ceil(r.dias)} días`, "Según cuánto avanza la cuadrilla base por día.") : "");
-  $("#pr-mats").innerHTML = r.mats.length ? r.mats.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(x.u)}</td><td class="r">${n2(x.cant)}</td><td class="r">${fmt(x.precio)}</td><td class="r num">${fmt(x.costo)}</td><td class="meta">${esc([...x.partidas].join(", "))}</td></tr>`).join("")
+  $("#pr-mats").innerHTML = r.mats.length ? r.mats.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(x.u)}</td><td class="r">${n2(x.cant)}</td><td class="r">${fmt(x.precio)}</td><td class="r num">${fmt(x.costo)}</td><td class="meta pr-av">${esc([...x.partidas].join(", "))}</td></tr>`).join("")
     + `<tr class="tot"><td colspan="4">Total referencial de materiales</td><td class="r num">${fmt(r.matTot)}</td><td></td></tr>`
     : `<tr><td colspan="6" class="empty">Sin materiales: agrega partidas de la lista.</td></tr>`;
   $("#pr-sucio").hidden = !presSucio || obraSel === "calc";
@@ -3491,6 +3510,14 @@ async function guardarPres(usarPrecio){
 $("#pr-guardar").onclick = () => guardarPres(false);
 $("#pr-usar").onclick = () => guardarPres(true);
 $("#pr-nueva").onclick = () => abrirObra(null, presEdit);
+// Vista sencilla (por defecto) o completa de la calculadora; se recuerda en este dispositivo
+function prModo(m){
+  $("#ot-presupuesto").classList.toggle("simple", m !== "completo");
+  $$("#pr-modo button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === (m === "completo" ? "completo" : "simple")));
+  try{ localStorage.setItem("cp-calc-modo", m); }catch(_){}
+}
+$$("#pr-modo button").forEach(b => b.onclick = () => prModo(b.dataset.m));
+try{ prModo(localStorage.getItem("cp-calc-modo") || "simple"); }catch(_){ prModo("simple"); }
 
 /* ---------- PDF (se imprime la página A4; en el diálogo se elige "Guardar como PDF") ---------- */
 window.addEventListener("afterprint", () => { document.body.classList.remove("imprimir"); document.title = "Caja Personal"; });

@@ -230,3 +230,4 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 - "Ver como imagen" arma la hoja (o las hojas) en PNG; "Descargar PDF" arma las mismas hojas en A4, con la lista de materiales y el análisis de costos si se marcan.
 - Diseño: blanco y negro, Times, tablas sin recuadros (solo líneas), descripción en recuadro, nota corta.
 - Editor en modo sencillo: a la vista solo cliente, trabajos (nombre, cantidad, precio) y total. "Ver unidad y detalle" muestra más campos; "Más opciones" guarda obra, descripción, condiciones, nota, PDF y restablecer.
+- Calculadora de obras con vista **Sencilla** (por defecto) y **Completa**. La sencilla muestra quién compra los materiales, adelanto, trabajos (cantidad y precio) y tres números: le cobras, te cuesta, ganas. La completa muestra gastos generales, utilidad, plazo, IGV, costo por unidad y el paso a paso.
