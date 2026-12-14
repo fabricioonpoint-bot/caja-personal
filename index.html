@@ -1622,6 +1622,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       <li><span class="n">3</span><span><b>Mira tu resumen</b>Cuánto entró, cuánto salió y cuánto te queda en cada actividad.</span></li>
     </ol>
     <div class="actions"><button type="button" class="btn ghost" id="listo-atajo" data-foto>Registrar por foto</button><button type="button" class="btn" id="listo-nuevo">Registrar mi primer movimiento</button></div>
+    <button type="button" class="link" id="listo-omitir" style="justify-self:center;font-size:14px">Omitir por ahora</button>
   </div>
 </dialog>
 
@@ -2064,7 +2065,7 @@ async function enter(user){
   }
   showApp(user.email);
   refirmar();
-  if(!state.movs.length && state.plantillas.length && !recordado("bienvenida-"+user.id)) bienvenida();
+  if(!state.movs.length && !state.movsFA.length && state.plantillas.length && !recordado("bienvenida-"+user.id)) bienvenida();
   else if(state.perfil && (!state.perfil.telefono || !state.perfil.edad) && !recordado("perfil-luego-"+user.id+"-"+today())) setTimeout(() => abrirPerfil(true), 400);
 }
 function showAuth(){ $("#app").hidden = true; $("#onboard").hidden = true; $("#auth").hidden = false; }
@@ -3936,6 +3937,7 @@ function bienvenida(){
 }
 $("#listo-nuevo").onclick = () => { $("#listo-dlg").close(); go("resumen"); openNew(); };
 $("#listo-atajo").onclick = () => { $("#listo-dlg").close(); };
+$("#listo-omitir").onclick = () => { $("#listo-dlg").close(); };
 
 // Mis actividades (desde el Resumen)
 const dlgSel = new Set();
