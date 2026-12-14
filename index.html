@@ -509,6 +509,30 @@ a.apr-vid:hover .play{background:rgb(255 255 255/.28)}
 
 /* barras por categoría */
 .cats{display:grid;gap:14px}
+/* Jornadas del mes: tabla con detalle (computadora) y tarjetas (teléfono) */
+#tx-tabla tr.txr{cursor:pointer}
+#tx-tabla tr.txr:hover td{background:var(--surface-2)}
+#tx-tabla td{white-space:nowrap}
+#tx-tabla td.meta.apps{white-space:normal;max-width:170px;font-size:12.5px}
+#tx-tabla .txg{font-size:12.5px;line-height:1.4;max-width:280px;min-width:180px;white-space:normal}
+#tx-tabla tr.txd td{white-space:normal}
+#tx-tabla .txg i,.txc i.nota{display:block;color:var(--muted);font-style:italic;font-size:12px}
+#tx-tabla .flecha{display:inline-block;width:12px;color:var(--accent);font-size:11px}
+#tx-tabla tr.txd td{background:var(--surface-2);padding:12px 16px 16px}
+.txd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px}
+.txd-g > div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.txd-g h5{margin:0 0 4px;font-family:var(--display);font-size:13px}
+.txd-g span.l{display:flex;justify-content:space-between;gap:10px}
+.txd-g small{color:var(--muted);font-size:11.5px;margin-top:-2px}
+#tx-cards{display:none;gap:10px}
+.txc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:5px;background:var(--surface)}
+.txc-h{display:flex;align-items:center;gap:6px}
+.txc-h b{font-family:var(--display);font-size:15px}
+.txc-h .q{margin-left:auto;font-family:var(--display);font-weight:700;font-size:17px}
+.txc-l{display:flex;gap:14px;font-size:13px;font-weight:600}
+.txc-m{font-size:12.5px;color:var(--muted)}
+.txc-g{font-size:13px;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+@media (max-width:820px){ #tx-tabla{display:none} #tx-cards{display:grid} }
 .cat-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-weight:600;font-size:14px}
 .cat-row .bar{grid-column:1/-1;height:10px;background:var(--surface-2);border-radius:6px;overflow:hidden}
 .cat-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#FB7185,#E11D48);border-radius:6px}
@@ -1260,7 +1284,9 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       </div>
       <div class="panel" style="padding:8px 16px">
         <div class="panel-head" style="padding-top:10px"><h3>Jornadas del mes</h3></div>
-        <div class="tw"><table><thead><tr><th>Día</th><th>Apps</th><th class="r">Horas</th><th class="r">Km</th><th class="r">Entró</th><th class="r">Gastos</th><th class="r">Quedó</th><th class="r">Por hora</th></tr></thead><tbody id="tx-body"></tbody></table></div>
+        <div class="tw" id="tx-tabla"><table><thead><tr><th>Día</th><th>Apps</th><th class="r">Horas</th><th class="r">Km</th><th class="r">Entró</th><th class="r">Gastos</th><th>En qué se gastó</th><th class="r">Quedó</th><th class="r">Por hora</th></tr></thead><tbody id="tx-body"></tbody></table>
+          <p class="meta" style="margin:8px 4px 4px;font-size:12.5px">Toca una fila para ver cuánto entró por cada app y el detalle de cada gasto.</p></div>
+        <div id="tx-cards"></div>
       </div>
     </section>
 
@@ -3351,7 +3377,8 @@ const metaTaxi = () => { const v = parseFloat(recordado("meta-taxi")); return v 
 function diasTaxi(ym){
   const dias = {};
   state.movs.filter(m => esTaxi(m) && m.fecha.startsWith(ym) && cuentaEnCaja(m)).forEach(m => {
-    const d = dias[m.fecha] || (dias[m.fecha] = { fecha:m.fecha, ing:0, gas:0, km:0, horas:0, apps:{} });
+    const d = dias[m.fecha] || (dias[m.fecha] = { fecha:m.fecha, ing:0, gas:0, km:0, horas:0, apps:{}, movs:[] });
+    d.movs.push(m);
     const e = efecto(m);
     if(mov(m)==="Ingreso" && e > 0){ d.ing += e; const a = appNom(m.categoria); d.apps[a] = (d.apps[a]||0) + e; }
     else if(e < 0) d.gas += -e;
@@ -3414,15 +3441,59 @@ function renderTaxi(){
   $("#tx-apps").innerHTML = barras(apps, "inc");
   const gcat = {}; state.movs.filter(m => esTaxi(m) && m.fecha.startsWith(txMes) && cuentaEnCaja(m) && efecto(m) < 0).forEach(m => gcat[m.categoria] = (gcat[m.categoria]||0) - efecto(m));
   $("#tx-gastos").innerHTML = barras(gcat);
-  // Tabla de jornadas
+  // Jornadas del mes: tabla con detalle (computadora) y tarjetas (teléfono)
   const filas = L.filter(d => d.ing || d.gas).sort((a,b) => a.fecha < b.fecha ? 1 : -1);
-  $("#tx-body").innerHTML = filas.length ? filas.map(d => `<tr>
-      <td><span class="dot-s ${colorDia(d)}"></span>${fDate(d.fecha)}</td><td class="meta">${esc(Object.keys(d.apps).join(", ")||"—")}</td>
+  const vacio = `<div class="empty">Aún no hay jornadas este mes. Toca <b>Registrar jornada</b>.</div>`;
+  $("#tx-body").innerHTML = filas.length ? filas.map(d => {
+    const g = gastosDia(d), ab = txAbierto.has(d.fecha);
+    return `<tr class="txr" data-txf="${d.fecha}" aria-expanded="${ab}">
+      <td><span class="flecha">${ab ? "▾" : "▸"}</span><span class="dot-s ${colorDia(d)}"></span>${fDate(d.fecha)}</td>
+      <td class="meta apps">${Object.keys(d.apps).length ? esc(Object.keys(d.apps).join(", ")) : "Sin viajes"}</td>
       <td class="r">${d.horas?n1(d.horas):"—"}</td><td class="r">${d.km?n1(d.km):"—"}</td>
-      <td class="r num in">${fmt(d.ing)}</td><td class="r num out">${fmt(-d.gas)}</td><td class="r num ${d.gan<0?"out":""}">${fmt(d.gan)}</td>
-      <td class="r meta">${d.horas?fmt(d.gan/d.horas)+"/h":""}</td></tr>`).join("")
-    : `<tr><td colspan="8" class="empty">Aún no hay jornadas este mes. Toca <b>Registrar jornada</b>.</td></tr>`;
+      <td class="r num in">${fmt(d.ing)}</td><td class="r num out">${fmt(-d.gas)}</td>
+      <td class="txg">${g.lista.length ? g.lista.map(([c,v]) => `${esc(c)} ${fmt(v)}`).join(" · ") : `<span class="meta">Sin gastos</span>`}${g.notas.length ? `<i>${g.notas.map(esc).join(" · ")}</i>` : ""}</td>
+      <td class="r num ${d.gan<0?"out":""}">${fmt(d.gan)}</td>
+      <td class="r meta">${d.horas?fmt(d.gan/d.horas)+"/h":"—"}</td></tr>
+      ${ab ? `<tr class="txd"><td colspan="9">${detalleJornada(d)}</td></tr>` : ""}`; }).join("")
+    : `<tr><td colspan="9">${vacio}</td></tr>`;
+  $("#tx-cards").innerHTML = filas.length ? filas.map(d => {
+    const g = gastosDia(d), ap = Object.entries(d.apps).sort((a,b) => b[1]-a[1]);
+    const jor = [d.horas ? `${n1(d.horas)} h` : "", d.km ? `${n1(d.km)} km` : "", d.horas ? `${fmt(d.gan/d.horas)}/h` : ""].filter(Boolean).join(" · ");
+    return `<div class="txc">
+      <div class="txc-h"><span class="dot-s ${colorDia(d)}"></span><b>${diaSem(d.fecha)} ${fDate(d.fecha).slice(0,5)}</b><span class="q ${d.gan<0?"out":""}">${fmt(d.gan)}</span></div>
+      <div class="txc-l"><span class="in">Entró ${fmt(d.ing)}</span><span class="out">Gastos ${fmt(-d.gas)}</span></div>
+      <div class="txc-m">${ap.length ? ap.map(([a,v]) => `${esc(a)} ${fmt(v)}`).join(" · ") : "Sin viajes este día"}${jor ? `<br>${jor}` : ""}</div>
+      ${g.lista.length ? `<div class="txc-g">${g.lista.map(([c,v]) => `${esc(c)} <b>${fmt(v)}</b>`).join(" · ")}${g.notas.length ? `<i class="nota">${g.notas.map(esc).join(" · ")}</i>` : ""}</div>` : ""}
+    </div>`; }).join("") : vacio;
 }
+// Gastos del día por categoría y sus notas (sin repetir la misma nota)
+const notaMov = m => { const n = m.extra && (m.extra.Nota || m.extra.nota); if(n) return String(n).trim();
+  const d = String(m.descripcion || "").trim(); return d && !/·\s*Apuntes Auto/i.test(d) && d !== m.categoria ? d : ""; };
+function gastosDia(d){
+  const cat = {}, notas = [];
+  d.movs.filter(m => efecto(m) < 0).forEach(m => { cat[m.categoria || "Otros"] = (cat[m.categoria || "Otros"] || 0) - efecto(m); const n = notaMov(m); if(n && !notas.includes(n)) notas.push(n); });
+  return { lista: Object.entries(cat).sort((a,b) => b[1]-a[1]), notas };
+}
+const diaSem = f => { const s = new Date(f + "T12:00:00").toLocaleDateString("es-PE", { weekday:"short" }).replace(".", ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+const txAbierto = new Set();
+// Detalle de una jornada (computadora): cada app, cada gasto con su nota y los números del día
+function detalleJornada(d){
+  const ing = d.movs.filter(m => mov(m) === "Ingreso" && efecto(m) > 0), gas = d.movs.filter(m => efecto(m) < 0);
+  const meta = metaTaxi();
+  return `<div class="txd-g">
+    <div><h5>Ingresos por app</h5>${ing.length ? ing.map(m => `<span class="l"><span>${esc(appNom(m.categoria))}</span><b class="in">${fmt(efecto(m))}</b></span>${notaMov(m) ? `<small>${esc(notaMov(m))}</small>` : ""}`).join("") : `<span class="meta">Este día no hubo viajes.</span>`}
+      <span class="l" style="border-top:1px dashed var(--line);padding-top:4px;margin-top:2px"><b>Entró</b><b class="in">${fmt(d.ing)}</b></span></div>
+    <div><h5>Gastos del carro</h5>${gas.length ? gas.map(m => `<span class="l"><span>${esc(m.categoria || "Otros")}</span><b class="out">${fmt(-efecto(m))}</b></span>${notaMov(m) ? `<small>${esc(notaMov(m))}</small>` : ""}`).join("") : `<span class="meta">Sin gastos este día.</span>`}
+      <span class="l" style="border-top:1px dashed var(--line);padding-top:4px;margin-top:2px"><b>Gastos</b><b class="out">${fmt(-d.gas)}</b></span></div>
+    <div><h5>Cómo te fue</h5>
+      <span class="l"><span>Te quedó</span><b class="${d.gan<0?"out":"in"}">${fmt(d.gan)}</b></span>
+      <span class="l"><span>Meta del día</span><b>${d.ing ? `${Math.round(d.ing/meta*100)} % de ${fmt(meta)}` : "—"}</b></span>
+      <span class="l"><span>Horas · km</span><b>${d.horas ? n1(d.horas) + " h" : "—"} · ${d.km ? n1(d.km) + " km" : "—"}</b></span>
+      <span class="l"><span>Por hora · por km</span><b>${d.horas ? fmt(d.gan/d.horas) : "—"} · ${d.km ? fmt(d.gan/d.km) : "—"}</b></span>
+      <span class="l"><span>Gastos sobre lo que entró</span><b>${d.ing ? Math.round(d.gas/d.ing*100) + " %" : "—"}</b></span></div>
+  </div>`;
+}
+$("#tx-body").onclick = e => { const r = e.target.closest("[data-txf]"); if(!r) return; const f = r.dataset.txf; txAbierto.has(f) ? txAbierto.delete(f) : txAbierto.add(f); renderTaxi(); };
 $("#tx-mes").onchange = e => { txMes = e.target.value; renderTaxi(); };
 $("#tx-meta").onchange = e => { const v = parseFloat(e.target.value); if(v > 0){ recordar("meta-taxi", v); renderTaxi(); } };
 $("#tx-cal").onclick = e => { const b = e.target.closest("[data-dia]"); if(b && b.dataset.dia <= today()) abrirJornada(b.dataset.dia); };
