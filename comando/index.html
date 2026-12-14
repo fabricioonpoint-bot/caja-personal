@@ -196,6 +196,9 @@ dialog::backdrop{background:rgb(15 12 30/.55)}
 .fa-box p{margin:0;font-size:13.5px}
 .fa-box .acc{justify-content:flex-start}
 .fa-cuentas{display:grid;gap:8px}
+.fa-resp{display:grid;gap:6px}
+.fa-resp-f{display:flex;gap:8px}
+.fa-resp-f input{flex:1;min-width:0;padding:8px 11px;font-size:15px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
 .fa-c{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
 .fa-c:hover{border-color:var(--accent)}
 #d-fa{width:min(880px,calc(100vw - 24px))}
@@ -348,6 +351,9 @@ function abrirCuenta(id){
       return `<div class="plan-t"><span>${p.n}${pide && !on ? ' <span class="chip pend">pidió aviso</span>' : ""}</span><button class="btn sm ${on ? "ghost" : ""}" type="button" data-plan="${k}" data-on="${on}">${on ? "Quitar" : "Activar"}</button></div>`; }).join("")}</div>
     <div class="fa-box"><b>Caja FA <span class="chip ac">Piloto</span>${c.caja_fa ? ' <span class="chip fa">Activa</span>' : ""}</b>
       <p>${c.caja_fa ? "Esta persona ve en su caja los movimientos del dinero que le guardas. Su caja personal sigue siendo privada." : "Para cuando tú guardas el dinero de esta persona. Verá solo los movimientos que registres en su Caja FA."}</p>
+      ${c.caja_fa ? `<div class="fa-resp"><span class="meta">La maneja: <b>${esc(c.caja_fa_responsable || "solo el administrador")}</b></span>
+        <div class="fa-resp-f"><input id="fa-resp-in" type="email" placeholder="Correo de la cuenta que guarda el dinero" value="${esc(c.caja_fa_responsable || "")}" aria-label="Correo de quien maneja la Caja FA"><button class="btn ghost sm" type="button" data-acc="fa-resp">Guardar</button></div>
+        <span class="meta" style="font-size:12.5px">Esa cuenta ve esta Caja FA en su plataforma (menú Cajas FA) y puede registrar, corregir y eliminar movimientos. Vacío = solo el administrador.</span></div>` : ""}
       <div class="acc">${c.caja_fa ? '<button class="btn sm" type="button" data-acc="fa-abrir">Abrir su Caja FA</button><button class="btn ghost sm" type="button" data-acc="fa-quitar">Quitar Caja FA</button>' : '<button class="btn sm" type="button" data-acc="fa-activar">Activar Caja FA</button>'}</div>
     </div>
     <div class="msg" id="dc-msg" role="status" hidden></div>
@@ -366,6 +372,10 @@ function abrirCuenta(id){
     b.disabled = true;
     try{
       if(b.dataset.acc === "enlace"){ const r = await api("enlace_password", { user_id:c.id }); msg(`Listo: le enviamos a ${r.correo} el enlace para elegir su contraseña.`); }
+      else if(b.dataset.acc === "fa-resp"){ const correo = $("#fa-resp-in").value.trim();
+        if(st.demo) c.caja_fa_responsable = correo || null;
+        else { const r = await rpc("caja_fa_responsable", { p_user:c.id, p_correo:correo }); c.caja_fa_responsable = r && r.correo || null; }
+        toast(c.caja_fa_responsable ? `Ahora la maneja ${c.caja_fa_responsable}` : "Ahora solo la maneja el administrador"); abrirCuenta(c.id); }
       else if(b.dataset.acc === "fa-activar" || b.dataset.acc === "fa-quitar"){ const on = b.dataset.acc === "fa-activar";
         if(st.demo) c.caja_fa = on; else { await rpc("caja_fa_activar", { p_user:c.id, p_activa:on }); c.caja_fa = on; }
         toast(on ? "Caja FA activada: ya la ve en su caja" : "Caja FA quitada (sus movimientos se quedan guardados)"); pintar(); abrirCuenta(c.id); }
@@ -559,7 +569,7 @@ function demo(){
   const d = n => new Date(Date.now() - n*DIA).toISOString();
   return [
     { id:"d1", nombre:"Andrés Paredes Luna", correo:"admin@ejemplo.pe", telefono:"987 111 222", edad:34, usos:["taxista","vendedor"], interes:[], origen:"administrador", acepta_datos:true, registro:d(60), confirmado:true, ultimo_ingreso:d(0), ultima_actividad:d(0), atajo:true, hoja:true, admin:true },
-    { id:"d2", nombre:"Luis Ramírez Soto", correo:"luis.ramirez@ejemplo.pe", telefono:"986 333 444", edad:52, usos:["obra"], interes:[], origen:"administrador", acepta_datos:true, registro:d(45), confirmado:true, ultimo_ingreso:d(2), ultima_actividad:d(2), atajo:false, hoja:false, caja_fa:true },
+    { id:"d2", nombre:"Luis Ramírez Soto", correo:"luis.ramirez@ejemplo.pe", telefono:"986 333 444", edad:52, usos:["obra"], interes:[], origen:"administrador", acepta_datos:true, registro:d(45), confirmado:true, ultimo_ingreso:d(2), ultima_actividad:d(2), atajo:false, hoja:false, caja_fa:true, caja_fa_responsable:"fabricio@ejemplo.pe" },
     { id:"d3", nombre:"Ana María Pérez Rojas", correo:"ana.perez@ejemplo.pe", telefono:"955 210 330", edad:31, fecha_nacimiento:"1995-06-15", usos:[], interes:["vendedor"], origen:"web", acepta_datos:true, registro:d(3), confirmado:true, ultimo_ingreso:d(1), ultima_actividad:d(1), atajo:true, hoja:true },
     { id:"d4", nombre:"Jorge Quispe Huamán", correo:"jorge.q@ejemplo.pe", telefono:"944 876 120", edad:41, usos:[], interes:["taxista"], origen:"web", acepta_datos:true, registro:d(1), confirmado:false, ultimo_ingreso:null, ultima_actividad:null },
     { id:"d5", nombre:"Rosa Medina Flores", correo:"rosa.medina@ejemplo.pe", telefono:"933 456 789", edad:27, usos:[], interes:["taxista","vendedor"], origen:"web", acepta_datos:true, registro:d(12), confirmado:true, ultimo_ingreso:d(9), ultima_actividad:d(9), atajo:false, hoja:false },

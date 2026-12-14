@@ -550,6 +550,8 @@ td.r,th.r{text-align:right}
 .fa-cta span{font-size:13px;color:var(--muted);font-weight:600}
 .fa-cta[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 #fa-dlg .seg{margin-top:2px}
+.fa-maneja{gap:12px}
+.fa-maneja .fa-ctas .fa-cta{flex:1 1 220px}
 .pres{display:grid;gap:12px}
 .pres-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13.5px}
 .pres-row .t{font-weight:600}
@@ -968,6 +970,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
         </div>
       </div>
       <button type="button" class="fa-band" id="fa-band" data-goto="cajafa" hidden></button>
+      <div class="panel fa-maneja" id="fa-maneja" hidden></div>
       <div class="hero gen" aria-labelledby="g-label">
         <div class="g-main">
           <div class="label" id="g-label">Caja personal general</div>
@@ -1064,7 +1067,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
     <section id="v-cajafa" hidden style="display:grid;gap:18px">
       <div class="top">
         <div><h2><span id="fa-h">Caja FA</span> <span class="chip fa-piloto">Piloto</span></h2><div class="sub" id="fa-sub">Tu dinero guardado y cada movimiento que se hizo con él</div></div>
-        <div class="controls" id="fa-adm-acc" hidden><a class="btn small ghost" href="comando/index.html" style="text-decoration:none">Activar en otra cuenta</a><button class="btn small" type="button" id="fa-adm-nuevo">+ Registrar movimiento</button></div>
+        <div class="controls" id="fa-adm-acc" hidden><a class="btn small ghost" href="comando/index.html" id="fa-adm-activar" style="text-decoration:none">Activar en otra cuenta</a><button class="btn small" type="button" id="fa-adm-nuevo">+ Registrar movimiento</button></div>
       </div>
       <div class="fa-ctas" id="fa-ctas" hidden></div>
       <div class="hero" id="fa-hero">
@@ -1879,7 +1882,7 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.hidden=false; clea
 let sb = null;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { sb = null; }
 
-const state = { demo:false, cg:false, user:null, cuenta:null, compartidas:[], movs:[], cats:{...DEFAULT_CATS}, catsFull:[], plantillas:[], config:null, pulso:null, view:"resumen", rMes:"todo", f:{tipo:"",amb:"",cat:"",mes:"todo",q:""}, cajaFA:false, movsFA:[], fa:{tipo:"",mes:"todo",q:""}, adm:{cuentas:[], sel:null, cargado:false, cargando:false, error:null} };
+const state = { demo:false, cg:false, user:null, cuenta:null, compartidas:[], movs:[], cats:{...DEFAULT_CATS}, catsFull:[], plantillas:[], config:null, pulso:null, view:"resumen", rMes:"todo", f:{tipo:"",amb:"",cat:"",mes:"todo",q:""}, cajaFA:false, movsFA:[], fa:{tipo:"",mes:"todo",q:""}, adm:{cuentas:[], sel:null, cargado:false, cargando:false, error:null}, misFA:[] };
 const norm = x => ({...x, monto:Number(x.monto)});
 
 const api = {
@@ -2074,6 +2077,7 @@ async function enter(user){
   try{ await api.load(); } catch(err){ authMsg(traducir(err), true); return; }
   try{ const { data } = await sb.rpc("es_admin"); state.admin = data === true; } catch(e){ state.admin = false; }
   $("#nav-cuentas").hidden = !state.admin;
+  await cargarMisFA();
   // Primer ingreso de una cuenta propia sin actividades: se aplica lo que eligió al registrarse,
   // o se le pregunta si aún no lo eligió (y su cuenta está vacía). Las cuentas con historial no cambian.
   if(!state.plantillas.length){
@@ -2127,7 +2131,7 @@ function showApp(label){
   $("#demo-band").hidden = !state.demo;
   renderAcct(); render();
 }
-async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.movsFA=[]; state.cajaFA=false; state.fa={tipo:"",mes:"todo",q:""}; state.adm={cuentas:[], sel:null, cargado:false, cargando:false, error:null}; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; showAuth(); }
+async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.movsFA=[]; state.cajaFA=false; state.fa={tipo:"",mes:"todo",q:""}; state.adm={cuentas:[], sel:null, cargado:false, cargando:false, error:null}; state.misFA=[]; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; showAuth(); }
 $("#logout").onclick = logout; $("#cc-salir").onclick = logout; $("#cc-aprende").onclick = () => go("aprende"); $("#cc-comando").onclick = () => { location.href = "comando/index.html"; };
 
 
@@ -2155,9 +2159,9 @@ function render(){
   cacheFijo.ok = false;
   if((state.view==="taxi" && !modsActivos().includes("taxista")) || (state.view==="obras" && !modsActivos().includes("obra"))) state.view = "resumen";
   $("#nav-taxi").hidden = !modsActivos().includes("taxista"); $("#nav-obras").hidden = !modsActivos().includes("obra");
-  if((state.view==="cajafa" && !state.cajaFA) || (state.view==="cajasfa" && !state.admin)) state.view = "resumen";
+  if((state.view==="cajafa" && !state.cajaFA) || (state.view==="cajasfa" && !manejaFA())) state.view = "resumen";
   $("#nav-cajafa").hidden = !state.cajaFA;
-  $("#nav-cajasfa").hidden = !state.admin || state.demo;
+  $("#nav-cajasfa").hidden = !manejaFA();
   ["resumen","movimientos","taxi","obras","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
   $("#v-cajafa").hidden = !["cajafa","cajasfa"].includes(state.view);
   $$(".side nav button").forEach(b=> b.dataset.view===state.view ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
@@ -2450,7 +2454,7 @@ function bandaCajaFA(){
 function renderCajaFA(){
   const adm = state.view === "cajasfa", A = state.adm;
   let movs = state.movsFA, cta = null;
-  $("#fa-adm-acc").hidden = !adm; $("#fa-ctas").hidden = !adm; $$(".fa-adm-col").forEach(e=> e.hidden = !adm);
+  $("#fa-adm-acc").hidden = !adm; $("#fa-ctas").hidden = !adm; $("#fa-adm-activar").hidden = !state.admin; $$(".fa-adm-col").forEach(e=> e.hidden = !adm);
   if(adm){
     if(!A.cargado && !A.cargando) admCargarFA();
     cta = A.cuentas.find(x=>x.id===A.sel) || null;
@@ -2458,7 +2462,7 @@ function renderCajaFA(){
     $("#fa-ctas").innerHTML = A.cargando && !A.cuentas.length ? `<span class="meta">Cargando las Cajas FA…</span>`
       : A.error ? `<div class="msg err">${esc(A.error)} <button type="button" class="link" id="fa-reint">Reintentar</button></div>`
       : A.cuentas.length ? A.cuentas.map(x=>`<button type="button" class="fa-cta" data-fa-cta="${esc(x.id)}" aria-pressed="${x.id===A.sel}"><span>${esc(x.nombre)}</span><b class="num">${fmt(cuentasFA(x.movs).saldo)}</b><span>${x.movs.length} movimientos</span></button>`).join("")
-      : `<span class="meta">Ninguna cuenta tiene Caja FA. Actívala desde el Comando, en la cuenta de la persona.</span>`;
+      : `<span class="meta">${state.admin ? "Ninguna cuenta tiene Caja FA. Actívala desde el Comando, en la cuenta de la persona." : "Ya no manejas ninguna Caja FA."}</span>`;
     $("#fa-adm-nuevo").disabled = !cta;
     $("#fa-h").textContent = "Cajas FA";
     $("#fa-sub").textContent = cta ? `Caja FA de ${cta.nombre} · el dinero que le guardas` : "El dinero que guardas de otras personas";
@@ -2509,6 +2513,24 @@ $("#fa-f-q").oninput = e => { state.fa.q = e.target.value; renderCajaFA(); };
    Lista las cuentas con la función "admin" (como el Comando) y lee y escribe solo movimientos de Caja FA. */
 const CATS_FA = { Ingreso:["Efectivo a cuenta","Depósitos / Yape a cuenta","Depósito a cuenta","Transferencia recibida"],
   Gasto:["Efectivo para mí","Transferencia a mi cuenta","Depósitos / Yape a terceros","Efectivo a terceros","Compras personales","Alimentos","Material de trabajo","Otros gastos"] };
+// Cajas FA que maneja esta cuenta (todas si es administradora)
+const manejaFA = () => !state.demo && (state.admin || state.misFA.length > 0);
+async function cargarMisFA(){
+  try{ const { data, error } = await sb.rpc("mis_cajas_fa"); state.misFA = error ? [] : (data || []); }
+  catch(e){ state.misFA = []; }
+}
+function panelManejaFA(){
+  const el = $("#fa-maneja"), L = state.misFA;
+  el.hidden = !manejaFA() || !L.length || !state.cuenta || !state.cuenta.propia;
+  if(el.hidden) return;
+  el.innerHTML = `<div class="panel-head"><h3>Cajas FA que manejas</h3><button type="button" class="link" data-ir-fa="">Abrir Cajas FA</button></div>
+    <div class="fa-ctas">${L.map(c=>`<button type="button" class="fa-cta" data-ir-fa="${esc(c.id)}"><span>${esc(c.nombre)}</span><b class="num">${fmt(c.saldo)}</b><span>${c.movimientos} movimientos · ver y registrar →</span></button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir-fa]"); if(!b) return;
+  if(b.dataset.irFa) state.adm.sel = b.dataset.irFa;
+  go("cajasfa");
+});
 async function admMovsFA(id){
   const { data, error } = await sb.rpc("caja_fa_movimientos", { p_user:id });
   if(error) throw error;
@@ -2518,11 +2540,9 @@ async function admCargarFA(){
   const A = state.adm; A.cargando = true; A.error = null;
   if(state.view==="cajasfa") renderCajaFA();
   try{
-    const { data, error } = await sb.functions.invoke("admin", { body:{ accion:"listar" } });
-    if(error){ let m = error.message; try{ const j = await error.context.json(); m = j.error || m; }catch(_){} throw new Error(m); }
-    if(data && data.error) throw new Error(data.error);
-    const conFA = (data.cuentas || []).filter(c=>c.caja_fa);
-    A.cuentas = await Promise.all(conFA.map(async c => ({ id:c.id, nombre:c.nombre || c.correo, correo:c.correo, movs: await admMovsFA(c.id) })));
+    const { data, error } = await sb.rpc("mis_cajas_fa"); if(error) throw error;
+    state.misFA = data || [];
+    A.cuentas = await Promise.all(state.misFA.map(async c => ({ id:c.id, nombre:c.nombre, movs: await admMovsFA(c.id) })));
     if(!A.cuentas.some(c=>c.id===A.sel)) A.sel = A.cuentas.length ? A.cuentas[0].id : null;
   } catch(err){ A.error = "No se pudieron cargar las Cajas FA: " + traducir(err); }
   finally{ A.cargado = true; A.cargando = false; if(state.view==="cajasfa") renderCajaFA(); }
@@ -2553,7 +2573,7 @@ function abrirFaDlg(m){
 }
 async function recargarCtaFA(){
   const cta = state.adm.cuentas.find(x=>x.id===state.adm.sel); if(cta) cta.movs = await admMovsFA(cta.id);
-  renderCajaFA();
+  await cargarMisFA(); renderCajaFA();
 }
 $$("#fa-dlg .seg button").forEach(b=> b.onclick = () => faDTipo(b.dataset.t));
 $("#fa-dlg-x").onclick = () => $("#fa-dlg").close();
@@ -2608,7 +2628,7 @@ function renderResumen(){
   const cg = state.cg, saldoTotal = sumE(state.movs);
   const partes = l => { const ins = l.filter(m=>efecto(m)>0).map(m=>({...m, monto:efecto(m)})), outs = l.filter(m=>efecto(m)<0).map(m=>({...m, monto:-efecto(m)})); return { ins, outs, tin:sum(ins), tout:sum(outs) }; };
   renderGeneral();
-  bandaCajaFA();
+  bandaCajaFA(); panelManejaFA();
   // Caja del mes
   { const ym = mesCard("caja"), L = movsMes(ym), { outs, tin, tout } = partes(L), propia = sum(outs.filter(m=>PROPIA.includes(m.categoria)));
     $("#k-saldo").textContent = fmt(tin-tout);
