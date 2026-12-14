@@ -2404,6 +2404,8 @@ function renderSync(){
   if(state.demo || !state.cg || !p || (!p.hoja_clave && !deHoja)){ el.hidden = true; return; }
   const hoja = (state.config && state.config.hoja) || {};
   const visto = p.hoja_visto ? new Date(p.hoja_visto) : null, min = visto ? (new Date(p.ahora) - visto)/60000 : null;
+  // Clave creada pero la hoja nunca se conectó y no trajo movimientos: no hay nada que avisar
+  if(p.hoja_clave && !visto && !deHoja){ el.hidden = true; return; }
   let cls, txt;
   if(!p.hoja_clave){ cls = "warn"; txt = "<b>Tu hoja de Google no está conectada a esta cuenta.</b> Lo que anotes en la hoja no llega aquí. " +
     (state.admin && state.cuenta.propia ? "Ve a <b>Cuentas → Clave de hoja</b> en tu fila, copia la clave y pégala en la hoja (menú <b>Caja Personal → Conectar con la plataforma</b>)." : "Pide al administrador tu clave de hoja."); }
