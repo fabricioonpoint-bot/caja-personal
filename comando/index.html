@@ -100,7 +100,7 @@ button.kpi:hover{background:rgb(255 255 255/.14)}
   <div class="titulo">
     <h1 id="t-resumen">Cuentas de Caja Personal</h1>
     <p>Aquí manejas las cuentas: quién se registró, su plan y si está activa.</p>
-    <span class="priv-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Los montos, saldos y movimientos de cada persona son privados y no aparecen aquí.</span>
+    <span class="priv-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>La caja personal de cada persona es privada: aquí no aparecen sus montos ni movimientos. Solo ves la Caja FA de quien te confía su dinero.</span>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="esperan" id="esperan"></div>
@@ -145,6 +145,11 @@ aside p{margin:0 0 10px}
     <div class="tarjetas" id="tarjetas"></div>
   </section>
   <aside>
+    <div class="panel" id="fa-panel">
+      <h3>Cajas FA <span class="chip ac">Piloto</span></h3>
+      <p class="meta">El dinero que guardas de otras personas. Cada una solo ve los movimientos que registres en su Caja FA. Se activa desde la cuenta de la persona.</p>
+      <div id="fa-cuentas" class="fa-cuentas"></div>
+    </div>
     <div class="panel">
       <h3>Hoja Registro de cuentas</h3>
       <p class="meta">Tu hoja de Google con nombre, edad, celular, correo y plan de cada persona. Sin montos ni contraseñas.</p>
@@ -164,7 +169,8 @@ aside p{margin:0 0 10px}
         <li>Crear cuentas: la persona recibe un correo y elige su contraseña.</li>
         <li>Enviar el enlace para cambiar la contraseña.</li>
         <li>Suspender o reactivar una cuenta y activar planes.</li>
-        <li>No puedes ver montos, movimientos, hojas ni contraseñas.</li>
+        <li>Caja FA (piloto): activarla en una cuenta y registrar el dinero que guardas de esa persona. Ella solo ve esos movimientos.</li>
+        <li>No puedes ver la caja personal de nadie, sus hojas ni contraseñas.</li>
       </ul>
     </div>
   </aside>
@@ -185,8 +191,63 @@ dialog::backdrop{background:rgb(15 12 30/.55)}
 .plan-t .meta{font-weight:500}
 .acc{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .check{display:flex;gap:8px;align-items:center;font-size:14px}
+.chip.fa{background:var(--in-soft);color:var(--in)}
+.fa-box{display:grid;gap:8px;border:1.5px dashed var(--accent);border-radius:14px;padding:12px 14px;background:var(--accent-soft)}
+.fa-box p{margin:0;font-size:13.5px}
+.fa-box .acc{justify-content:flex-start}
+.fa-cuentas{display:grid;gap:8px}
+.fa-c{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.fa-c:hover{border-color:var(--accent)}
+#d-fa{width:min(880px,calc(100vw - 24px))}
+#d-fa .dlg{max-height:calc(100dvh - 40px);overflow:auto}
+.fa-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fa-kpis div{background:var(--surface-2);border-radius:12px;padding:10px 12px}
+.fa-kpis b{display:block;font-family:var(--display);font-size:20px}
+.fa-kpis .in{color:var(--in)}.fa-kpis .out{color:var(--out)}
+.fa-form{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px}
+.fa-form .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.seg button[data-t=Ingreso][aria-pressed=true]{color:var(--in)}.seg button[data-t=Gasto][aria-pressed=true]{color:var(--out)}
+.fa-t td{font-size:13.5px}
+.fa-t .r{text-align:right;white-space:nowrap}
+.fa-t .in{color:var(--in);font-weight:700}.fa-t .out{color:var(--out);font-weight:700}
+.fa-t .acc-m{display:flex;gap:6px;justify-content:flex-end}
+@media(max-width:640px){.fa-form .row3,.fa-kpis{grid-template-columns:1fr 1fr}.fa-t th:nth-child(4),.fa-t td:nth-child(4){display:none}}
 </style>
 <dialog id="d-cuenta" aria-labelledby="dc-t"><div class="dlg" id="dc"></div></dialog>
+<dialog id="d-fa" aria-labelledby="fa-t">
+  <div class="dlg">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start">
+      <div><h3 id="fa-t">Caja FA</h3><p class="meta" style="margin:4px 0 0">La persona ve en su Caja FA cada movimiento que registres aquí, con el saldo que queda. No ve nada más de este Comando.</p></div>
+      <button class="btn ghost sm" type="button" id="fa-cerrar">Cerrar</button>
+    </div>
+    <div class="fa-kpis" id="fa-kpis"></div>
+    <form class="fa-form" id="fa-form" novalidate>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+        <b id="fa-form-t">Nuevo movimiento</b>
+        <div class="seg" role="group" aria-label="Entró o salió dinero"><button type="button" data-t="Ingreso" aria-pressed="true">Entró a la caja</button><button type="button" data-t="Gasto" aria-pressed="false">Salió de la caja</button></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="fa-fecha">Fecha</label><input id="fa-fecha" type="date"></div>
+        <div class="field"><label for="fa-monto">Monto (S/)</label><input id="fa-monto" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00"></div>
+        <div class="field"><label for="fa-medio">Medio</label><input id="fa-medio" list="fa-medios" maxlength="40" placeholder="Efectivo, Yape…"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="fa-cat">Categoría</label><input id="fa-cat" list="fa-cats" maxlength="60" placeholder="Elige o escribe"></div>
+        <div class="field"><label for="fa-persona">Persona (opcional)</label><input id="fa-persona" maxlength="80" placeholder="A quién o de quién"></div>
+      </div>
+      <div class="field"><label for="fa-desc">Descripción</label><input id="fa-desc" maxlength="200" placeholder="Ej. Yape a Willard por el adelanto"></div>
+      <div class="msg" id="fa-msg" role="status" hidden></div>
+      <div class="acc"><button class="btn ghost" type="button" id="fa-cancel" hidden>Cancelar cambio</button><button class="btn" type="submit" id="fa-ok">Guardar en la Caja FA</button></div>
+      <datalist id="fa-cats"></datalist>
+      <datalist id="fa-medios"><option value="Efectivo"><option value="Yape"><option value="Plin"><option value="Transferencia"><option value="Depósito"><option value="Cajero"></datalist>
+    </form>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Movimientos</b><span class="meta" id="fa-n"></span></div>
+    <div style="overflow-x:auto"><table class="fa-t"><thead><tr><th>Fecha</th><th>Categoría · descripción</th><th class="r">Monto</th><th class="r">Quedó</th><th></th></tr></thead><tbody id="fa-filas"></tbody></table></div>
+  </div>
+</dialog>
 <dialog id="d-nueva" aria-labelledby="dn-t">
   <form class="dlg" id="n-form" novalidate>
     <div><h3 id="dn-t">Nueva cuenta</h3><p class="meta" style="margin:4px 0 0">La persona recibe un correo para elegir su propia contraseña. Tú nunca la ves.</p></div>
@@ -227,7 +288,7 @@ function estado(c){
   const ult = Math.max(+new Date(c.ultimo_ingreso || 0), +new Date(c.ultima_actividad || 0));
   return Date.now() - ult < 30*DIA ? { k:"activa", t:"Activa", cls:"in" } : { k:"inactiva", t:"Sin uso este mes", cls:"" };
 }
-const planChips = c => ["Personal", ...(c.usos || []).filter(u => PLANES[u]).map(u => PLANES[u].n)].map(n => `<span class="chip ${n==="Personal"?"":"ac"}">${esc(n)}</span>`).join(" ");
+const planChips = c => ["Personal", ...(c.usos || []).filter(u => PLANES[u]).map(u => PLANES[u].n)].map(n => `<span class="chip ${n==="Personal"?"":"ac"}">${esc(n)}</span>`).join(" ") + (c.caja_fa ? ' <span class="chip fa">Caja FA</span>' : "");
 
 async function api(accion, datos = {}){
   if(st.demo) throw new Error("En el ejemplo no se guardan cambios.");
@@ -257,6 +318,9 @@ function pintar(){
     return !q || [c.nombre, c.correo, c.telefono].some(v => String(v || "").toLowerCase().includes(q));
   });
   $("#n-vistas").textContent = vis.length === cs.length ? "" : `· ${vis.length} de ${cs.length}`;
+  const conFA = cs.filter(c => c.caja_fa);
+  $("#fa-cuentas").innerHTML = conFA.length ? conFA.map(c => `<button class="fa-c" type="button" data-fa="${esc(c.id)}"><span>${esc(c.nombre || c.correo)}</span><span class="meta">Abrir →</span></button>`).join("")
+    : `<p class="meta" style="margin:0">Ninguna cuenta tiene Caja FA todavía.</p>`;
   const fila = c => { const e = estado(c); return `<tr class="fila" data-id="${esc(c.id)}" tabindex="0">
     <td><span class="p-nom">${esc(c.nombre || "Sin nombre")}${c.admin ? ' <span class="chip">admin</span>' : ""}</span><span class="p-cor">${esc(c.correo)}</span></td>
     <td class="nowrap">${esc(c.telefono || "—")}</td><td>${planChips(c)}</td>
@@ -282,6 +346,10 @@ function abrirCuenta(id){
     <div class="planes"><span class="meta">Planes (Personal va siempre)</span>${Object.entries(PLANES).map(([k, p]) => {
       const on = (c.usos || []).includes(k), pide = (c.interes || []).includes(k);
       return `<div class="plan-t"><span>${p.n}${pide && !on ? ' <span class="chip pend">pidió aviso</span>' : ""}</span><button class="btn sm ${on ? "ghost" : ""}" type="button" data-plan="${k}" data-on="${on}">${on ? "Quitar" : "Activar"}</button></div>`; }).join("")}</div>
+    <div class="fa-box"><b>Caja FA <span class="chip ac">Piloto</span>${c.caja_fa ? ' <span class="chip fa">Activa</span>' : ""}</b>
+      <p>${c.caja_fa ? "Esta persona ve en su caja los movimientos del dinero que le guardas. Su caja personal sigue siendo privada." : "Para cuando tú guardas el dinero de esta persona. Verá solo los movimientos que registres en su Caja FA."}</p>
+      <div class="acc">${c.caja_fa ? '<button class="btn sm" type="button" data-acc="fa-abrir">Abrir su Caja FA</button><button class="btn ghost sm" type="button" data-acc="fa-quitar">Quitar Caja FA</button>' : '<button class="btn sm" type="button" data-acc="fa-activar">Activar Caja FA</button>'}</div>
+    </div>
     <div class="msg" id="dc-msg" role="status" hidden></div>
     <div class="acc">
       <button class="btn ghost sm" type="button" data-acc="enlace">Enviar enlace de contraseña</button>
@@ -292,10 +360,15 @@ function abrirCuenta(id){
   $("#dc").onclick = async ev => {
     const b = ev.target.closest("button"); if(!b) return;
     if(b.dataset.acc === "cerrar"){ $("#d-cuenta").close(); return; }
+    if(b.dataset.acc === "fa-abrir"){ $("#d-cuenta").close(); abrirFA(c.id); return; }
+    if(b.dataset.acc === "fa-quitar" && b.dataset.ok !== "1"){ b.dataset.ok = "1"; b.textContent = "Toca otra vez: dejará de verla (nada se borra)"; return; }
     if(b.dataset.acc === "suspender" && b.dataset.ok !== "1"){ b.dataset.ok = "1"; b.textContent = c.suspendida ? "Toca otra vez para reactivar" : "Toca otra vez: no podrá entrar"; return; }
     b.disabled = true;
     try{
       if(b.dataset.acc === "enlace"){ const r = await api("enlace_password", { user_id:c.id }); msg(`Listo: le enviamos a ${r.correo} el enlace para elegir su contraseña.`); }
+      else if(b.dataset.acc === "fa-activar" || b.dataset.acc === "fa-quitar"){ const on = b.dataset.acc === "fa-activar";
+        if(st.demo) c.caja_fa = on; else { await rpc("caja_fa_activar", { p_user:c.id, p_activa:on }); c.caja_fa = on; }
+        toast(on ? "Caja FA activada: ya la ve en su caja" : "Caja FA quitada (sus movimientos se quedan guardados)"); pintar(); abrirCuenta(c.id); }
       else if(b.dataset.acc === "suspender"){ await api("suspender", { user_id:c.id, suspender:!c.suspendida }); c.suspendida = !c.suspendida; toast(c.suspendida ? "Cuenta suspendida" : "Cuenta reactivada"); pintar(); abrirCuenta(c.id); }
       else if(b.dataset.plan){ const on = b.dataset.on === "true"; await api("plan", { user_id:c.id, plan:b.dataset.plan, activar:!on });
         c.usos = on ? c.usos.filter(u => u !== b.dataset.plan) : [...(c.usos || []), b.dataset.plan]; toast(on ? "Plan quitado (sus datos se quedan)" : "Plan activado"); pintar(); abrirCuenta(c.id); }
@@ -338,6 +411,7 @@ $("#e-demo").onclick = () => { st.demo = true; mostrarApp(null); };
 $("#salir").onclick = async () => { if(!st.demo && sb) await sb.auth.signOut(); st.demo = false; st.cuentas = []; mostrarEntrar(); };
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-f]"); if(f){ st.filtro = st.filtro === f.dataset.f ? "todas" : f.dataset.f; pintar(); return; }
+  const fa = e.target.closest("[data-fa]"); if(fa){ abrirFA(fa.dataset.fa); return; }
   const r = e.target.closest("[data-id]"); if(r) abrirCuenta(r.dataset.id);
 });
 $("#filas").addEventListener("keydown", e => { const r = e.target.closest("tr[data-id]"); if(r && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); abrirCuenta(r.dataset.id); } });
@@ -372,11 +446,120 @@ $("#mi-gen").onclick = async () => {
   catch(err){ toast(err.message); } finally{ b.textContent = "Generar mi clave de hoja"; }
 };
 
+/* ---------- Caja FA (piloto) ----------
+   El administrador guarda el dinero de la persona y registra aquí cada movimiento.
+   Las funciones de la base solo aceptan al administrador y solo tocan movimientos de la Caja FA. */
+async function rpc(fn, args){
+  if(st.demo) throw new Error("En el ejemplo no se guardan cambios.");
+  const { data, error } = await sb.rpc(fn, args);
+  if(error){ const m = error.message || ""; throw new Error(/fetch|network|load failed/i.test(m) ? "No se pudo conectar con el servidor." : m); }
+  return data;
+}
+const hoyLima = () => new Date().toLocaleDateString("en-CA", { timeZone:"America/Lima" });
+const fSoles = n => (Number(n) < 0 ? "−" : "") + "S/ " + Math.abs(Number(n || 0)).toLocaleString("es-PE", { minimumFractionDigits:2, maximumFractionDigits:2 });
+const fDia = f => { const [y, m, d] = String(f).split("-"); return `${d}/${m}/${y}`; };
+const CATS_FA = { Ingreso:["Efectivo a cuenta","Depósitos / Yape a cuenta","Depósito a cuenta","Transferencia recibida"],
+  Gasto:["Efectivo para mí","Transferencia a mi cuenta","Depósitos / Yape a terceros","Efectivo a terceros","Compras personales","Alimentos","Material de trabajo","Otros gastos"] };
+const faSt = { id:null, movs:[], edit:null, tipo:"Ingreso" };
+const faDemo = {};
+
+async function cargarFA(){
+  if(st.demo){ faSt.movs = faDemo[faSt.id] || (faDemo[faSt.id] = demoFA()); return; }
+  const r = await rpc("caja_fa_movimientos", { p_user:faSt.id });
+  faSt.movs = (r && r.movimientos) || [];
+}
+async function abrirFA(id){
+  const c = st.cuentas.find(x => x.id === id); if(!c) return;
+  Object.assign(faSt, { id, movs:[], edit:null, tipo:"Ingreso" });
+  $("#fa-t").textContent = `Caja FA de ${c.nombre || c.correo}`;
+  limpiarFormFA(); $("#fa-filas").innerHTML = `<tr><td colspan="5" class="vacio">Cargando…</td></tr>`; $("#fa-kpis").innerHTML = ""; $("#fa-n").textContent = "";
+  if(!$("#d-fa").open) $("#d-fa").showModal();
+  try{ await cargarFA(); pintarFA(); }
+  catch(err){ $("#fa-filas").innerHTML = `<tr><td colspan="5" class="vacio">${esc(err.message)}</td></tr>`; }
+}
+function pintarFA(){
+  const orden = [...faSt.movs].map(m => ({ ...m, monto:Number(m.monto) }))
+    .sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : (a.created_at < b.created_at ? -1 : 1));
+  let saldo = 0, tin = 0, tout = 0;
+  orden.forEach(m => { if(m.tipo === "Ingreso"){ saldo += m.monto; tin += m.monto; } else { saldo -= m.monto; tout += m.monto; } m.quedo = saldo; });
+  $("#fa-kpis").innerHTML = `<div><span class="meta">Guardado ahora</span><b>${fSoles(saldo)}</b></div><div><span class="meta">Entró</span><b class="in">${fSoles(tin)}</b></div><div><span class="meta">Salió</span><b class="out">${fSoles(tout)}</b></div>`;
+  $("#fa-n").textContent = `${orden.length} ${orden.length === 1 ? "movimiento" : "movimientos"}`;
+  const usadas = [...new Set(orden.filter(m => m.tipo === faSt.tipo).map(m => m.categoria))];
+  $("#fa-cats").innerHTML = [...new Set([...CATS_FA[faSt.tipo], ...usadas])].map(c => `<option value="${esc(c)}">`).join("");
+  const lista = orden.reverse();
+  $("#fa-filas").innerHTML = lista.length ? lista.map(m => `<tr>
+    <td class="nowrap">${fDia(m.fecha)}</td>
+    <td><b>${esc(m.categoria)}</b>${m.descripcion ? ` · ${esc(m.descripcion)}` : ""}<div class="meta">${esc([m.persona, m.medio].filter(Boolean).join(" · "))}${m.registrado_nombre ? ` · registró ${esc(m.registrado_nombre)}` : ""}</div></td>
+    <td class="r ${m.tipo === "Ingreso" ? "in" : "out"}">${m.tipo === "Ingreso" ? "+" : "−"}${fSoles(m.monto)}</td>
+    <td class="r">${fSoles(m.quedo)}</td>
+    <td><div class="acc-m"><button class="btn ghost sm" type="button" data-fa-ed="${esc(m.id)}">Editar</button><button class="btn warn sm" type="button" data-fa-del="${esc(m.id)}">Eliminar</button></div></td></tr>`).join("")
+    : `<tr><td colspan="5" class="vacio">Todavía no hay movimientos. Registra el primero arriba.</td></tr>`;
+}
+function tipoFA(t){ faSt.tipo = t; $$("#fa-form .seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t)); pintarCatsFA(); }
+function pintarCatsFA(){ const usadas = faSt.movs.filter(m => m.tipo === faSt.tipo).map(m => m.categoria);
+  $("#fa-cats").innerHTML = [...new Set([...CATS_FA[faSt.tipo], ...usadas])].map(c => `<option value="${esc(c)}">`).join(""); }
+function limpiarFormFA(keep){
+  faSt.edit = null; $("#fa-form-t").textContent = "Nuevo movimiento"; $("#fa-cancel").hidden = true; $("#fa-ok").textContent = "Guardar en la Caja FA";
+  const fecha = keep ? $("#fa-fecha").value : hoyLima();
+  ["#fa-monto","#fa-cat","#fa-desc","#fa-persona","#fa-medio"].forEach(s => $(s).value = "");
+  $("#fa-fecha").value = fecha || hoyLima(); $("#fa-fecha").max = hoyLima(); $("#fa-msg").hidden = true;
+  tipoFA(keep ? faSt.tipo : "Ingreso");
+}
+$$("#fa-form .seg button").forEach(b => b.onclick = () => tipoFA(b.dataset.t));
+$("#fa-cerrar").onclick = () => $("#d-fa").close();
+$("#fa-cancel").onclick = () => limpiarFormFA(false);
+$("#fa-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = (t, err) => { const m = $("#fa-msg"); m.textContent = t; m.className = "msg " + (err ? "err" : "ok"); m.hidden = false; };
+  const d = { p_user:faSt.id, p_id:faSt.edit, p_fecha:$("#fa-fecha").value, p_tipo:faSt.tipo, p_categoria:$("#fa-cat").value.trim(),
+    p_descripcion:$("#fa-desc").value.trim(), p_persona:$("#fa-persona").value.trim(), p_medio:$("#fa-medio").value.trim(),
+    p_monto:Math.round(parseFloat(String($("#fa-monto").value).replace(",", ".")) * 100) / 100 };
+  if(!d.p_fecha){ msg("Elige la fecha.", true); return; }
+  if(!(d.p_monto > 0)){ msg("Escribe un monto mayor que cero.", true); $("#fa-monto").focus(); return; }
+  if(!d.p_categoria){ msg("Elige o escribe la categoría.", true); $("#fa-cat").focus(); return; }
+  const b = $("#fa-ok"); b.disabled = true;
+  try{
+    if(st.demo){
+      const lista = faDemo[faSt.id] || (faDemo[faSt.id] = []);
+      const nuevo = { id:d.p_id || "x" + Date.now(), fecha:d.p_fecha, tipo:d.p_tipo, categoria:d.p_categoria, descripcion:d.p_descripcion, persona:d.p_persona, medio:d.p_medio, monto:d.p_monto, registrado_nombre:"Tú (ejemplo)", created_at:new Date().toISOString() };
+      const i = lista.findIndex(m => m.id === d.p_id); if(i >= 0) lista[i] = { ...lista[i], ...nuevo, created_at:lista[i].created_at }; else lista.push(nuevo);
+    } else await rpc("caja_fa_guardar", d);
+    const editado = !!faSt.edit;
+    await cargarFA(); limpiarFormFA(true); pintarFA();
+    toast(editado ? "Movimiento corregido" : "Guardado en la Caja FA"); if(!editado) $("#fa-monto").focus();
+  } catch(err){ msg(err.message, true); }
+  finally{ b.disabled = false; }
+});
+$("#fa-filas").addEventListener("click", async e => {
+  const ed = e.target.closest("[data-fa-ed]"), del = e.target.closest("[data-fa-del]");
+  if(ed){ const m = faSt.movs.find(x => x.id === ed.dataset.faEd); if(!m) return;
+    faSt.edit = m.id; tipoFA(m.tipo); $("#fa-fecha").value = m.fecha; $("#fa-monto").value = Number(m.monto).toFixed(2);
+    $("#fa-cat").value = m.categoria || ""; $("#fa-desc").value = m.descripcion || ""; $("#fa-persona").value = m.persona || ""; $("#fa-medio").value = m.medio || "";
+    $("#fa-form-t").textContent = `Corrigiendo el movimiento del ${fDia(m.fecha)}`; $("#fa-cancel").hidden = false; $("#fa-ok").textContent = "Guardar cambio"; $("#fa-msg").hidden = true;
+    $("#fa-form").scrollIntoView({ block:"nearest" }); $("#fa-monto").focus(); return; }
+  if(del){
+    if(!dosToques(del, "¿Seguro? Toca otra vez")) return;
+    del.disabled = true;
+    try{
+      if(st.demo) faDemo[faSt.id] = (faDemo[faSt.id] || []).filter(m => m.id !== del.dataset.faDel);
+      else await rpc("caja_fa_eliminar", { p_user:faSt.id, p_id:del.dataset.faDel });
+      if(faSt.edit === del.dataset.faDel) limpiarFormFA(false);
+      await cargarFA(); pintarFA(); toast("Movimiento eliminado (queda una copia de respaldo)");
+    } catch(err){ toast(err.message); del.disabled = false; }
+  }
+});
+function demoFA(){
+  const d = n => new Date(Date.now() - n*DIA).toLocaleDateString("en-CA", { timeZone:"America/Lima" });
+  return [[30,"Ingreso","Efectivo a cuenta","Efectivo entregado el sábado","","Efectivo",2000],[26,"Gasto","Depósitos / Yape a terceros","Yape a Willard","Willard","Yape",150],
+    [19,"Gasto","Transferencia a mi cuenta","Transferencia a su cuenta BCP","","Transferencia",500],[9,"Ingreso","Depósitos / Yape a cuenta","Depósito de David","David","Yape",500],
+    [3,"Gasto","Efectivo para mí","Efectivo para cemento","","Efectivo",300]]
+    .map(([n, tipo, categoria, descripcion, persona, medio, monto], i) => ({ id:"fd" + i, fecha:d(n), tipo, categoria, descripcion, persona, medio, monto, registrado_nombre:"Tú (ejemplo)", created_at:new Date(Date.now() - n*DIA).toISOString() }));
+}
 function demo(){
   const d = n => new Date(Date.now() - n*DIA).toISOString();
   return [
     { id:"d1", nombre:"Andrés Paredes Luna", correo:"admin@ejemplo.pe", telefono:"987 111 222", edad:34, usos:["taxista","vendedor"], interes:[], origen:"administrador", acepta_datos:true, registro:d(60), confirmado:true, ultimo_ingreso:d(0), ultima_actividad:d(0), atajo:true, hoja:true, admin:true },
-    { id:"d2", nombre:"Luis Ramírez Soto", correo:"luis.ramirez@ejemplo.pe", telefono:"986 333 444", edad:52, usos:["obra"], interes:[], origen:"administrador", acepta_datos:true, registro:d(45), confirmado:true, ultimo_ingreso:d(2), ultima_actividad:d(2), atajo:false, hoja:false },
+    { id:"d2", nombre:"Luis Ramírez Soto", correo:"luis.ramirez@ejemplo.pe", telefono:"986 333 444", edad:52, usos:["obra"], interes:[], origen:"administrador", acepta_datos:true, registro:d(45), confirmado:true, ultimo_ingreso:d(2), ultima_actividad:d(2), atajo:false, hoja:false, caja_fa:true },
     { id:"d3", nombre:"Ana María Pérez Rojas", correo:"ana.perez@ejemplo.pe", telefono:"955 210 330", edad:31, fecha_nacimiento:"1995-06-15", usos:[], interes:["vendedor"], origen:"web", acepta_datos:true, registro:d(3), confirmado:true, ultimo_ingreso:d(1), ultima_actividad:d(1), atajo:true, hoja:true },
     { id:"d4", nombre:"Jorge Quispe Huamán", correo:"jorge.q@ejemplo.pe", telefono:"944 876 120", edad:41, usos:[], interes:["taxista"], origen:"web", acepta_datos:true, registro:d(1), confirmado:false, ultimo_ingreso:null, ultima_actividad:null },
     { id:"d5", nombre:"Rosa Medina Flores", correo:"rosa.medina@ejemplo.pe", telefono:"933 456 789", edad:27, usos:[], interes:["taxista","vendedor"], origen:"web", acepta_datos:true, registro:d(12), confirmado:true, ultimo_ingreso:d(9), ultima_actividad:d(9), atajo:false, hoja:false },

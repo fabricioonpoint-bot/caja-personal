@@ -535,6 +535,15 @@ td.r,th.r{text-align:right}
 .sync-band.ok .dot{background:var(--in);box-shadow:0 0 0 4px var(--in-soft)}
 .sync-band.warn{background:#FEF3C7;border-color:#F59E0B;color:#78350F} .sync-band.warn .dot{background:#F59E0B}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sync-band.warn{background:#3A2A0A;color:#FCD34D}}
+/* Caja FA (piloto) */
+.fa-piloto{vertical-align:6px;background:var(--accent-soft);color:var(--accent)}
+.fa-aviso .dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.fa-band{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--fg);border-radius:var(--r);padding:12px 16px;font-size:14px;font-weight:600}
+.fa-band b{font-family:var(--display);font-size:18px}
+.fa-band .ir{color:var(--accent);font-weight:700;white-space:nowrap}
+#fa-body td.saldo{font-weight:700}
+.fa-item .fa-q{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+@media (max-width:820px){#fa-hero .kpi:last-child{grid-column:1/-1}}
 .pres{display:grid;gap:12px}
 .pres-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13.5px}
 .pres-row .t{font-weight:600}
@@ -925,6 +934,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       <button data-view="movimientos"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>Movimientos</button>
       <button data-view="taxi" id="nav-taxi" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 16h16M5.5 16l1.6-5.2A2 2 0 019 9.4h6a2 2 0 011.9 1.4l1.6 5.2"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>Conductor</button>
       <button data-view="obras" id="nav-obras" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-9l7-5 7 5v9"/><path d="M10 20v-5h4v5"/></svg>Obras</button>
+      <button data-view="cajafa" id="nav-cajafa" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="15" rx="2.5"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 8.3v1M12 13.7v1M15.2 11.5h-1M9.8 11.5h-1M6.5 19v1.5M17.5 19v1.5"/></svg>Caja FA</button>
       <button data-view="aprende" id="nav-aprende"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/><path d="M8 21h8"/></svg>Aprende</button>
       <button data-view="atajo" hidden><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Atajo iPhone</button>
       <button data-view="compartir" id="nav-compartir"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6"/></svg>Mi cuenta</button>
@@ -950,6 +960,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
           <button class="btn small new-desk" data-new>+ Nuevo movimiento</button>
         </div>
       </div>
+      <button type="button" class="fa-band" id="fa-band" data-goto="cajafa" hidden></button>
       <div class="hero gen" aria-labelledby="g-label">
         <div class="g-main">
           <div class="label" id="g-label">Caja personal general</div>
@@ -1039,6 +1050,33 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
           <tbody id="t-body"></tbody>
         </table></div>
         <div class="list-mobile" id="m-list"></div>
+      </div>
+    </section>
+
+    <!-- CAJA FA (piloto): dinero guardado que maneja el administrador; aquí solo se ve -->
+    <section id="v-cajafa" hidden style="display:grid;gap:18px">
+      <div class="top">
+        <div><h2>Caja FA <span class="chip fa-piloto">Piloto</span></h2><div class="sub">Tu dinero guardado y cada movimiento que se hizo con él</div></div>
+      </div>
+      <div class="hero" id="fa-hero">
+        <div class="main"><div class="label">Guardado ahora</div><div class="big" id="fa-saldo">S/ 0.00</div><div class="note" id="fa-saldo-note"></div></div>
+        <div class="kpi"><div class="label">Entró a la caja</div><div class="val in" id="fa-in"></div><div class="note" id="fa-in-note"></div></div>
+        <div class="kpi"><div class="label">Salió de la caja</div><div class="val out" id="fa-out"></div><div class="note" id="fa-out-note"></div></div>
+        <div class="kpi"><div class="label">Último movimiento</div><div class="val" id="fa-ult"></div><div class="note" id="fa-ult-note"></div></div>
+      </div>
+      <div class="sync-band fa-aviso"><span class="dot"></span><span>Esta caja la maneja el administrador: él registra cada depósito que recibe, cada pago y cada retiro. Tú ves todo lo que se hace con tu dinero, pero no lo puedes cambiar. Si algo no cuadra, avísale.</span></div>
+      <div class="controls">
+        <select id="fa-f-tipo" aria-label="Entradas o salidas"><option value="">Entradas y salidas</option><option value="Ingreso">Solo lo que entró</option><option value="Gasto">Solo lo que salió</option></select>
+        <select id="fa-f-mes" aria-label="Mes"></select>
+        <input id="fa-f-q" type="search" placeholder="Buscar descripción, persona o categoría" aria-label="Buscar en la Caja FA">
+      </div>
+      <div class="totals" id="fa-totals"></div>
+      <div class="panel" style="padding:8px 16px">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th>Persona · medio</th><th class="r">Entró</th><th class="r">Salió</th><th class="r">Quedó</th></tr></thead>
+          <tbody id="fa-body"></tbody>
+        </table></div>
+        <div class="list-mobile" id="fa-list"></div>
       </div>
     </section>
 
@@ -1816,7 +1854,7 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.hidden=false; clea
 let sb = null;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { sb = null; }
 
-const state = { demo:false, cg:false, user:null, cuenta:null, compartidas:[], movs:[], cats:{...DEFAULT_CATS}, catsFull:[], plantillas:[], config:null, pulso:null, view:"resumen", rMes:"todo", f:{tipo:"",amb:"",cat:"",mes:"todo",q:""} };
+const state = { demo:false, cg:false, user:null, cuenta:null, compartidas:[], movs:[], cats:{...DEFAULT_CATS}, catsFull:[], plantillas:[], config:null, pulso:null, view:"resumen", rMes:"todo", f:{tipo:"",amb:"",cat:"",mes:"todo",q:""}, cajaFA:false, movsFA:[], fa:{tipo:"",mes:"todo",q:""} };
 const norm = x => ({...x, monto:Number(x.monto)});
 
 const api = {
@@ -1824,15 +1862,18 @@ const api = {
     if(state.demo){ return; }
     // Solo los movimientos de la cuenta elegida (la propia o una compartida contigo)
     const uid = state.cuenta.id;
-    const [c, pl, cf] = await Promise.all([
+    const [c, pl, cf, fa] = await Promise.all([
       sb.from("categorias").select("tipo,nombre,ambito,movimiento,subcategorias,tipo_gasto,orden").eq("user_id", uid).order("id"),
       sb.from("plantillas_usuario").select("plantilla").eq("user_id", uid).eq("activa", true),
-      sb.from("cuenta_config").select("presupuesto,fijos,hoja,updated_at").eq("user_id", uid).maybeSingle()
+      sb.from("cuenta_config").select("presupuesto,fijos,hoja,updated_at").eq("user_id", uid).maybeSingle(),
+      sb.from("cajas_fa").select("activa").eq("user_id", uid).maybeSingle()
     ]);
     if(c.error) throw c.error;
     state.catsFull = c.data;
     state.plantillas = pl.error ? [] : pl.data.map(x=>x.plantilla);
     state.config = cf.error ? null : cf.data;
+    // Caja FA (piloto): solo si el administrador la activó en esta cuenta
+    state.cajaFA = !fa.error && !!(fa.data && fa.data.activa);
     // De 1000 en 1000: es el máximo que la base entrega por consulta
     const todos = [];
     for(let desde=0; ; desde+=1000){
@@ -1841,7 +1882,9 @@ const api = {
       todos.push(...m.data); if(m.data.length < 1000) break;
     }
     const eraCG = state.cg;
-    state.movs = todos.map(norm);
+    // Los movimientos de la Caja FA van aparte: no cuentan en la caja personal ni se editan aquí
+    state.movsFA = todos.filter(x=>x.caja==="fa").map(norm);
+    state.movs = todos.filter(x=>x.caja!=="fa").map(norm);
     state.cg = state.movs.some(x=>x.movimiento) || state.plantillas.length > 0;
     if(state.cg && !eraCG){ const ym = today().slice(0,7); if(state.movs.some(x=>x.fecha.startsWith(ym))) state.rMes = ym; }
     state.f.tipo = ""; state.f.amb = ""; state.f.cat = "";
@@ -1878,7 +1921,7 @@ async function pulso(){
   try{
     const { data, error } = await sb.rpc("estado_cuenta", { p_user: state.cuenta.id });
     if(error) throw error;
-    const f = [data.movimientos, data.cambio, data.eliminado, data.config].join("|");
+    const f = [data.movimientos, data.cambio, data.eliminado, data.config, data.caja_fa].join("|");
     state.pulso = data;
     if(firma && f !== firma && !document.querySelector("dialog[open]")){
       await api.load(); render(); toast("Actualizado con los últimos cambios");
@@ -1978,9 +2021,10 @@ $("#auth-form").addEventListener("submit", async e => {
 $("#demo-btn").onclick = () => {
   const d = demoDatos();
   state.demo = true; state.cg = true; state.movs = d.movs; state.config = d.config; state.plantillas = ["taxista","vendedor","obra","personal"]; state.obrasDemo = false; demoObras();
+  state.cajaFA = true; state.movsFA = demoCajaFA(); state.fa = {tipo:"",mes:"todo",q:""};
   state.catsFull = []; state.rMes = today().slice(0,7); sortMovs(); showApp("Ejemplo");
 };
-$("#exit-demo").onclick = () => { state.demo=false; state.cg=false; state.movs=[]; state.config=null; state.plantillas=[]; state.rMes="todo"; showAuth(); };
+$("#exit-demo").onclick = () => { state.demo=false; state.cg=false; state.movs=[]; state.movsFA=[]; state.cajaFA=false; if(state.view==="cajafa") state.view="resumen"; state.config=null; state.plantillas=[]; state.rMes="todo"; showAuth(); };
 
 function nombreDe(user){ return (state.perfil && state.user && user.id === state.user.id && state.perfil.nombre) || (user.user_metadata && user.user_metadata.nombre) || user.email; }
 const telValido = t => { const d = String(t||"").replace(/[^\d]/g, ""); return d.length >= 7 && d.length <= 15; };
@@ -2058,7 +2102,7 @@ function showApp(label){
   $("#demo-band").hidden = !state.demo;
   renderAcct(); render();
 }
-async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; showAuth(); }
+async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.movsFA=[]; state.cajaFA=false; state.fa={tipo:"",mes:"todo",q:""}; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; showAuth(); }
 $("#logout").onclick = logout; $("#cc-salir").onclick = logout; $("#cc-aprende").onclick = () => go("aprende"); $("#cc-comando").onclick = () => { location.href = "comando/index.html"; };
 
 
@@ -2066,8 +2110,8 @@ $("#logout").onclick = logout; $("#cc-salir").onclick = logout; $("#cc-aprende")
 function go(v){
   state.view = v;
   $$(".side nav button").forEach(b=> b.dataset.view===v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
-  ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = v!==x);
-  $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras"||v==="aprende") ? "hidden" : "");
+  ["resumen","movimientos","taxi","obras","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = v!==x);
+  $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras"||v==="aprende"||v==="cajafa") ? "hidden" : "");
   renderAcct(); render(); window.scrollTo(0,0);
 }
 $$(".side nav button[data-view]").forEach(b=> b.onclick = () => go(b.dataset.view));
@@ -2084,10 +2128,13 @@ function render(){
   cacheFijo.ok = false;
   if((state.view==="taxi" && !modsActivos().includes("taxista")) || (state.view==="obras" && !modsActivos().includes("obra"))) state.view = "resumen";
   $("#nav-taxi").hidden = !modsActivos().includes("taxista"); $("#nav-obras").hidden = !modsActivos().includes("obra");
-  ["resumen","movimientos","taxi","obras","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
+  if(state.view==="cajafa" && !state.cajaFA) state.view = "resumen";
+  $("#nav-cajafa").hidden = !state.cajaFA;
+  ["resumen","movimientos","taxi","obras","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
   $$(".side nav button").forEach(b=> b.dataset.view===state.view ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if(state.view==="taxi") return renderTaxi();
   if(state.view==="obras") return renderObras();
+  if(state.view==="cajafa") return renderCajaFA();
   if(state.view==="resumen") renderResumen(); else if(state.view==="movimientos") renderMovs(); else if(state.view==="cuentas") renderCuentas(); else if(state.view==="compartir") renderCompartir(); else if(state.view==="aprende") renderAprende(); else renderAtajo();
 }
 
@@ -2354,11 +2401,81 @@ document.addEventListener("click", e => {
 });
 $("#pm-hoy").onclick = () => { state.pm = {}; renderResumen(); };
 const movsMes = ym => state.movs.filter(m=>m.fecha.startsWith(ym));
+/* ---------- Caja FA (piloto) ----------
+   Dinero de la persona que guarda el administrador. Él registra cada movimiento desde el Comando;
+   aquí la persona solo los ve, con el saldo que quedó después de cada uno. */
+function cuentasFA(){
+  // Del más antiguo al más nuevo para llevar el saldo; la lista se muestra del más nuevo al más antiguo
+  const orden = [...state.movsFA].sort((a,b)=> a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.created_at<b.created_at?-1:a.created_at>b.created_at?1:0));
+  let saldo = 0;
+  const filas = orden.map(m => { saldo += m.tipo==="Ingreso" ? m.monto : -m.monto; return {...m, quedo:saldo}; });
+  const ins = filas.filter(m=>m.tipo==="Ingreso"), outs = filas.filter(m=>m.tipo!=="Ingreso");
+  return { filas:filas.reverse(), saldo, tin:sum(ins), tout:sum(outs), nIn:ins.length, nOut:outs.length };
+}
+function bandaCajaFA(){
+  const b = $("#fa-band"); b.hidden = !state.cajaFA;
+  if(b.hidden) return;
+  const { saldo, filas } = cuentasFA();
+  b.innerHTML = `<span>Tu Caja FA · guardado ahora <b class="num">${fmt(saldo)}</b>${filas.length ? ` <span class="meta">· ${filas.length} movimientos</span>` : ""}</span><span class="ir">Ver la Caja FA →</span>`;
+}
+function renderCajaFA(){
+  const c = cuentasFA(), f = state.fa;
+  $("#fa-saldo").textContent = fmt(c.saldo);
+  $("#fa-saldo-note").textContent = c.filas.length ? "Lo que entró menos lo que salió, hasta hoy" : "Todavía no hay movimientos en tu Caja FA";
+  $("#fa-in").textContent = fmt(c.tin); $("#fa-in-note").textContent = `${c.nIn} ${c.nIn===1?"entrada":"entradas"}`;
+  $("#fa-out").textContent = fmt(c.tout); $("#fa-out-note").textContent = `${c.nOut} ${c.nOut===1?"salida":"salidas"}`;
+  const ult = c.filas[0];
+  $("#fa-ult").textContent = ult ? (ult.tipo==="Ingreso" ? "+" : "−") + fmt(ult.monto) : "—";
+  $("#fa-ult-note").textContent = ult ? `${fDate(ult.fecha)} · ${ult.categoria}` : "";
+  const meses = [...new Set(c.filas.map(m=>m.fecha.slice(0,7)))];
+  $("#fa-f-mes").innerHTML = '<option value="todo">Todos los meses</option>' + meses.map(m=>`<option value="${m}">${mesLabel(m)}</option>`).join("");
+  $("#fa-f-mes").value = meses.includes(f.mes) ? f.mes : "todo"; f.mes = $("#fa-f-mes").value;
+  $("#fa-f-tipo").value = f.tipo;
+  const q = f.q.toLowerCase();
+  const list = c.filas.filter(m => (!f.tipo || m.tipo===f.tipo) && (f.mes==="todo" || m.fecha.startsWith(f.mes)) &&
+    (!q || `${m.descripcion||""} ${m.persona||""} ${m.categoria||""} ${m.subcategoria||""} ${m.medio||""}`.toLowerCase().includes(q)));
+  const tin = sum(list.filter(m=>m.tipo==="Ingreso")), tout = sum(list.filter(m=>m.tipo!=="Ingreso"));
+  $("#fa-totals").innerHTML = `<span>${list.length} movimientos</span><span>Entró <b class="num in">${fmt(tin)}</b></span><span>Salió <b class="num out">${fmt(tout)}</b></span>${f.mes!=="todo"||f.tipo||q ? `<span>Neto <b class="num">${fmt(tin-tout)}</b></span>` : ""}`;
+  const vacio = c.filas.length ? "No hay movimientos con estos filtros" : "Cuando el administrador registre un movimiento de tu Caja FA, aparecerá aquí.";
+  const quien = m => m.registrado_nombre ? `Registró ${esc(m.registrado_nombre)}` : "";
+  $("#fa-body").innerHTML = list.length ? list.map(m=>`<tr>
+    <td class="num" style="white-space:nowrap">${fDate(m.fecha)}</td>
+    <td>${esc(m.categoria)}${m.subcategoria?`<div class="meta">${esc(m.subcategoria)}</div>`:""}</td>
+    <td class="desc">${esc(m.descripcion||"—")}${m.registrado_nombre?`<div class="meta">${quien(m)}</div>`:""}</td>
+    <td>${esc([m.persona, m.medio].filter(Boolean).join(" · ") || "—")}</td>
+    <td class="r num in" style="white-space:nowrap">${m.tipo==="Ingreso" ? "+"+fmt(m.monto) : ""}</td>
+    <td class="r num out" style="white-space:nowrap">${m.tipo!=="Ingreso" ? "−"+fmt(m.monto) : ""}</td>
+    <td class="r num saldo" style="white-space:nowrap">${fmt(m.quedo)}</td></tr>`).join("") : `<tr><td colspan="7" class="empty">${vacio}</td></tr>`;
+  $("#fa-list").innerHTML = list.length ? list.map(m=>`<div class="m-item fa-item">
+    <span class="desc">${esc(m.descripcion||m.categoria)}</span>
+    <span class="num ${m.tipo==="Ingreso"?"in":"out"}">${m.tipo==="Ingreso"?"+":"−"}${fmt(m.monto)}</span>
+    <span class="meta">${fDate(m.fecha)} · ${esc(m.categoria)}${m.persona?" · "+esc(m.persona):""}${m.medio?" · "+esc(m.medio):""}</span>
+    <span class="meta num" style="text-align:right">Quedó ${fmt(m.quedo)}</span>
+    ${m.registrado_nombre?`<span class="fa-q">${quien(m)}</span>`:""}</div>`).join("") : `<div class="empty">${vacio}</div>`;
+}
+$("#fa-f-tipo").onchange = e => { state.fa.tipo = e.target.value; renderCajaFA(); };
+$("#fa-f-mes").onchange = e => { state.fa.mes = e.target.value; renderCajaFA(); };
+$("#fa-f-q").oninput = e => { state.fa.q = e.target.value; renderCajaFA(); };
+function demoCajaFA(){
+  const d = n => { const x = new Date(Date.now() - n*864e5); return x.toLocaleDateString("en-CA",{timeZone:"America/Lima"}); };
+  const r = "Administrador (ejemplo)";
+  return [
+    [40,"Ingreso","Efectivo a cuenta","Efectivo entregado el sábado",null,"Efectivo",1500],
+    [38,"Gasto","Depósitos / Yape a terceros","Yape a Rosa por la tela","Rosa","Yape",180],
+    [33,"Ingreso","Depósitos / Yape a cuenta","Depósito de un cliente por Yape","Cliente","Yape",400],
+    [27,"Gasto","Transferencia a mi cuenta","Transferencia a tu cuenta BCP",null,"Transferencia",500],
+    [20,"Gasto","Efectivo para mí","Efectivo para el mercado",null,"Efectivo",200],
+    [12,"Ingreso","Efectivo a cuenta","Efectivo para guardar",null,"Efectivo",900],
+    [6,"Gasto","Material de trabajo","Compra de herramientas",null,"Yape",250],
+    [2,"Gasto","Depósitos / Yape a terceros","Pago al ayudante","Willy","Yape",150]
+  ].map(([n,tipo,categoria,descripcion,persona,medio,monto],i)=>({ id:"fa-demo-"+i, fecha:d(n), created_at:new Date(Date.now()-n*864e5).toISOString(), tipo, categoria, descripcion, persona, medio, monto, caja:"fa", registrado_nombre:r }));
+}
 function renderResumen(){
   cacheFijo.ok = false;
   const cg = state.cg, saldoTotal = sumE(state.movs);
   const partes = l => { const ins = l.filter(m=>efecto(m)>0).map(m=>({...m, monto:efecto(m)})), outs = l.filter(m=>efecto(m)<0).map(m=>({...m, monto:-efecto(m)})); return { ins, outs, tin:sum(ins), tout:sum(outs) }; };
   renderGeneral();
+  bandaCajaFA();
   // Caja del mes
   { const ym = mesCard("caja"), L = movsMes(ym), { outs, tin, tout } = partes(L), propia = sum(outs.filter(m=>PROPIA.includes(m.categoria)));
     $("#k-saldo").textContent = fmt(tin-tout);

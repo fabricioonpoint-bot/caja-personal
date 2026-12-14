@@ -231,3 +231,15 @@ Pendiente: las hojas de datos que ya existían en el Drive del administrador (ca
 - Diseño: blanco y negro, Times, tablas sin recuadros (solo líneas), descripción en recuadro, nota corta.
 - Editor en modo sencillo: a la vista solo cliente, trabajos (nombre, cantidad, precio) y total. "Ver unidad y detalle" muestra más campos; "Más opciones" guarda obra, descripción, condiciones, nota, PDF y restablecer.
 - Calculadora de obras con vista **Sencilla** (por defecto) y **Completa**. La sencilla muestra quién compra los materiales, adelanto, trabajos (cantidad y precio) y tres números: le cobras, te cuesta, ganas. La completa muestra gastos generales, utilidad, plazo, IGV, costo por unidad y el paso a paso.
+
+## Caja FA (piloto, 14/12/2026)
+
+Una caja aparte para cuando **el administrador guarda el dinero de una persona** y hace los movimientos por ella: el efectivo o los Yapes que recibe, los pagos a terceros, el efectivo y las transferencias que le devuelve, y las compras.
+
+- **Solo el administrador la activa**, desde el Comando (cuenta de la persona → **Caja FA → Activar**). Ninguna cuenta nueva la trae. Quitarla no borra nada.
+- **La persona solo la ve:** en su menú aparece **Caja FA** con lo guardado ahora, lo que entró y salió, y cada movimiento con el saldo que quedó ("Quedó"). Filtros por entradas/salidas, mes y búsqueda. En el Resumen hay un aviso que lleva a la Caja FA. No puede registrar, cambiar ni borrar nada ahí (lo impide la base de datos, no solo la pantalla).
+- **El administrador la maneja** en el Comando (**Cajas FA** en la columna derecha, o **Abrir su Caja FA** en la cuenta): registra, corrige y elimina movimientos (Entró / Salió, fecha, monto, medio, categoría, persona y descripción). Del resto de la cuenta sigue sin ver nada: la caja personal es privada.
+- Los movimientos de la Caja FA no cuentan en la caja personal (Resumen, Movimientos, presupuesto, reportes).
+- **Luis Tueros** ya la tiene: sus 48 movimientos (10/10 al 07/12/2026) pasaron a su Caja FA sin cambiar ningún dato.
+
+Base de datos: columna `movimientos.caja` (`personal` o `fa`), tabla `cajas_fa`, funciones `caja_fa_activar`, `caja_fa_movimientos`, `caja_fa_guardar`, `caja_fa_eliminar` (solo administrador), `comando_cuentas` con `caja_fa` y `estado_cuenta` con `caja_fa`. Migraciones `20261214210000_caja_fa.sql` y `20261214211000_caja_fa_luis.sql`.
