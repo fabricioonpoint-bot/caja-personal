@@ -469,7 +469,8 @@ const hoyLima = () => new Date().toLocaleDateString("en-CA", { timeZone:"America
 const fSoles = n => (Number(n) < 0 ? "−" : "") + "S/ " + Math.abs(Number(n || 0)).toLocaleString("es-PE", { minimumFractionDigits:2, maximumFractionDigits:2 });
 const fDia = f => { const [y, m, d] = String(f).split("-"); return `${d}/${m}/${y}`; };
 const CATS_FA = { Ingreso:["Efectivo a cuenta","Depósitos / Yape a cuenta","Depósito a cuenta","Transferencia recibida"],
-  Gasto:["Efectivo para mí","Transferencia a mi cuenta","Depósitos / Yape a terceros","Efectivo a terceros","Compras personales","Alimentos","Material de trabajo","Otros gastos"] };
+  Gasto:["Efectivo para mí","Transferencia a mi cuenta","Depósitos / Yape a terceros","Efectivo a terceros","Pagos de servicios","Alimentos","Transporte","Salud","Educación","Compras personales","Material de trabajo","Otros gastos"] };
+const optFA = c => `<option value="${esc(c)}">`;
 const faSt = { id:null, movs:[], edit:null, tipo:"Ingreso" };
 const faDemo = {};
 
@@ -495,7 +496,7 @@ function pintarFA(){
   $("#fa-kpis").innerHTML = `<div><span class="meta">Guardado ahora</span><b>${fSoles(saldo)}</b></div><div><span class="meta">Entró</span><b class="in">${fSoles(tin)}</b></div><div><span class="meta">Salió</span><b class="out">${fSoles(tout)}</b></div>`;
   $("#fa-n").textContent = `${orden.length} ${orden.length === 1 ? "movimiento" : "movimientos"}`;
   const usadas = [...new Set(orden.filter(m => m.tipo === faSt.tipo).map(m => m.categoria))];
-  $("#fa-cats").innerHTML = [...new Set([...CATS_FA[faSt.tipo], ...usadas])].map(c => `<option value="${esc(c)}">`).join("");
+  $("#fa-cats").innerHTML = [...new Set([...CATS_FA[faSt.tipo], ...usadas])].map(optFA).join("");
   const lista = orden.reverse();
   $("#fa-filas").innerHTML = lista.length ? lista.map(m => `<tr>
     <td class="nowrap">${fDia(m.fecha)}</td>
@@ -507,7 +508,7 @@ function pintarFA(){
 }
 function tipoFA(t){ faSt.tipo = t; $$("#fa-form .seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t)); pintarCatsFA(); }
 function pintarCatsFA(){ const usadas = faSt.movs.filter(m => m.tipo === faSt.tipo).map(m => m.categoria);
-  $("#fa-cats").innerHTML = [...new Set([...CATS_FA[faSt.tipo], ...usadas])].map(c => `<option value="${esc(c)}">`).join(""); }
+  $("#fa-cats").innerHTML = [...new Set([...CATS_FA[faSt.tipo], ...usadas])].map(optFA).join(""); }
 function limpiarFormFA(keep){
   faSt.edit = null; $("#fa-form-t").textContent = "Nuevo movimiento"; $("#fa-cancel").hidden = true; $("#fa-ok").textContent = "Guardar en la Caja FA";
   const fecha = keep ? $("#fa-fecha").value : hoyLima();

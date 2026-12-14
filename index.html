@@ -2512,7 +2512,8 @@ $("#fa-f-q").oninput = e => { state.fa.q = e.target.value; renderCajaFA(); };
 /* Cajas FA del administrador: las cuentas a las que les guarda dinero, con su panel completo.
    Lista las cuentas con la función "admin" (como el Comando) y lee y escribe solo movimientos de Caja FA. */
 const CATS_FA = { Ingreso:["Efectivo a cuenta","Depósitos / Yape a cuenta","Depósito a cuenta","Transferencia recibida"],
-  Gasto:["Efectivo para mí","Transferencia a mi cuenta","Depósitos / Yape a terceros","Efectivo a terceros","Compras personales","Alimentos","Material de trabajo","Otros gastos"] };
+  Gasto:["Efectivo para mí","Transferencia a mi cuenta","Depósitos / Yape a terceros","Efectivo a terceros","Pagos de servicios","Alimentos","Transporte","Salud","Educación","Compras personales","Material de trabajo","Otros gastos"] };
+const optFA = c => `<option value="${esc(c)}">`;
 // Cajas FA que maneja esta cuenta (todas si es administradora)
 const manejaFA = () => !state.demo && (state.admin || state.misFA.length > 0);
 async function cargarMisFA(){
@@ -2557,7 +2558,7 @@ const faD = { edit:null, tipo:"Ingreso" };
 function faDTipo(t){
   faD.tipo = t; $$("#fa-dlg .seg button").forEach(b=> b.setAttribute("aria-pressed", b.dataset.t===t));
   const cta = state.adm.cuentas.find(x=>x.id===state.adm.sel), usadas = cta ? cta.movs.filter(m=>m.tipo===t).map(m=>m.categoria) : [];
-  $("#fad-cats").innerHTML = [...new Set([...CATS_FA[t], ...usadas])].map(c=>`<option value="${esc(c)}">`).join("");
+  $("#fad-cats").innerHTML = [...new Set([...CATS_FA[t], ...usadas])].map(optFA).join("");
 }
 function abrirFaDlg(m){
   const cta = state.adm.cuentas.find(x=>x.id===state.adm.sel); if(!cta) return;
