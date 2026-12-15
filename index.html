@@ -846,6 +846,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
   .side .brand,.side .who{display:none}
   .side nav{grid-auto-flow:column;grid-auto-columns:1fr;width:100%;gap:4px}
   .side nav button{flex-direction:column;gap:3px;text-align:center;padding:8px 4px;font-size:11.5px;border-radius:14px}
+  .side nav button{overflow:hidden;text-overflow:ellipsis}
+  .side nav.muchos button{font-size:10px;padding:8px 2px;letter-spacing:-.01em}
   main{padding-block:20px 128px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:18px}
   .hero{grid-template-columns:1fr 1fr;padding:20px;border-radius:22px;gap:10px}
   .hero.gen{grid-template-columns:1fr;gap:14px}
@@ -874,6 +876,103 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
   .sheet{padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Ventas · Ropa */
+.vt-hero{background:linear-gradient(135deg,#EC4899,#BE185D);color:#fff;border-radius:24px;padding:20px 22px;display:grid;gap:14px;box-shadow:var(--shadow)}
+.vt-hero-top,.vt-feria-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.vt-hero h2,.vt-feria-h h2{color:#fff;font-size:26px;margin:2px 0 0}
+.vt-eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.vt-hero-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vt-hero-acc select{height:40px;border-radius:12px;border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.15);color:#fff;padding:0 10px;font:inherit;font-weight:700}
+.vt-hero-acc select option{color:#16132B}
+.vt-btn-w{background:#fff!important;color:#BE185D!important}
+.vt-rubros{display:flex;gap:8px;flex-wrap:wrap}
+.vt-rubro{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgb(255 255 255/.18)}
+.vt-rubro.on{background:#fff;color:#BE185D}.vt-rubro.off{opacity:.7}
+.vt-hero-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.vt-hero-nums>div{background:rgb(255 255 255/.14);border-radius:16px;padding:10px 14px;display:grid;gap:2px;min-width:0}
+.vt-hero-nums span{font-size:12px;opacity:.85}
+.vt-hero-nums b{font-family:var(--display);font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-hero-nums b.neg{color:#FFE4E6}.vt-hero-nums b.pos{color:#fff}
+.vt-vacio{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600}
+.vt-sel{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:0 8px;font:inherit;font-size:13.5px}
+.vt-share{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-2)}
+.vt-share i{display:block;height:100%}
+.vt-canales{display:grid;gap:4px;margin-top:6px}
+.vt-canal{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.vt-canal:last-child{border-bottom:0}
+.vt-canal .dot{width:12px;height:12px;border-radius:4px}
+.vt-alerta{text-align:left;border:0;border-radius:14px;padding:11px 14px;font:inherit;font-size:13.5px;line-height:1.45;background:var(--surface-2);color:var(--fg);cursor:pointer}
+.vt-alerta.warn{background:#FEF3C7;color:#78350F}.vt-alerta.out{background:var(--out-soft);color:var(--out)}
+.vt-lista{display:grid}
+.vt-fila{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.vt-fila:last-child{border-bottom:0}
+.vt-fila-d{flex:1;min-width:0}
+.vt-fila-d b{font-size:14px;font-weight:650;display:block;overflow:hidden;text-overflow:ellipsis}
+.vt-fila .r{text-align:right;white-space:nowrap}
+.vt-tag{flex:none;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.vt-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vt-toolbar input[type=search]{flex:1 1 240px;height:44px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:var(--surface);color:var(--fg)}
+#vt-filtro{grid-template-columns:repeat(4,auto)}
+#vt-filtro button{padding:8px 12px}
+#vt-filtro button[aria-pressed="true"],#vtv-canal button[aria-pressed="true"],#vtp-tipo button[aria-pressed="true"],#vta-seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+#vtv-canal{grid-template-columns:repeat(3,1fr)}
+#vtv-canal button[aria-pressed="true"]{background:linear-gradient(135deg,#EC4899,#BE185D);color:#fff}
+.vt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vt-card{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:14px;display:grid;gap:8px;box-shadow:var(--shadow);color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.vt-card:hover{border-color:#BE185D;transform:translateY(-1px)}
+.vt-card.lote{border-style:dashed;border-color:#F9A8D4}
+.vt-card.agot{opacity:.72}
+.vt-card-h{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.vt-card-h b{font-family:var(--display);font-size:15.5px;line-height:1.25}
+.vt-precio{font-family:var(--display);font-weight:700;white-space:nowrap}
+.vt-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip.acc{background:var(--accent-soft);color:var(--accent)}
+.chip.vt-lote{background:#FCE7F3;color:#BE185D}
+.vt-cod{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.vt-feria-h{background:linear-gradient(135deg,#1E1B4B,#4C1D95 60%,#BE185D);color:#fff;border-radius:24px;padding:20px 22px;display:grid;gap:14px}
+.vt-anotar{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.vt-anotar .field{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.vt-anotar select,.vt-anotar input,.vt-gasto-add input{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--surface);color:var(--fg);min-width:0}
+.vt-anotar .btn{height:44px}
+.vt-gasto-add{display:grid;grid-template-columns:1fr 90px auto;gap:8px}
+.vt-mini{width:72px;height:36px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;text-align:right;background:var(--surface);color:var(--fg)}
+.vt-cierre{border:1.5px solid #F9A8D4}
+.vt-t td.desc{max-width:360px}
+.vt-items{display:grid;gap:8px}
+.vt-item{display:grid;grid-template-columns:1fr auto 86px auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.vt-qty{display:flex;align-items:center;gap:6px}
+.vt-qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:800}
+.vt-qty span{min-width:18px;text-align:center;font-weight:800}
+.vt-pr{display:grid;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.vt-pr input{height:34px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font:inherit;font-weight:700;width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--fg)}
+.vt-pr input.bad{border-color:var(--out);color:var(--out);background:var(--out-soft)}
+.vt-tot{background:var(--surface-2);border-radius:16px;padding:4px 16px}
+.vt-ficha-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.vt-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vt-3>div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+.vt-3 span,.vt-stockbox span{font-size:12px;color:var(--muted);font-weight:600}
+.vt-3 b{font-family:var(--display);font-size:17px}
+.vt-stockbox{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#1E1B4B;color:#fff;border-radius:18px;padding:14px 16px}
+.vt-stockbox span{color:#C4B5FD}.vt-stockbox>div:first-child{display:grid}
+.vt-stockbox b{font-family:var(--display);font-size:26px}
+.vt-stockbox .btn.ghost{color:#fff;border-color:rgb(196 181 253/.5)}
+.vt-h4{font-size:14px;margin:0 0 6px}
+.vt-canalbar{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;margin-bottom:8px}
+.vt-canalbar i{grid-column:1/-1;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;display:block}
+.vt-canalbar i b{display:block;height:100%}
+.vt-delta{flex:none;width:44px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--surface-2)}
+.vt-delta.in{background:var(--in-soft);color:var(--in)}.vt-delta.out{background:var(--out-soft);color:var(--out)}
+.msg.warn{background:#FEF3C7;color:#92400E}
+.vt-stockbox .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgb(196 181 253/.5)!important}
+.vt-fila .r .link{display:block;margin-left:auto;margin-top:2px;font-size:12.5px}
+
+.link.out,.meta.out,span.out,b.out,td.out{color:var(--out)}
+@media (max-width:640px){
+  .vt-anotar{grid-template-columns:1fr 1fr}.vt-anotar .btn{grid-column:1/-1}
+  .vt-item{grid-template-columns:1fr auto;}.vt-item .vt-pr{grid-column:1}
+  #vt-filtro{grid-template-columns:repeat(4,1fr)}
+  .vt-hero h2{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -998,6 +1097,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       <button data-view="resumen" aria-current="page"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Resumen</button>
       <button data-view="movimientos"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>Movimientos</button>
       <button data-view="taxi" id="nav-taxi" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 16h16M5.5 16l1.6-5.2A2 2 0 019 9.4h6a2 2 0 011.9 1.4l1.6 5.2"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>Conductor</button>
+      <button data-view="ventas" id="nav-ventas" hidden><svg class="i" viewBox="0 0 24 24"><path d="M9 4l3 2 3-2 4 3-2 3-2-1v11H9V9L7 10 5 7z"/></svg>Ventas</button>
       <button data-view="obras" id="nav-obras" hidden><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-9l7-5 7 5v9"/><path d="M10 20v-5h4v5"/></svg>Obras</button>
       <button data-view="cajafa" id="nav-cajafa" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="15" rx="2.5"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 8.3v1M12 13.7v1M15.2 11.5h-1M9.8 11.5h-1M6.5 19v1.5M17.5 19v1.5"/></svg>Caja FA</button>
       <button data-view="cajasfa" id="nav-cajasfa" hidden><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="15" rx="2.5"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 8.3v1M12 13.7v1M15.2 11.5h-1M9.8 11.5h-1M6.5 19v1.5M17.5 19v1.5"/></svg>Cajas FA</button>
@@ -1379,6 +1479,60 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
       </div>
     </section>
 
+    <!-- VENTAS · ROPA -->
+    <section id="v-ventas" hidden style="display:grid;gap:18px">
+      <div id="vt-aviso" class="msg err" hidden></div>
+      <div class="vt-hero">
+        <div class="vt-hero-top">
+          <div><div class="vt-eyebrow">Ventas</div><h2 id="vt-neg-nom">Mi negocio</h2></div>
+          <div class="vt-hero-acc">
+            <select id="vt-neg" aria-label="Negocio"></select>
+            <button class="btn small vt-btn-w" id="vt-nueva" type="button" data-vt-edit>+ Nueva venta</button>
+          </div>
+        </div>
+        <div class="vt-rubros"><span class="vt-rubro on">Ropa</span><span class="vt-rubro off">Comida · pronto</span></div>
+        <div class="vt-hero-nums" id="vt-hero-nums"></div>
+      </div>
+      <div class="ob-tabs" id="vt-tabs" role="tablist">
+        <button type="button" data-vtab="inicio" role="tab">Inicio</button>
+        <button type="button" data-vtab="catalogo" role="tab">Catálogo</button>
+        <button type="button" data-vtab="ferias" role="tab">Ferias</button>
+        <button type="button" data-vtab="ventas" role="tab">Registro de ventas</button>
+      </div>
+
+      <div id="vtt-inicio" style="display:grid;gap:16px">
+        <div class="grid2">
+          <div class="panel"><div class="panel-head"><h3>Por canal</h3><select id="vt-mes" class="vt-sel" aria-label="Mes"></select></div><div id="vt-canales"></div></div>
+          <div class="panel"><h3>Para revisar</h3><div id="vt-alertas" style="display:grid;gap:8px"></div></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Últimas ventas</h3><button class="link" type="button" data-vtgo="ventas">Ver todas</button></div><div id="vt-ultimas"></div></div>
+      </div>
+
+      <div id="vtt-catalogo" hidden style="display:grid;gap:14px">
+        <div class="vt-toolbar">
+          <input id="vt-q" type="search" placeholder="Busca marca, talla, color o código" aria-label="Buscar en el catálogo">
+          <div class="seg" id="vt-filtro"><button type="button" data-f="todo">Todo</button><button type="button" data-f="stock">Con stock</button><button type="button" data-f="agotado">Agotados</button><button type="button" data-f="lote">Lotes</button></div>
+          <button class="btn small" id="vt-prod-nuevo" type="button" data-vt-edit>+ Prenda o lote</button>
+        </div>
+        <div class="kp-grid" id="vt-cat-kpis"></div>
+        <div class="vt-cards" id="vt-cards"></div>
+        <div class="meta" id="vt-cat-mas"></div>
+      </div>
+
+      <div id="vtt-ferias" hidden style="display:grid;gap:14px">
+        <div id="vt-ferias-lista" style="display:grid;gap:14px">
+          <div class="panel-head"><span class="meta">Cada feria es tu registro del día: lo que llevas, lo que vendes, lo que gastas y el cierre.</span><button class="btn small" id="vt-feria-nueva" type="button" data-vt-edit>+ Nueva feria</button></div>
+          <div class="ob-cards" id="vt-ferias"></div>
+        </div>
+        <div id="vt-feria" hidden style="display:grid;gap:14px"></div>
+      </div>
+
+      <div id="vtt-ventas" hidden class="panel" style="padding:10px 16px">
+        <div class="panel-head" style="padding-top:6px"><h3>Registro de ventas</h3><select id="vt-canal-f" class="vt-sel" aria-label="Canal"><option value="">Todos los canales</option><option>Venta directa</option><option>Feria</option><option>En línea</option></select></div>
+        <div class="tw"><table class="vt-t"><thead><tr><th>Fecha</th><th>Canal</th><th>Prendas</th><th class="r">Und.</th><th class="r">Total</th><th class="r">Costo</th><th class="r">Utilidad</th><th></th></tr></thead><tbody id="vt-ventas-body"></tbody></table></div>
+      </div>
+    </section>
+
     <!-- ATAJO IPHONE -->
     <section id="v-aprende" hidden style="display:grid;gap:18px">
       <div class="top">
@@ -1478,6 +1632,65 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--
     <div class="jr-total" id="jr-total"></div>
     <div id="jr-msg" class="msg err" hidden></div>
     <div class="actions"><button type="button" class="btn ghost" id="jr-no">Cancelar</button><button type="submit" class="btn" id="jr-ok">Guardar jornada</button></div>
+  </form>
+</dialog>
+
+<dialog id="vtv-dlg" class="ancho" aria-labelledby="vtv-t">
+  <form class="sheet" id="vtv-form" novalidate>
+    <h3 style="font-size:20px" id="vtv-t">Nueva venta</h3>
+    <div class="field"><label>¿Dónde vendiste?</label><div class="seg" id="vtv-canal"><button type="button" data-c="Venta directa">Directa</button><button type="button" data-c="Feria">Feria</button><button type="button" data-c="En línea">En línea</button></div></div>
+    <div class="field" id="vtv-feria-f" hidden><label for="vtv-feria">Feria</label><select id="vtv-feria"></select></div>
+    <div class="field"><label for="vtv-buscar">Agrega prendas</label><input id="vtv-buscar" list="vtv-prods" placeholder="Escribe marca, código o modelo y elige" autocomplete="off"><datalist id="vtv-prods"></datalist></div>
+    <div id="vtv-items" class="vt-items"></div>
+    <div class="row2"><div class="field"><label for="vtv-fecha">Fecha</label><input id="vtv-fecha" type="date"></div><div class="field"><label for="vtv-cliente">Cliente</label><input id="vtv-cliente" placeholder="Opcional"></div></div>
+    <div class="row2" id="vtv-cobro"><div class="field"><label for="vtv-medio">Cobraste con</label><select id="vtv-medio"><option>Efectivo</option><option>Yape/Plin</option><option>Transferencia</option><option>Tarjeta débito</option><option>Tarjeta crédito</option></select></div><div class="field"><label for="vtv-cuenta">Entra a</label><select id="vtv-cuenta"><option>Efectivo</option><option>BCP</option><option>Interbank</option><option>Yape</option><option>Plin</option><option>Otra cuenta</option></select></div></div>
+    <div class="field"><label for="vtv-nota">Nota</label><input id="vtv-nota" placeholder="Opcional"></div>
+    <div class="vt-tot cg-rows" id="vtv-tot"></div>
+    <div id="vtv-msg" class="msg err" hidden></div>
+    <div class="actions"><button type="button" class="btn ghost" id="vtv-no">Cancelar</button><button type="submit" class="btn" id="vtv-ok">Cobrar</button></div>
+  </form>
+</dialog>
+
+<dialog id="vtp-dlg" aria-labelledby="vtp-t">
+  <form class="sheet" id="vtp-form" novalidate>
+    <h3 style="font-size:20px" id="vtp-t">Nueva prenda</h3>
+    <div class="seg" id="vtp-tipo"><button type="button" data-t="prenda">Prenda</button><button type="button" data-t="lote">Lote (por cantidad)</button></div>
+    <div class="field"><label for="vtp-nombre">Nombre</label><input id="vtp-nombre" placeholder="Ej. Polo Dry Fit" maxlength="120"></div>
+    <div class="row2"><div class="field"><label for="vtp-marca">Marca</label><input id="vtp-marca" placeholder="Ej. Nike"></div><div class="field"><label for="vtp-cat">Tipo de prenda</label><input id="vtp-cat" list="vtp-cats" placeholder="Polo, Short, Zapatilla…"><datalist id="vtp-cats"></datalist></div></div>
+    <div class="row2"><div class="field"><label for="vtp-gen">Para</label><select id="vtp-gen"><option>Hombre</option><option>Mujer</option><option>Unisex</option><option>Niño</option><option>Niña</option></select></div><div class="field"><label for="vtp-cond">Estado</label><select id="vtp-cond"><option>Nuevo</option><option>Seminuevo</option><option>Usado</option><option>Muy usado</option></select></div></div>
+    <div class="row2"><div class="field"><label for="vtp-talla">Talla</label><input id="vtp-talla" placeholder="S, M, 9 US, Variado"></div><div class="field"><label for="vtp-color">Color</label><input id="vtp-color" placeholder="Opcional"></div></div>
+    <div class="row2"><div class="field"><label for="vtp-precio">Precio de venta S/</label><input id="vtp-precio" type="number" inputmode="decimal" step="0.01" min="0"></div><div class="field"><label for="vtp-costo">Te costó S/</label><input id="vtp-costo" type="number" inputmode="decimal" step="0.01" min="0"></div></div>
+    <div class="row2"><div class="field" id="vtp-stock-f"><label for="vtp-stock">Cantidad que tienes</label><input id="vtp-stock" type="number" inputmode="numeric" step="1" min="0" value="1"></div><div class="field"><label for="vtp-cod">Código</label><input id="vtp-cod" placeholder="Se crea solo"></div></div>
+    <div class="field"><label for="vtp-notas">Notas</label><input id="vtp-notas" placeholder="Opcional"></div>
+    <div id="vtp-msg" class="msg err" hidden></div>
+    <div class="actions"><button type="button" class="btn danger small" id="vtp-borrar" hidden style="margin-right:auto">Eliminar</button><button type="button" class="btn ghost" id="vtp-no">Cancelar</button><button type="submit" class="btn">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="vtf-dlg" class="ancho" aria-labelledby="vtf-nom">
+  <div class="sheet" id="vtf-body"></div>
+</dialog>
+
+<dialog id="vta-dlg" aria-labelledby="vta-t">
+  <form class="sheet" id="vta-form" novalidate>
+    <h3 style="font-size:20px" id="vta-t">Ajustar stock</h3>
+    <div class="meta" id="vta-prod"></div>
+    <div class="seg" id="vta-seg"><button type="button" data-s="1">Entra</button><button type="button" data-s="-1">Sale</button></div>
+    <div class="row2"><div class="field"><label for="vta-cant">Cantidad</label><input id="vta-cant" type="number" inputmode="numeric" step="1" min="1" value="1"></div><div class="field"><label for="vta-motivo">Motivo</label><select id="vta-motivo"></select></div></div>
+    <div class="field"><label for="vta-nota">Nota</label><input id="vta-nota" placeholder="Opcional"></div>
+    <div id="vta-msg" class="msg err" hidden></div>
+    <div class="actions"><button type="button" class="btn ghost" id="vta-no">Cancelar</button><button type="submit" class="btn">Guardar</button></div>
+  </form>
+</dialog>
+
+<dialog id="vtn-dlg" aria-labelledby="vtn-t">
+  <form class="sheet" id="vtn-form" novalidate>
+    <h3 style="font-size:20px" id="vtn-t">Nueva feria</h3>
+    <div class="field"><label for="vtn-nombre">Nombre</label><input id="vtn-nombre" placeholder="Ej. Feria La Pantera" maxlength="100"></div>
+    <div class="row2"><div class="field"><label for="vtn-fecha">Fecha</label><input id="vtn-fecha" type="date"></div><div class="field"><label for="vtn-lugar">Lugar</label><input id="vtn-lugar" placeholder="Opcional"></div></div>
+    <p class="meta" style="margin:0">Después marcas qué lotes y prendas llevas, anotas lo que vendes y tus gastos. Al cerrarla, el total entra a tu caja.</p>
+    <div id="vtn-msg" class="msg err" hidden></div>
+    <div class="actions"><button type="button" class="btn ghost" id="vtn-no">Cancelar</button><button type="submit" class="btn">Crear feria</button></div>
   </form>
 </dialog>
 
@@ -1981,6 +2194,7 @@ const api = {
     state.cats = {...DEFAULT_CATS};
     if(c.data.length){ state.cats = {Ingreso:[],Gasto:[]}; c.data.forEach(r=>state.cats[r.tipo].push(r.nombre)); }
     try{ await obrasApi.load(); } catch(e){ state.obrasError = e; }
+    try{ await vtApi.load(); } catch(e){ state.vt.error = e; }
   },
   async add(mov){
     if(state.demo){ state.movs.unshift({...mov, id:crypto.randomUUID(), created_at:new Date().toISOString()}); sortMovs(); return; }
@@ -2110,7 +2324,7 @@ $("#auth-form").addEventListener("submit", async e => {
 
 $("#demo-btn").onclick = () => {
   const d = demoDatos();
-  state.demo = true; state.cg = true; state.movs = d.movs; state.config = d.config; state.plantillas = ["taxista","vendedor","obra","personal"]; state.obrasDemo = false; demoObras();
+  state.demo = true; state.cg = true; state.movs = d.movs; state.config = d.config; state.plantillas = ["taxista","vendedor","obra","personal"]; state.obrasDemo = false; demoObras(); state.vt.demo = false; vtDemo();
   state.cajaFA = true; state.movsFA = demoCajaFA(); state.fa = {tipo:"",mes:"todo",q:""};
   state.catsFull = []; state.rMes = today().slice(0,7); sortMovs(); showApp("Ejemplo");
 };
@@ -2193,7 +2407,7 @@ function showApp(label){
   $("#demo-band").hidden = !state.demo;
   renderAcct(); render();
 }
-async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.movsFA=[]; state.cajaFA=false; state.fa={tipo:"",mes:"todo",q:""}; state.adm={cuentas:[], sel:null, cargado:false, cargando:false, error:null}; state.misFA=[]; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; showAuth(); }
+async function logout(){ if(!state.demo && sb) await sb.auth.signOut(); claveNueva=null; claveLectura=null; state.admin=false; state.cg=false; state.rMes="todo"; $("#nav-cuentas").hidden=true; if(state.view==="cuentas") go("resumen"); state.demo=false; state.user=null; state.cuenta=null; state.compartidas=[]; state.movs=[]; state.movsFA=[]; state.cajaFA=false; state.fa={tipo:"",mes:"todo",q:""}; state.adm={cuentas:[], sel:null, cargado:false, cargando:false, error:null}; state.misFA=[]; state.plantillas=[]; state.catsFull=[]; state.config=null; state.pulso=null; firma=""; obSel.clear(); state.perfil=null; Object.assign(state.vt,{negocios:[],productos:[],ajustes:[],ferias:[],ventas:[],neg:null,demo:false,feriaSel:null,mes:null,tab:"inicio"}); showAuth(); }
 $("#logout").onclick = logout; $("#cc-salir").onclick = logout; $("#cc-aprende").onclick = () => go("aprende"); $("#cc-comando").onclick = () => { location.href = "comando/index.html"; };
 
 
@@ -2202,9 +2416,9 @@ function go(v){
   state.view = v;
   if(v==="cajasfa") state.adm.cargado = false;  // al entrar, siempre lo último
   $$(".side nav button").forEach(b=> b.dataset.view===v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
-  ["resumen","movimientos","taxi","obras","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = v!==x);
+  ["resumen","movimientos","taxi","obras","ventas","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = v!==x);
   $("#v-cajafa").hidden = !["cajafa","cajasfa"].includes(v);
-  $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras"||v==="aprende"||v==="cajafa"||v==="cajasfa") ? "hidden" : "");
+  $$(".new-desk,.fab").forEach(b=> b.style.visibility = (v==="atajo"||v==="cuentas"||v==="compartir"||v==="obras"||v==="ventas"||v==="aprende"||v==="cajafa"||v==="cajasfa") ? "hidden" : "");
   renderAcct(); render(); window.scrollTo(0,0);
 }
 $$(".side nav button[data-view]").forEach(b=> b.onclick = () => go(b.dataset.view));
@@ -2219,16 +2433,17 @@ const sum = arr => arr.reduce((a,m)=>a+m.monto,0);
 
 function render(){
   cacheFijo.ok = false;
-  if((state.view==="taxi" && !modsActivos().includes("taxista")) || (state.view==="obras" && !modsActivos().includes("obra"))) state.view = "resumen";
-  $("#nav-taxi").hidden = !modsActivos().includes("taxista"); $("#nav-obras").hidden = !modsActivos().includes("obra");
+  if((state.view==="taxi" && !modsActivos().includes("taxista")) || (state.view==="obras" && !modsActivos().includes("obra")) || (state.view==="ventas" && !modsActivos().includes("vendedor"))) state.view = "resumen";
+  $("#nav-taxi").hidden = !modsActivos().includes("taxista"); $("#nav-obras").hidden = !modsActivos().includes("obra"); $("#nav-ventas").hidden = !modsActivos().includes("vendedor"); $(".side nav").classList.toggle("muchos", $$(".side nav button").filter(b=>!b.hidden && getComputedStyle(b).display!=="none").length > 6);
   if((state.view==="cajafa" && !state.cajaFA) || (state.view==="cajasfa" && !manejaFA())) state.view = "resumen";
   $("#nav-cajafa").hidden = !state.cajaFA;
   $("#nav-cajasfa").hidden = !manejaFA();
-  ["resumen","movimientos","taxi","obras","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
+  ["resumen","movimientos","taxi","obras","ventas","cajafa","atajo","cuentas","compartir","aprende"].forEach(x=> $("#v-"+x).hidden = state.view!==x);
   $("#v-cajafa").hidden = !["cajafa","cajasfa"].includes(state.view);
   $$(".side nav button").forEach(b=> b.dataset.view===state.view ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   if(state.view==="taxi") return renderTaxi();
   if(state.view==="obras") return renderObras();
+  if(state.view==="ventas") return renderVentas();
   if(state.view==="cajafa" || state.view==="cajasfa") return renderCajaFA();
   if(state.view==="resumen") renderResumen(); else if(state.view==="movimientos") renderMovs(); else if(state.view==="cuentas") renderCuentas(); else if(state.view==="compartir") renderCompartir(); else if(state.view==="aprende") renderAprende(); else renderAtajo();
 }
@@ -4770,6 +4985,565 @@ const TUTORIALES = [
 ];
 const vistos = () => { try{ return JSON.parse(localStorage.getItem("cp-aprende") || "[]"); }catch(e){ return []; } };
 function marcarVisto(id){ try{ const v = new Set(vistos()); v.add(id); localStorage.setItem("cp-aprende", JSON.stringify([...v])); }catch(e){} }
+/* =====================================================================
+   VENTAS · ROPA: negocios, catálogo con stock, ferias y registro de ventas
+   Stock de un producto = stock_inicial (al corte) + ajustes − prendas vendidas en la app
+   − ventas que llegan de la hoja con su "Código producto" después del corte.
+   ===================================================================== */
+state.vt = { negocios:[], productos:[], ajustes:[], ferias:[], ventas:[], error:null, neg:null, tab:"inicio", q:"", filtro:"todo", feriaSel:null, mes:null, canalF:"", lim:60 };
+const VT_CANALES = ["Venta directa","Feria","En línea"];
+const VT_CANAL_CORTO = { "Venta directa":"Directa", "Feria":"Feria", "En línea":"En línea" };
+const VT_COLOR = { "Venta directa":"#7C3AED", "Feria":"#BE185D", "En línea":"#0F766E" };
+const VT_MOTIVOS = { "1":["Compra","Devolución","Corrección"], "-1":["Regalo","Pérdida o daño","Uso propio","Corrección"] };
+const VT_GASTOS = ["Alquiler del puesto","Parqueo","Comida","Transporte","Bolsas","Otros"];
+const vtOn = () => modsActivos().includes("vendedor");
+const vN = v => Number(v) || 0;
+const vtNorm = (t, x) => {
+  if(t==="productos") return { ...x, precio: x.precio==null?null:Number(x.precio), costo: x.costo==null?null:Number(x.costo), stock_inicial: vN(x.stock_inicial) };
+  if(t==="ajustes") return { ...x, cantidad: vN(x.cantidad) };
+  if(t==="ventas") return { ...x, total: vN(x.total), costo: vN(x.costo), items: x.items || [], movimiento_ids: x.movimiento_ids || [] };
+  if(t==="ferias") return { ...x, gastos: x.gastos || [], llevo: x.llevo || [], movimiento_ids: x.movimiento_ids || [] };
+  return x;
+};
+const vtTabla = { negocios:"ventas_negocios", productos:"ventas_productos", ajustes:"ventas_ajustes", ferias:"ventas_ferias", ventas:"ventas" };
+const vtApi = {
+  async load(){
+    const V = state.vt; V.error = null;
+    if(!vtOn()){ ["negocios","productos","ajustes","ferias","ventas"].forEach(k => V[k] = []); return; }
+    if(state.demo){ if(!V.demo) vtDemo(); return; }
+    V.demo = false;
+    const uid = state.cuenta.id, q = t => sb.from(vtTabla[t]).select("*").eq("user_id", uid);
+    const R = await Promise.all([
+      q("negocios").order("created_at"), q("productos").order("created_at").limit(5000), q("ajustes").order("fecha",{ascending:false}).limit(5000),
+      q("ferias").order("fecha",{ascending:false}), q("ventas").order("fecha",{ascending:false}).order("created_at",{ascending:false}).limit(5000)
+    ]);
+    const err = R.find(r => r.error); if(err){ V.error = err.error; return; }
+    ["negocios","productos","ajustes","ferias","ventas"].forEach((k,i) => V[k] = R[i].data.map(x => vtNorm(k, x)));
+    if(!V.negocios.some(n => n.id === V.neg)) V.neg = V.negocios.length ? V.negocios[0].id : null;
+  },
+  async ins(t, datos){
+    if(state.demo){ const n = vtNorm(t, { id:crypto.randomUUID(), created_at:new Date().toISOString(), ...datos }); state.vt[t].unshift(n); return n; }
+    const { data, error } = await sb.from(vtTabla[t]).insert({ ...datos, user_id: state.cuenta.id }).select().single(); if(error) throw error;
+    const n = vtNorm(t, data); state.vt[t].unshift(n); return n;
+  },
+  async upd(t, id, c){
+    const L = state.vt[t], i = L.findIndex(x => x.id === id);
+    if(!state.demo){ const { data, error } = await sb.from(vtTabla[t]).update(c).eq("id", id).select().single(); if(error) throw error; L[i] = vtNorm(t, data); }
+    else L[i] = vtNorm(t, { ...L[i], ...c });
+    return L[i];
+  },
+  async del(t, id){
+    if(!state.demo){ const { error } = await sb.from(vtTabla[t]).delete().eq("id", id); if(error) throw error; }
+    state.vt[t] = state.vt[t].filter(x => x.id !== id);
+  },
+  // Un movimiento de caja (Venta) por cada línea, como lo lleva la hoja
+  async mov(datos){
+    if(state.demo){ const n = norm({ ...datos, id:crypto.randomUUID(), created_at:new Date().toISOString(), registrado_nombre:"Ejemplo" }); state.movs.unshift(n); sortMovs(); return n.id; }
+    const { data, error } = await sb.from("movimientos").insert({ ...datos, user_id: state.cuenta.id }).select().single(); if(error) throw error;
+    state.movs.unshift(norm(data)); sortMovs(); refirmar(); return data.id;
+  }
+};
+function vtDemo(){
+  const V = state.vt, h = today(), ayer = (() => { const d = new Date(h+"T12:00:00"); d.setDate(d.getDate()-2); return d.toLocaleDateString("en-CA"); })();
+  const neg = { id:"vn-demo", nombre:"Mi tienda", rubro:"ropa" }, corte = new Date(Date.now()-864e5*5).toISOString();
+  const P = (id, o) => ({ id, negocio_id:neg.id, tipo:"prenda", corte, activo:true, created_at:corte, ...o });
+  V.negocios = [neg]; V.neg = neg.id; V.demo = true;
+  V.productos = [
+    P("vp1",{ codigo:"HOM-POL-NIK-00001", nombre:"Polo Dry Fit", marca:"Nike", genero:"Hombre", categoria:"Polo", talla:"M", color:"Negro", condicion:"Nuevo", precio:50, costo:30, stock_inicial:6 }),
+    P("vp2",{ codigo:"MUJ-LIC-AME-00002", nombre:"Licra deportiva", marca:"Americano", genero:"Mujer", categoria:"Licra", talla:"S", color:"", condicion:"Nuevo", precio:45, costo:32, stock_inicial:4 }),
+    P("vp3",{ codigo:"HOM-ZAP-ADI-00003", nombre:"Zapatilla Samba", marca:"Adidas", genero:"Hombre", categoria:"Zapatilla", talla:"9 US", color:"Blanco", condicion:"Usado", precio:220, costo:150, stock_inicial:1 }),
+    P("vp4",{ tipo:"lote", codigo:"LOT-POL-MUJ", nombre:"Polos mujer seminuevos", marca:"Varias", genero:"Mujer", categoria:"Polo", talla:"Variado", condicion:"Seminuevo", precio:20, costo:13, stock_inicial:25 })
+  ];
+  V.ajustes = [];
+  V.ferias = [{ id:"vf1", negocio_id:neg.id, nombre:"Feria del parque", fecha:ayer, lugar:"Parque central", estado:"Abierta", llevo:[{ producto_id:"vp4", cantidad:25 },{ producto_id:"vp1", cantidad:3 }], gastos:[{ concepto:"Alquiler del puesto", monto:40 },{ concepto:"Comida", monto:15 }], movimiento_ids:[], created_at:corte }];
+  V.ventas = [
+    vtNorm("ventas",{ id:"vv1", negocio_id:neg.id, fecha:ayer, canal:"Feria", feria_id:"vf1", items:[{ producto_id:"vp4", nombre:"Polos mujer seminuevos", cantidad:4, precio:20, costo:13 }], total:80, costo:52, movimiento_ids:[], created_at:new Date().toISOString() }),
+    vtNorm("ventas",{ id:"vv2", negocio_id:neg.id, fecha:ayer, canal:"Feria", feria_id:"vf1", items:[{ producto_id:"vp1", nombre:"Polo Dry Fit", cantidad:1, precio:45, costo:30 }], total:45, costo:30, movimiento_ids:[], created_at:new Date().toISOString() }),
+    vtNorm("ventas",{ id:"vv3", negocio_id:neg.id, fecha:h, canal:"Venta directa", items:[{ producto_id:"vp2", nombre:"Licra deportiva", cantidad:1, precio:45, costo:32 }], total:45, costo:32, movimiento_ids:[], medio:"Yape/Plin", created_at:new Date().toISOString() })
+  ];
+  V.ferias = V.ferias.map(f => vtNorm("ferias", f));
+}
+
+/* ---------- Cálculos ---------- */
+let vtCache = null;
+function vtCalc(){
+  if(vtCache) return vtCache;
+  const V = state.vt, ligados = new Set();
+  V.ventas.forEach(v => v.movimiento_ids.forEach(id => ligados.add(id)));
+  V.ferias.forEach(f => f.movimiento_ids.forEach(id => ligados.add(id)));
+  const porCod = {}; V.productos.forEach(p => { if(p.codigo) porCod[p.codigo] = p; });
+  const stock = {}, vend = {}, hist = {};
+  const H = (id, r) => (hist[id] = hist[id] || []).push(r);
+  V.productos.forEach(p => { stock[p.id] = p.stock_inicial; vend[p.id] = 0; });
+  V.ajustes.forEach(a => { if(a.producto_id in stock){ stock[a.producto_id] += a.cantidad; H(a.producto_id, { fecha:a.fecha, cant:a.cantidad, t:a.motivo, nota:a.nota, aj:a.id }); } });
+  V.ventas.forEach(v => v.items.forEach(it => {
+    if(!(it.producto_id in stock)) return;
+    vend[it.producto_id] += vN(it.cantidad);
+    if(!v.importada) stock[it.producto_id] -= vN(it.cantidad);
+    const f = v.feria_id && V.ferias.find(x => x.id === v.feria_id);
+    H(it.producto_id, { fecha:v.fecha, cant:-vN(it.cantidad), t:"Venta · " + (VT_CANAL_CORTO[v.canal]||v.canal), nota: (f ? f.nombre + " · " : "") + fmt(vN(it.precio)) + (vN(it.cantidad)>1?" c/u":""), canal:v.canal, monto:vN(it.precio)*vN(it.cantidad), costo:vN(it.costo)*vN(it.cantidad), imp:v.importada });
+  }));
+  // Ventas que llegaron de la hoja (o de otra pantalla) con su código
+  const sueltas = [];
+  state.movs.forEach(m => {
+    if(mov(m) !== "Venta" || ligados.has(m.id) || !cuentaEnCaja(m)) return;
+    sueltas.push(m);
+    const p = m.extra && porCod[m.extra["Código producto"]]; if(!p) return;
+    const u = vN(m.extra.Unidades) || 1, canal = vtCanalMov(m);
+    vend[p.id] += u;
+    if(Date.parse(m.created_at) >= Date.parse(p.corte)) stock[p.id] -= u;
+    H(p.id, { fecha:m.fecha, cant:-u, t:"Venta · " + (VT_CANAL_CORTO[canal]||canal), nota:"Desde tu caja · " + fmt(m.monto), canal, monto:m.monto, costo:vN(m.costo) });
+  });
+  Object.values(hist).forEach(L => L.sort((a,b) => a.fecha<b.fecha?1:-1));
+  // Lista única de ventas: las de esta sección + las de tu caja que no salieron de aquí
+  const lista = [];
+  V.ventas.forEach(v => lista.push({ fecha:v.fecha, canal:v.canal, total:v.total, costo:v.costo, gastos:0, und:v.items.reduce((a,i)=>a+vN(i.cantidad),0),
+    desc: v.items.map(i => (vN(i.cantidad)>1?i.cantidad+" × ":"") + i.nombre).join(", "), venta:v, neg:v.negocio_id, ts:v.created_at }));
+  sueltas.forEach(m => lista.push({ fecha:m.fecha, canal:vtCanalMov(m), total:m.monto, costo:vN(m.costo)+vN(m.envio), gastos:0, und:vN(m.extra && m.extra.Unidades) || 1, desc:m.descripcion || "Venta", mov:m, neg:null, ts:m.created_at }));
+  V.ferias.forEach(f => { const g = f.gastos.reduce((a,x)=>a+vN(x.monto),0); if(g) lista.push({ fecha:f.fecha, canal:"Feria", total:0, costo:0, gastos:g, und:0, desc:"Gastos · " + f.nombre, feria:f, neg:f.negocio_id, ts:f.created_at, soloGasto:true }); });
+  lista.sort((a,b) => a.fecha<b.fecha?1:a.fecha>b.fecha?-1:(a.ts<b.ts?1:-1));
+  return vtCache = { stock, vend, hist, lista, ligados };
+}
+const vtCanalMov = m => { const c = (m.extra && m.extra["Canal de venta"]) || m.categoria || "Venta directa"; return /feria/i.test(c) ? "Feria" : /l[ií]nea|online|web/i.test(c) ? "En línea" : "Venta directa"; };
+const vtProdsNeg = () => state.vt.productos.filter(p => p.negocio_id === state.vt.neg && p.activo !== false);
+const vtNeg = () => state.vt.negocios.find(n => n.id === state.vt.neg);
+const vtEnPeriodo = (x, mes) => !mes || mes==="todo" || x.fecha.startsWith(mes);
+const vtDeNeg = x => !x.neg || x.neg === state.vt.neg;   // las de tu caja sin negocio cuentan para todos
+const vtNombreP = p => [p.nombre, p.marca && !String(p.nombre).toLowerCase().includes(String(p.marca).toLowerCase()) ? p.marca : ""].filter(Boolean).join(" · ");
+const vtDetP = p => [p.genero, p.talla && "Talla " + p.talla, p.color, p.condicion].filter(Boolean).join(" · ");
+
+/* ---------- Pantalla ---------- */
+function renderVentas(){
+  vtCache = null;
+  const V = state.vt, edit = puedeRegistrar();
+  $("#vt-aviso").hidden = !V.error;
+  if(V.error) $("#vt-aviso").textContent = "La sección de ventas todavía no está activada en la base de datos. " + (V.error.message || "");
+  $$("#v-ventas [data-vt-edit]").forEach(b => b.hidden = !edit || !!V.error || !V.neg);
+  $("#vt-neg").innerHTML = V.negocios.map(n => `<option value="${n.id}">${esc(n.nombre)}</option>`).join("") + (edit && !V.error ? `<option value="__nuevo">+ Otro negocio…</option>` : "");
+  $("#vt-neg").value = V.neg || "";
+  $("#vt-neg").hidden = !V.negocios.length && !edit;
+  const n = vtNeg(); $("#vt-neg-nom").textContent = n ? n.nombre : "Tus ventas";
+  if(!V.neg){
+    $$("#v-ventas [id^=vtt-]").forEach(x => x.hidden = true); $("#vt-tabs").hidden = true;
+    $("#vt-hero-nums").innerHTML = V.error ? "" : `<div class="vt-vacio">Crea tu negocio para empezar: tu catálogo, tus ferias y tus ventas quedan juntos y entran a tu caja.${edit?` <button class="btn small vt-btn-w" type="button" id="vt-crear-neg">Crear mi negocio</button>`:""}</div>`;
+    const b = $("#vt-crear-neg"); if(b) b.onclick = vtNuevoNegocio;
+    return;
+  }
+  $("#vt-tabs").hidden = false;
+  $$("#vt-tabs [data-vtab]").forEach(b => b.setAttribute("aria-selected", b.dataset.vtab === V.tab));
+  ["inicio","catalogo","ferias","ventas"].forEach(t => $("#vtt-"+t).hidden = V.tab !== t);
+  const C = vtCalc();
+  // Mes
+  const meses = [...new Set(C.lista.filter(vtDeNeg).map(x => x.fecha.slice(0,7)))].sort().reverse();
+  if(V.mes == null) V.mes = meses.includes(today().slice(0,7)) ? today().slice(0,7) : "todo";
+  $("#vt-mes").innerHTML = `<option value="todo">Todo el historial</option>` + meses.map(m => `<option value="${m}">${mesLabel(m)}</option>`).join("");
+  $("#vt-mes").value = meses.includes(V.mes) ? V.mes : "todo";
+  const L = C.lista.filter(x => vtDeNeg(x) && vtEnPeriodo(x, $("#vt-mes").value));
+  const tot = L.reduce((a,x)=>a+x.total,0), costo = L.reduce((a,x)=>a+x.costo+x.gastos,0), und = L.reduce((a,x)=>a+x.und,0);
+  const nVentas = L.filter(x => !x.soloGasto).length, util = tot - costo;
+  $("#vt-hero-nums").innerHTML = `<div><span>Vendido${$("#vt-mes").value==="todo"?"":" en "+esc(mesLabel($("#vt-mes").value).toLowerCase())}</span><b>${fmt(tot)}</b></div>
+    <div><span>Prendas</span><b>${und}</b></div><div><span>Ventas</span><b>${nVentas}</b></div>
+    <div><span>Te queda</span><b class="${util<0?"neg":"pos"}">${fmt(util)}</b></div>`;
+  if(V.tab==="inicio") vtInicio(C, L, tot);
+  else if(V.tab==="catalogo") vtCatalogo(C);
+  else if(V.tab==="ferias") vtFerias(C);
+  else vtRegistro(C);
+}
+function vtInicio(C, L, tot){
+  const V = state.vt;
+  const porC = VT_CANALES.map(c => { const X = L.filter(x => x.canal === c); return { c, v:X.reduce((a,x)=>a+x.total,0), u:X.reduce((a,x)=>a+x.und,0), q:X.reduce((a,x)=>a+x.total-x.costo-x.gastos,0) }; });
+  $("#vt-canales").innerHTML = tot ? `<div class="vt-share">${porC.filter(x=>x.v>0).map(x => `<i style="width:${(x.v/tot*100).toFixed(1)}%;background:${VT_COLOR[x.c]}"></i>`).join("")}</div>
+    <div class="vt-canales">${porC.map(x => `<div class="vt-canal"><span class="dot" style="background:${VT_COLOR[x.c]}"></span><div><b>${VT_CANAL_CORTO[x.c]}</b><div class="meta">${x.u} prendas · te queda ${fmt(x.q)}</div></div><div class="r"><b>${fmt(x.v)}</b><div class="meta">${tot?Math.round(x.v/tot*100):0} %</div></div></div>`).join("")}</div>`
+    : `<div class="empty">Sin ventas en este periodo.</div>`;
+  // Avisos
+  const P = vtProdsNeg(), A = [];
+  const abiertas = V.ferias.filter(f => f.negocio_id === V.neg && f.estado === "Abierta");
+  abiertas.forEach(f => A.push({ cls:"warn", t:`La feria <b>${esc(f.nombre)}</b> (${fDate(f.fecha)}) sigue abierta. Ciérrala para que lo vendido entre a tu caja.`, go:`feria:${f.id}` }));
+  const neg = P.filter(p => C.stock[p.id] < 0);
+  if(neg.length) A.push({ cls:"out", t:`${neg.length} producto${neg.length>1?"s tienen":" tiene"} stock negativo: se vendió más de lo que había. Corrige con <b>Ajustar</b>.`, go:"cat:neg" });
+  const bajo = L.filter(x => x.venta && x.venta.items.some(i => vN(i.costo) && vN(i.precio) < vN(i.costo))).length;
+  if(bajo) A.push({ cls:"out", t:`${bajo} venta${bajo>1?"s":""} del periodo salieron por debajo de su costo.`, go:"ventas" });
+  const falta = P.filter(p => p.tipo==="prenda" && C.stock[p.id] > 0 && (!p.talla || !p.color)).length;
+  if(falta) A.push({ cls:"warn", t:`${falta} prenda${falta>1?"s":""} con stock no ${falta>1?"tienen":"tiene"} talla o color. Complétalas para encontrarlas rápido.`, go:"cat:falta" });
+  const sinCosto = P.filter(p => C.stock[p.id] > 0 && !vN(p.costo)).length;
+  if(sinCosto) A.push({ cls:"warn", t:`${sinCosto} producto${sinCosto>1?"s":""} sin costo: la utilidad no se puede calcular bien.`, go:"cat:sincosto" });
+  $("#vt-alertas").innerHTML = A.length ? A.map(a => `<button type="button" class="vt-alerta ${a.cls}" data-vtalert="${a.go}">${a.t}</button>`).join("") : `<div class="empty">Todo en orden.</div>`;
+  $("#vt-ultimas").innerHTML = vtFilas(C.lista.filter(vtDeNeg).slice(0, 8), true);
+}
+function vtFilas(L, corto){
+  if(!L.length) return `<div class="empty">Aún no hay ventas. Registra la primera con <b>+ Nueva venta</b>.</div>`;
+  return `<div class="vt-lista">${L.map(x => { const u = x.total - x.costo - x.gastos; return `<div class="vt-fila">
+    <span class="vt-tag" style="--c:${VT_COLOR[x.canal]}">${VT_CANAL_CORTO[x.canal]||esc(x.canal)}</span>
+    <div class="vt-fila-d"><b>${esc(x.desc)}</b><div class="meta">${fDate(x.fecha)}${x.und?` · ${x.und} prenda${x.und>1?"s":""}`:""}${x.mov?" · desde tu caja":""}${x.venta&&x.venta.importada?" · importada":""}${x.venta&&x.venta.cliente?" · "+esc(x.venta.cliente):""}</div></div>
+    <div class="r"><b>${x.soloGasto?fmt(-x.gastos):fmt(x.total)}</b>${!corto||x.soloGasto?"":`<div class="meta ${u<0?"out":""}">te queda ${fmt(u)}</div>`}</div></div>`; }).join("")}</div>`;
+}
+function vtCatalogo(C){
+  const V = state.vt, P = vtProdsNeg(), q = V.q.trim().toLowerCase();
+  const st = p => C.stock[p.id];
+  let F = P.filter(p => {
+    if(V.filtro==="stock" && !(st(p) > 0)) return false;
+    if(V.filtro==="agotado" && st(p) > 0) return false;
+    if(V.filtro==="lote" && p.tipo !== "lote") return false;
+    if(V.filtro==="neg" && !(st(p) < 0)) return false;
+    if(V.filtro==="falta" && !(p.tipo==="prenda" && st(p) > 0 && (!p.talla || !p.color))) return false;
+    if(V.filtro==="sincosto" && !(st(p) > 0 && !vN(p.costo))) return false;
+    if(!q) return true;
+    return [p.codigo,p.nombre,p.marca,p.genero,p.categoria,p.talla,p.color,p.condicion].join(" ").toLowerCase().includes(q);
+  });
+  F.sort((a,b) => (st(b)>0) - (st(a)>0) || (a.tipo==="lote") - (b.tipo==="lote") || String(a.nombre).localeCompare(String(b.nombre)));
+  $$("#vt-filtro [data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === V.filtro));
+  const conS = P.filter(p => st(p) > 0), u = conS.reduce((a,p)=>a+st(p),0);
+  const valor = conS.reduce((a,p)=>a+st(p)*vN(p.precio),0), cost = conS.reduce((a,p)=>a+st(p)*vN(p.costo),0);
+  $("#vt-cat-kpis").innerHTML = kpi("Unidades en stock", n1(u), `${conS.length} de ${P.length} productos`) + kpi("Valor a precio de venta", fmt(valor)) + kpi("Te costaron", fmt(cost), "", "out") + kpi("Ganarías si vendes todo", fmt(valor-cost), "", "in");
+  const ver = F.slice(0, V.lim);
+  $("#vt-cards").innerHTML = ver.length ? ver.map(p => { const s = st(p), m = vN(p.precio) && vN(p.costo) ? Math.round((p.precio-p.costo)/p.precio*100) : null;
+    return `<button type="button" class="vt-card${p.tipo==="lote"?" lote":""}${s>0?"":" agot"}" data-vtp="${p.id}">
+      <div class="vt-card-h"><b>${esc(vtNombreP(p))}</b><span class="vt-precio">${p.precio!=null?fmt(p.precio):"Sin precio"}</span></div>
+      <div class="meta">${esc(vtDetP(p) || "—")}</div>
+      <div class="vt-chips">${p.tipo==="lote"?`<span class="chip vt-lote">Lote</span>`:""}<span class="chip ${s>0?"in":s<0?"out":"off"}">${s>0?`${n1(s)} en stock`:s<0?`Stock ${n1(s)}`:"Agotado"}</span>${C.vend[p.id]?`<span class="chip">${n1(C.vend[p.id])} vendida${C.vend[p.id]>1?"s":""}</span>`:""}${m!=null?`<span class="chip ${m<0?"out":"acc"}">Margen ${m} %</span>`:vN(p.costo)?"":`<span class="chip warn">Sin costo</span>`}</div>
+      ${p.codigo?`<div class="vt-cod">${esc(p.codigo)}</div>`:""}
+    </button>`; }).join("") : `<div class="panel empty" style="grid-column:1/-1">${P.length?"Nada coincide con tu búsqueda.":"Tu catálogo está vacío. Agrega tu primera prenda o un lote."}</div>`;
+  $("#vt-cat-mas").innerHTML = F.length > V.lim ? `Mostrando ${V.lim} de ${F.length}. <button class="link" type="button" id="vt-mas">Ver más</button>` : F.length ? `${F.length} producto${F.length>1?"s":""}` : "";
+  const b = $("#vt-mas"); if(b) b.onclick = () => { V.lim += 60; vtCatalogo(vtCalc()); };
+}
+function vtFeriaNums(f){
+  const V = state.vt, Vs = V.ventas.filter(v => v.feria_id === f.id);
+  const tot = Vs.reduce((a,v)=>a+v.total,0), costo = Vs.reduce((a,v)=>a+v.costo,0), und = Vs.reduce((a,v)=>a+v.items.reduce((s,i)=>s+vN(i.cantidad),0),0);
+  const gastos = f.gastos.reduce((a,g)=>a+vN(g.monto),0), llevo = f.llevo.reduce((a,l)=>a+vN(l.cantidad),0);
+  return { Vs, tot, costo, und, gastos, llevo, res: tot - costo - gastos };
+}
+function vtFerias(C){
+  const V = state.vt;
+  const F = V.ferias.filter(f => f.negocio_id === V.neg);
+  if(V.feriaSel && !F.some(f => f.id === V.feriaSel)) V.feriaSel = null;
+  $("#vt-ferias-lista").hidden = !!V.feriaSel; $("#vt-feria").hidden = !V.feriaSel;
+  if(V.feriaSel) return vtFeria(F.find(f => f.id === V.feriaSel), C);
+  $("#vt-ferias").innerHTML = F.length ? F.map(f => { const n = vtFeriaNums(f); return `<button type="button" class="ob-card" data-vtferia="${f.id}">
+    <div class="ob-card-h"><b>${esc(f.nombre)}</b><span class="chip ${f.estado==="Abierta"?"warn":"in"}">${f.estado}</span></div>
+    <div class="meta">${fDate(f.fecha)}${f.lugar?" · "+esc(f.lugar):""}</div>
+    <div class="ob-nums"><div><span>Vendiste</span><b>${fmt(n.tot)}</b></div><div><span>Prendas</span><b>${n.und}</b></div><div><span>Gastos</span><b class="out">${fmt(n.gastos)}</b></div><div><span>Resultado</span><b class="${n.res<0?"out":"in"}">${fmt(n.res)}</b></div></div>
+  </button>`; }).join("") : `<div class="panel empty" style="grid-column:1/-1">Aún no registras ferias. Crea una el día que sales a vender.</div>`;
+}
+function vtFeria(f, C){
+  const V = state.vt, n = vtFeriaNums(f), abierta = f.estado === "Abierta" && puedeRegistrar();
+  const P = vtProdsNeg(), byId = id => V.productos.find(p => p.id === id);
+  const llevoIds = new Set(f.llevo.map(l => l.producto_id));
+  const opciones = [...f.llevo.map(l => byId(l.producto_id)).filter(Boolean), ...P.filter(p => !llevoIds.has(p.id) && p.tipo==="lote"), ...P.filter(p => !llevoIds.has(p.id) && p.tipo!=="lote" && C.stock[p.id] > 0)];
+  const lotes = P.filter(p => p.tipo === "lote");
+  $("#vt-feria").innerHTML = `
+    <div><button class="link" type="button" id="vtf-volver">← Todas las ferias</button></div>
+    <div class="vt-feria-h">
+      <div class="vt-feria-top"><div><div class="vt-eyebrow">Feria · registro del día</div><h2>${esc(f.nombre)}</h2><div class="meta" style="color:#C4B5FD">${fDate(f.fecha)}${f.lugar?" · "+esc(f.lugar):""}</div></div><span class="chip ${f.estado==="Abierta"?"warn":"in"}">${f.estado}</span></div>
+      <div class="vt-hero-nums"><div><span>Llevaste</span><b>${n1(n.llevo)}</b></div><div><span>Vendiste</span><b>${n.und}</b></div><div><span>Regresan</span><b>${n1(Math.max(0, n.llevo - n.und))}</b></div><div><span>Resultado</span><b class="${n.res<0?"neg":"pos"}">${fmt(n.res)}</b></div></div>
+    </div>
+    ${abierta ? `<div class="panel">
+      <h3>Anotar venta</h3>
+      <div class="vt-anotar">
+        <label class="field" style="grid-column:1/-1">Producto<select id="vtf-prod">${opciones.map(p => `<option value="${p.id}">${esc(vtNombreP(p))} · ${esc(vtDetP(p))}${p.costo!=null?" · costo "+fmt(p.costo):""}</option>`).join("")}</select></label>
+        <label class="field">Cantidad<input id="vtf-cant" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+        <label class="field">Precio c/u S/<input id="vtf-precio" type="number" inputmode="decimal" min="0" step="0.5"></label>
+        <button class="btn" type="button" id="vtf-anotar">Anotar</button>
+      </div>
+      <div class="meta" id="vtf-aviso"></div>
+    </div>` : ""}
+    <div class="grid2">
+      <div class="panel"><div class="panel-head"><h3>Ventas del día</h3><span class="meta">${n.Vs.length} líneas · ${fmt(n.tot)}</span></div>
+        <div class="vt-lista">${n.Vs.length ? n.Vs.map(v => { const it = v.items[0] || {}, bajo = vN(it.costo) && vN(it.precio) < vN(it.costo); return `<div class="vt-fila">
+          <div class="vt-fila-d"><b>${v.items.map(i => `${n1(i.cantidad)} · ${esc(i.nombre)}`).join(", ")}</b><div class="meta ${bajo?"out":""}">${fmt(vN(it.precio))} c/u${vN(it.costo)?` · costó ${fmt(vN(it.costo))}`:""}${v.importada?" · importada":""}</div></div>
+          <div class="r"><b>${fmt(v.total)}</b>${abierta && !v.importada?`<button class="link out" type="button" data-vtdel="${v.id}">Quitar</button>`:""}</div></div>`; }).join("") : `<div class="empty">Aún no anotas ventas.</div>`}</div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="panel"><div class="panel-head"><h3>Gastos de la feria</h3><b>${fmt(n.gastos)}</b></div>
+          <div class="vt-lista">${f.gastos.map((g,i) => `<div class="vt-fila"><div class="vt-fila-d"><b>${esc(g.concepto)}</b></div><div class="r"><b>${fmt(vN(g.monto))}</b>${abierta?`<button class="link out" type="button" data-vtgdel="${i}">Quitar</button>`:""}</div></div>`).join("") || `<div class="empty">Sin gastos.</div>`}</div>
+          ${abierta?`<div class="vt-gasto-add"><input id="vtf-gc" list="vtf-gcs" placeholder="Concepto"><datalist id="vtf-gcs">${VT_GASTOS.map(g=>`<option value="${g}">`).join("")}</datalist><input id="vtf-gm" type="number" inputmode="decimal" min="0" step="0.5" placeholder="S/"><button class="btn small ghost" type="button" id="vtf-gadd">Agregar</button></div>`:""}
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Lo que llevas</h3>${abierta?`<button class="btn small ghost" type="button" id="vtf-llevo-g">Guardar</button>`:""}</div>
+          <div class="vt-lista" id="vtf-llevo">${(abierta ? lotes.concat(f.llevo.map(l=>byId(l.producto_id)).filter(p=>p && p.tipo!=="lote")) : f.llevo.map(l=>byId(l.producto_id)).filter(Boolean)).map(p => { const l = f.llevo.find(x => x.producto_id === p.id), vend = n.Vs.reduce((a,v)=>a+v.items.filter(i=>i.producto_id===p.id).reduce((s,i)=>s+vN(i.cantidad),0),0);
+            return `<div class="vt-fila"><div class="vt-fila-d"><b>${esc(vtNombreP(p))}</b><div class="meta">${esc(vtDetP(p))} · en stock ${n1(C.stock[p.id])}${vend?` · vendiste ${n1(vend)}`:""}</div></div><div class="r">${abierta?`<input class="vt-mini" type="number" min="0" step="1" data-llevo="${p.id}" value="${l?l.cantidad:""}" placeholder="0" aria-label="Cantidad que llevas">`:`<b>${n1(l?l.cantidad:0)}</b>`}</div></div>`; }).join("") || `<div class="empty">Crea lotes en el catálogo para marcarlos aquí.</div>`}</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel vt-cierre">
+      <h3>Cierre del día</h3>
+      <div class="cg-rows">
+        <div class="cg-row"><span>Vendiste</span><b>${fmt(n.tot)}</b></div>
+        <div class="cg-row"><span>Costo de lo vendido</span><b class="out">${fmt(-n.costo)}</b></div>
+        <div class="cg-row"><span>Gastos de la feria</span><b class="out">${fmt(-n.gastos)}</b></div>
+        <div class="cg-row total"><span>Resultado</span><b class="${n.res<0?"out":"in"}">${fmt(n.res)}</b></div>
+      </div>
+      <p class="meta" style="margin:0">${f.estado==="Abierta" ? "Al cerrar, lo vendido entra a tu caja como venta de feria (y cada prenda con código baja también en tu hoja de inventario)." : f.movimiento_ids.length ? "Ya está en tu caja." : "Registro importado: su plata ya estaba en tu caja."}</p>
+      ${puedeRegistrar() ? `<div class="sticky-acc">${f.estado==="Abierta" ? `<button class="btn danger small ghost" type="button" id="vtf-borrar" style="margin-right:auto">Eliminar feria</button><button class="btn" type="button" id="vtf-cerrar">Cerrar feria y pasar a mi caja</button>` : f.movimiento_ids.length ? `<button class="btn small ghost" type="button" id="vtf-reabrir">Reabrir para corregir</button>` : ""}</div>` : ""}
+    </div>`;
+  $("#vtf-volver").onclick = () => { V.feriaSel = null; renderVentas(); };
+  const selP = $("#vtf-prod");
+  if(selP){
+    const pon = () => { const p = byId(selP.value); if(p){ $("#vtf-precio").value = p.precio ?? ""; avisoP(); } };
+    const avisoP = () => { const p = byId(selP.value), pr = parseFloat($("#vtf-precio").value); $("#vtf-aviso").innerHTML = p && vN(p.costo) && !isNaN(pr) && pr < p.costo ? `<span class="out">Te costó ${fmt(p.costo)} c/u: a ${fmt(pr)} pierdes ${fmt(p.costo - pr)} por prenda.</span>` : p ? `En stock: ${n1(C.stock[p.id])}` : ""; };
+    selP.onchange = pon; $("#vtf-precio").oninput = avisoP; pon();
+    $("#vtf-anotar").onclick = async () => {
+      const p = byId(selP.value), cant = parseFloat($("#vtf-cant").value), pr = parseFloat($("#vtf-precio").value);
+      if(!p || !(cant > 0) || isNaN(pr) || pr < 0) return toast("Pon la cantidad y el precio");
+      try{ await vtApi.ins("ventas", { negocio_id:f.negocio_id, fecha:f.fecha, canal:"Feria", feria_id:f.id, items:[{ producto_id:p.id, codigo:p.codigo||null, nombre:vtNombreP(p), cantidad:cant, precio:pr, costo:vN(p.costo) }], total:r2(cant*pr), costo:r2(cant*vN(p.costo)) });
+        toast("Anotado"); $("#vtf-cant").value = 1; renderVentas(); }
+      catch(e){ toast("No se pudo anotar: " + e.message); }
+    };
+  }
+  $$("#vt-feria [data-vtdel]").forEach(b => b.onclick = async () => { try{ await vtApi.del("ventas", b.dataset.vtdel); renderVentas(); }catch(e){ toast(e.message); } });
+  $$("#vt-feria [data-vtgdel]").forEach(b => b.onclick = async () => { const g = f.gastos.filter((_,i) => i !== +b.dataset.vtgdel); try{ await vtApi.upd("ferias", f.id, { gastos:g }); renderVentas(); }catch(e){ toast(e.message); } });
+  const ga = $("#vtf-gadd"); if(ga) ga.onclick = async () => { const c = $("#vtf-gc").value.trim(), m = parseFloat($("#vtf-gm").value); if(!c || !(m > 0)) return toast("Pon el concepto y el monto"); try{ await vtApi.upd("ferias", f.id, { gastos:[...f.gastos, { concepto:c, monto:r2(m) }] }); renderVentas(); }catch(e){ toast(e.message); } };
+  const lg = $("#vtf-llevo-g"); if(lg) lg.onclick = async () => { const L = $$("#vtf-llevo [data-llevo]").map(i => ({ producto_id:i.dataset.llevo, cantidad:parseFloat(i.value)||0 })).filter(x => x.cantidad > 0); try{ await vtApi.upd("ferias", f.id, { llevo:L }); toast("Guardado"); renderVentas(); }catch(e){ toast(e.message); } };
+  const cb = $("#vtf-cerrar"); if(cb) cb.onclick = () => vtCerrarFeria(f);
+  const rb = $("#vtf-reabrir"); if(rb) rb.onclick = () => vtReabrirFeria(f);
+  const bb = $("#vtf-borrar"); if(bb) bb.onclick = async () => { if(!confirm(`¿Eliminar la feria ${f.nombre} con sus ventas anotadas?`)) return; try{ await vtApi.del("ferias", f.id); state.vt.ventas = state.vt.ventas.filter(v => v.feria_id !== f.id); V.feriaSel = null; renderVentas(); }catch(e){ toast(e.message); } };
+}
+const vtMovBase = (fecha, canal) => ({ fecha, tipo:"Ingreso", movimiento:"Venta", ambito:"Ventas", categoria:canal, estado:"Cobrado", tipo_gasto:"No aplica", necesidad:"No aplica", es_prueba:false, origen:"web", envio:0 });
+const vtExtra = (canal, p, it) => { const x = { Origen:"Caja Personal · Ventas", "Precisión fecha":"Día", Unidades:vN(it.cantidad), "Canal de venta":canal };
+  if(p){ if(p.codigo) x["Código producto"] = p.codigo; if(p.genero) x["Género"] = p.genero; if(p.categoria) x["Categoría producto"] = p.categoria; x.Producto = vtNombreP(p); }
+  if(vN(it.cantidad) > 1) x.Nota = `Precio unitario ${vN(it.precio)}.`; return x; };
+async function vtCerrarFeria(f){
+  const V = state.vt, n = vtFeriaNums(f);
+  if(!n.Vs.length && !n.gastos) return toast("Anota al menos una venta o un gasto");
+  if(!confirm(`Cerrar ${f.nombre}: entra ${fmt(n.tot)} a tu caja con ${fmt(n.costo)} de costo y ${fmt(n.gastos)} de gastos. ¿Continuar?`)) return;
+  const ids = [];
+  try{
+    // Prendas con código: una línea cada una (bajan en la hoja de inventario). El resto (lotes): una sola línea del día.
+    const items = n.Vs.flatMap(v => v.items), conCod = items.filter(i => { const p = V.productos.find(x => x.id === i.producto_id); return p && p.tipo === "prenda" && p.codigo; });
+    const resto = items.filter(i => !conCod.includes(i));
+    for(const it of conCod){ const p = V.productos.find(x => x.id === it.producto_id);
+      ids.push(await vtApi.mov({ ...vtMovBase(f.fecha, "Feria"), descripcion:`${vtNombreP(p)} · ${f.nombre}`, monto:r2(vN(it.cantidad)*vN(it.precio)), costo:r2(vN(it.cantidad)*vN(it.costo)), extra:vtExtra("Feria", p, it) })); }
+    if(resto.length || n.gastos){
+      const u = resto.reduce((a,i)=>a+vN(i.cantidad),0);
+      ids.push(await vtApi.mov({ ...vtMovBase(f.fecha, "Feria"), descripcion:f.nombre, monto:r2(resto.reduce((a,i)=>a+vN(i.cantidad)*vN(i.precio),0)), costo:r2(resto.reduce((a,i)=>a+vN(i.cantidad)*vN(i.costo),0)), envio:r2(n.gastos),
+        extra:{ Origen:"Caja Personal · Ventas", "Precisión fecha":"Día", Unidades:u, "Canal de venta":"Feria", Nota:`Feria ${f.nombre}: ${u} prendas de lotes` + (n.gastos?`; gastos ${f.gastos.map(g=>g.concepto+" "+vN(g.monto)).join(", ")}`:"") } }));
+    }
+    await vtApi.upd("ferias", f.id, { estado:"Cerrada", movimiento_ids:ids });
+    toast("Feria cerrada: ya está en tu caja"); renderVentas();
+  }catch(e){
+    for(const id of ids){ try{ await api.del(id); }catch(_){} }
+    toast("No se pudo cerrar: " + e.message);
+  }
+}
+async function vtReabrirFeria(f){
+  if(!confirm("Se quitan de tu caja las ventas de esta feria hasta que la vuelvas a cerrar. ¿Reabrir?")) return;
+  try{ for(const id of f.movimiento_ids){ if(state.movs.some(m => m.id === id)) await api.del(id); }
+    await vtApi.upd("ferias", f.id, { estado:"Abierta", movimiento_ids:[] }); renderVentas(); }
+  catch(e){ toast("No se pudo reabrir: " + e.message); }
+}
+function vtRegistro(C){
+  const V = state.vt, mes = $("#vt-mes").value, c = V.canalF;
+  const L = C.lista.filter(x => vtDeNeg(x) && vtEnPeriodo(x, mes) && (!c || x.canal === c));
+  $("#vt-canal-f").value = c;
+  $("#vt-ventas-body").innerHTML = L.length ? L.map(x => { const u = x.total - x.costo - x.gastos, v = x.venta;
+    return `<tr><td>${fDate(x.fecha)}</td><td><span class="vt-tag" style="--c:${VT_COLOR[x.canal]}">${VT_CANAL_CORTO[x.canal]}</span></td>
+      <td class="desc">${esc(x.desc)}${x.mov?`<div class="meta">Desde tu caja</div>`:v&&v.importada?`<div class="meta">Importada de tu hoja</div>`:v&&v.cliente?`<div class="meta">${esc(v.cliente)}</div>`:""}</td>
+      <td class="r">${x.und||""}</td><td class="r">${x.soloGasto?"":fmt(x.total)}</td><td class="r">${fmt(-(x.costo+x.gastos))}</td><td class="r ${u<0?"out":"in"}">${fmt(u)}</td>
+      <td class="r" style="white-space:nowrap">${v && v.feria_id ? `<button class="link" type="button" data-vtgo="feria:${v.feria_id}">Ver feria</button>` : x.feria ? `<button class="link" type="button" data-vtgo="feria:${x.feria.id}">Ver feria</button>` : v && !v.importada ? `<button class="link" type="button" data-vtwa="${v.id}">Comprobante</button>${puedeRegistrar()?` <button class="link out" type="button" data-vtanular="${v.id}">Anular</button>`:""}` : ""}</td></tr>`; }).join("")
+    : `<tr><td colspan="8" class="empty">Sin ventas en este periodo.</td></tr>`;
+}
+function vtComprobante(v){
+  const n = vtNeg(), t = `${n?n.nombre:"Venta"} · ${fDate(v.fecha)}\n` + v.items.map(i => `${n1(i.cantidad)} × ${i.nombre}: ${fmtP(vN(i.cantidad)*vN(i.precio))}`).join("\n") + `\nTotal: ${fmtP(v.total)}${v.medio?` (${v.medio})`:""}\n¡Gracias por tu compra!`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
+}
+async function vtAnular(id){
+  const v = state.vt.ventas.find(x => x.id === id); if(!v) return;
+  if(!confirm(`¿Anular esta venta de ${fmt(v.total)}? Se quita de tu caja y las prendas vuelven al stock.`)) return;
+  try{ for(const m of v.movimiento_ids){ if(state.movs.some(x => x.id === m)) await api.del(m); } await vtApi.del("ventas", id); toast("Venta anulada"); renderVentas(); }
+  catch(e){ toast("No se pudo anular: " + e.message); }
+}
+
+/* ---------- Ficha de producto ---------- */
+function vtFicha(id){
+  const V = state.vt, p = V.productos.find(x => x.id === id); if(!p) return;
+  const C = vtCalc(), s = C.stock[p.id], H = C.hist[p.id] || [], edit = puedeRegistrar();
+  const ganas = p.precio!=null && p.costo!=null ? p.precio - p.costo : null;
+  const ventasH = H.filter(h => h.canal), tv = ventasH.reduce((a,h)=>a+h.monto,0);
+  const porC = VT_CANALES.map(c => { const X = ventasH.filter(h => h.canal === c); return { c, u:X.reduce((a,h)=>a-h.cant,0), v:X.reduce((a,h)=>a+h.monto,0) }; });
+  const bajo = ventasH.filter(h => h.costo && h.monto < h.costo);
+  $("#vtf-body").innerHTML = `
+    <div class="vt-ficha-h"><div><div class="vt-eyebrow" style="color:#BE185D">${esc([p.marca, p.genero, p.categoria].filter(Boolean).join(" · "))}</div><h3 id="vtf-nom" style="font-size:22px">${esc(p.nombre)}</h3>
+      <div class="vt-chips" style="margin-top:6px">${p.tipo==="lote"?`<span class="chip vt-lote">Lote</span>`:""}${p.talla?`<span class="chip">Talla ${esc(p.talla)}</span>`:""}${p.color?`<span class="chip">${esc(p.color)}</span>`:""}${p.condicion?`<span class="chip">${esc(p.condicion)}</span>`:""}</div></div>
+      <span class="vt-cod">${esc(p.codigo||"")}</span></div>
+    <div class="vt-3"><div><span>Precio</span><b>${p.precio!=null?fmt(p.precio):"—"}</b></div><div><span>Te costó</span><b>${p.costo!=null?fmt(p.costo):"—"}</b></div><div><span>Ganas</span><b class="${ganas<0?"out":"in"}">${ganas!=null?fmt(ganas):"—"}</b></div></div>
+    <div class="vt-stockbox"><div><span>En stock</span><b>${n1(s)}</b></div>${edit?`<div style="display:flex;gap:8px"><button class="btn small ghost" type="button" id="vtf-aj">Ajustar</button><button class="btn small ghost" type="button" id="vtf-ed">Editar</button>${s>0?`<button class="btn small vt-btn-w" type="button" id="vtf-vender">Vender</button>`:""}</div>`:""}</div>
+    ${ventasH.length ? `<div><h4 class="vt-h4">Vendida en</h4>${porC.filter(x=>x.u).map(x => `<div class="vt-canalbar"><span>${VT_CANAL_CORTO[x.c]} · ${n1(x.u)} u.</span><b>${fmt(x.v)}</b><i><b style="width:${tv?(x.v/tv*100).toFixed(0):0}%;background:${VT_COLOR[x.c]}"></b></i></div>`).join("")}
+      ${bajo.length?`<p class="msg warn" style="margin:6px 0 0">${bajo.length} venta${bajo.length>1?"s":""} por debajo del costo.</p>`:""}</div>` : ""}
+    <div><h4 class="vt-h4">Historial de stock</h4><div class="vt-lista">
+      ${H.map(h => `<div class="vt-fila"><span class="vt-delta ${h.cant<0?"out":"in"}">${h.cant>0?"+":""}${n1(h.cant)}</span><div class="vt-fila-d"><b>${esc(h.t)}</b><div class="meta">${fDate(h.fecha)}${h.nota?" · "+esc(h.nota):""}${h.imp?" · ya estaba descontada":""}</div></div></div>`).join("")}
+      <div class="vt-fila"><span class="vt-delta">${n1(p.stock_inicial)}</span><div class="vt-fila-d"><b>Stock inicial</b><div class="meta">Al ${fHora(p.corte)}</div></div></div>
+    </div></div>
+    ${p.notas?`<p class="meta" style="margin:0">${esc(p.notas)}</p>`:""}
+    <div class="actions"><button type="button" class="btn ghost" id="vtf-cerrar-f">Cerrar</button></div>`;
+  const d = $("#vtf-dlg"); if(!d.open) d.showModal();
+  $("#vtf-cerrar-f").onclick = () => d.close();
+  const a = $("#vtf-aj"); if(a) a.onclick = () => { d.close(); vtAjuste(p); };
+  const e = $("#vtf-ed"); if(e) e.onclick = () => { d.close(); vtProd(p); };
+  const v = $("#vtf-vender"); if(v) v.onclick = () => { d.close(); vtVenta([p.id]); };
+}
+
+/* ---------- Producto: crear y editar ---------- */
+let vtpEdit = null, vtpTipo = "prenda";
+function vtProd(p){
+  vtpEdit = p || null; vtpTipo = p ? p.tipo : "prenda";
+  $("#vtp-t").textContent = p ? "Editar " + (p.tipo==="lote"?"lote":"prenda") : "Nueva prenda o lote";
+  const f = (id, v) => $(id).value = v ?? "";
+  f("#vtp-nombre", p&&p.nombre); f("#vtp-marca", p&&p.marca); f("#vtp-cat", p&&p.categoria); f("#vtp-talla", p&&p.talla); f("#vtp-color", p&&p.color);
+  f("#vtp-precio", p&&p.precio); f("#vtp-costo", p&&p.costo); f("#vtp-cod", p&&p.codigo); f("#vtp-notas", p&&p.notas);
+  conValor($("#vtp-gen"), (p&&p.genero) || "Hombre"); conValor($("#vtp-cond"), (p&&p.condicion) || "Nuevo");
+  $("#vtp-stock").value = 1; $("#vtp-stock-f").hidden = !!p; $("#vtp-borrar").hidden = !p; $("#vtp-msg").hidden = true;
+  $("#vtp-cats").innerHTML = [...new Set(state.vt.productos.map(x => x.categoria).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join("");
+  vtpPintarTipo(); $("#vtp-dlg").showModal(); setTimeout(() => $("#vtp-nombre").focus(), 50);
+}
+function vtpPintarTipo(){ $$("#vtp-tipo [data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === vtpTipo)); $("#vtp-stock").previousElementSibling.textContent = vtpTipo==="lote" ? "Cantidad del lote" : "Cantidad que tienes"; }
+$$("#vtp-tipo [data-t]").forEach(b => b.onclick = () => { if(vtpEdit) return; vtpTipo = b.dataset.t; vtpPintarTipo(); });
+$("#vtp-no").onclick = () => $("#vtp-dlg").close();
+function vtCodigo(d){
+  const ab = s => String(s||"").normalize("NFD").replace(/[^A-Za-z]/g,"").toUpperCase().slice(0,3) || "GEN";
+  const base = [ab(d.genero), ab(d.categoria), ab(d.marca)].join("-");
+  const n = state.vt.productos.reduce((a,p) => { const m = /(\d+)$/.exec(p.codigo||""); return m ? Math.max(a, +m[1]) : a; }, 0) + 1;
+  return `${d.tipo==="lote"?"LOT-":""}${base}-${String(n).padStart(5,"0")}`;
+}
+$("#vtp-form").onsubmit = async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim(), num = id => { const x = parseFloat($(id).value); return isNaN(x) ? null : r2(x); };
+  const d = { tipo:vtpTipo, nombre:v("#vtp-nombre"), marca:v("#vtp-marca")||null, categoria:v("#vtp-cat")||null, genero:$("#vtp-gen").value, condicion:$("#vtp-cond").value,
+    talla:v("#vtp-talla")||null, color:v("#vtp-color")||null, precio:num("#vtp-precio"), costo:num("#vtp-costo"), notas:v("#vtp-notas")||null, updated_at:new Date().toISOString() };
+  const msg = $("#vtp-msg");
+  if(!d.nombre){ msg.textContent = "Ponle un nombre."; msg.hidden = false; return; }
+  d.codigo = v("#vtp-cod") || (vtpEdit && vtpEdit.codigo) || vtCodigo(d);
+  try{
+    if(vtpEdit) await vtApi.upd("productos", vtpEdit.id, d);
+    else await vtApi.ins("productos", { ...d, negocio_id:state.vt.neg, stock_inicial:Math.max(0, parseFloat($("#vtp-stock").value)||0), corte:new Date().toISOString() });
+    $("#vtp-dlg").close(); toast("Guardado"); renderVentas();
+  }catch(err){ msg.textContent = "No se pudo guardar: " + err.message; msg.hidden = false; }
+};
+$("#vtp-borrar").onclick = async () => {
+  const p = vtpEdit; if(!p) return;
+  const usado = state.vt.ventas.some(v => v.items.some(i => i.producto_id === p.id));
+  if(!confirm(usado ? `${p.nombre} ya tiene ventas. Se ocultará del catálogo y sus ventas se conservan. ¿Continuar?` : `¿Eliminar ${p.nombre} del catálogo?`)) return;
+  try{ if(usado) await vtApi.upd("productos", p.id, { activo:false }); else await vtApi.del("productos", p.id); $("#vtp-dlg").close(); renderVentas(); }
+  catch(err){ $("#vtp-msg").textContent = err.message; $("#vtp-msg").hidden = false; }
+};
+
+/* ---------- Ajuste de stock ---------- */
+let vtaProd = null, vtaSigno = "1";
+function vtAjuste(p){
+  vtaProd = p; vtaSigno = "1"; $("#vta-prod").textContent = `${vtNombreP(p)} · en stock ${n1(vtCalc().stock[p.id])}`;
+  $("#vta-cant").value = 1; $("#vta-nota").value = ""; $("#vta-msg").hidden = true; vtaPintar(); $("#vta-dlg").showModal();
+}
+function vtaPintar(){ $$("#vta-seg [data-s]").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === vtaSigno)); $("#vta-motivo").innerHTML = VT_MOTIVOS[vtaSigno].map(m => `<option>${m}</option>`).join(""); }
+$$("#vta-seg [data-s]").forEach(b => b.onclick = () => { vtaSigno = b.dataset.s; vtaPintar(); });
+$("#vta-no").onclick = () => $("#vta-dlg").close();
+$("#vta-form").onsubmit = async e => {
+  e.preventDefault();
+  const c = parseFloat($("#vta-cant").value);
+  if(!(c > 0)){ $("#vta-msg").textContent = "Pon una cantidad."; $("#vta-msg").hidden = false; return; }
+  try{ await vtApi.ins("ajustes", { producto_id:vtaProd.id, fecha:today(), cantidad:c * Number(vtaSigno), motivo:$("#vta-motivo").value, nota:$("#vta-nota").value.trim()||null });
+    $("#vta-dlg").close(); toast("Stock actualizado"); renderVentas(); vtFicha(vtaProd.id); }
+  catch(err){ $("#vta-msg").textContent = "No se pudo guardar: " + err.message; $("#vta-msg").hidden = false; }
+};
+
+/* ---------- Nueva venta ---------- */
+let vtvItems = [], vtvCanal = "Venta directa", vtvMapa = {};
+function vtVenta(ids){
+  const V = state.vt, C = vtCalc();
+  vtvItems = []; vtvCanal = "Venta directa";
+  (ids||[]).forEach(vtvAgregar);
+  const abiertas = V.ferias.filter(f => f.negocio_id === V.neg && f.estado === "Abierta");
+  $("#vtv-feria").innerHTML = abiertas.map(f => `<option value="${f.id}">${esc(f.nombre)} · ${fDate(f.fecha)}</option>`).join("");
+  vtvMapa = {};
+  $("#vtv-prods").innerHTML = vtProdsNeg().filter(p => C.stock[p.id] > 0).map(p => { const k = `${vtNombreP(p)} · ${vtDetP(p)} · ${p.codigo||""}`; vtvMapa[k] = p.id; return `<option value="${esc(k)}">`; }).join("");
+  $("#vtv-buscar").value = ""; $("#vtv-fecha").value = today(); $("#vtv-cliente").value = ""; $("#vtv-nota").value = ""; $("#vtv-msg").hidden = true;
+  vtvPintar(); $("#vtv-dlg").showModal(); setTimeout(() => $("#vtv-buscar").focus(), 50);
+}
+function vtvAgregar(id){
+  const p = state.vt.productos.find(x => x.id === id); if(!p) return;
+  const ya = vtvItems.find(i => i.producto_id === id); if(ya){ ya.cantidad++; return; }
+  vtvItems.push({ producto_id:p.id, codigo:p.codigo||null, nombre:vtNombreP(p), cantidad:1, precio:vN(p.precio), costo:vN(p.costo) });
+}
+function vtvPintar(){
+  const C = vtCalc(), fer = vtvCanal === "Feria";
+  $$("#vtv-canal [data-c]").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === vtvCanal));
+  $("#vtv-feria-f").hidden = !fer; $("#vtv-cobro").hidden = fer;
+  $("#vtv-items").innerHTML = vtvItems.length ? vtvItems.map((it, i) => { const s = C.stock[it.producto_id], bajo = it.costo && it.precio < it.costo;
+    return `<div class="vt-item"><div class="vt-fila-d"><b>${esc(it.nombre)}</b><div class="meta">${it.costo?`costo ${fmt(it.costo)} · `:""}quedan ${n1(s)}${it.cantidad > s ? ` · <span class="out">no alcanza el stock</span>`:""}</div>${bajo?`<div class="meta out">Pierdes ${fmt((it.costo-it.precio)*it.cantidad)} en esta prenda</div>`:""}</div>
+      <div class="vt-qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Menos">−</button><span>${it.cantidad}</span><button type="button" data-q="${i}" data-d="1" aria-label="Más">+</button></div>
+      <label class="vt-pr">Precio<input type="number" inputmode="decimal" min="0" step="0.5" value="${it.precio}" data-pr="${i}" class="${bajo?"bad":""}"></label>
+      <button type="button" class="link out" data-x="${i}" aria-label="Quitar">×</button></div>`; }).join("") : `<div class="empty">Busca y elige las prendas que vendiste.</div>`;
+  const tot = vtvItems.reduce((a,i)=>a+i.cantidad*i.precio,0), cost = vtvItems.reduce((a,i)=>a+i.cantidad*i.costo,0), u = vtvItems.reduce((a,i)=>a+i.cantidad,0);
+  $("#vtv-tot").innerHTML = `<div class="cg-row"><span>${u} prenda${u!==1?"s":""}</span><b>${fmt(tot)}</b></div><div class="cg-row"><span>Costo de las prendas</span><b>${fmt(-cost)}</b></div><div class="cg-row total"><span>Te queda</span><b class="${tot-cost<0?"out":"in"}">${fmt(tot-cost)}</b></div>`;
+  $("#vtv-ok").textContent = fer ? "Anotar en la feria" : `Cobrar ${fmt(tot)}`;
+}
+$("#vtv-buscar").oninput = e => { const id = vtvMapa[e.target.value]; if(id){ vtvAgregar(id); e.target.value = ""; vtvPintar(); } };
+$("#vtv-items").onclick = e => { const q = e.target.closest("[data-q]"), x = e.target.closest("[data-x]");
+  if(q){ const it = vtvItems[+q.dataset.q]; it.cantidad = Math.max(1, it.cantidad + Number(q.dataset.d)); vtvPintar(); }
+  if(x){ vtvItems.splice(+x.dataset.x, 1); vtvPintar(); } };
+$("#vtv-items").onchange = e => { const i = e.target.dataset.pr; if(i != null){ vtvItems[+i].precio = Math.max(0, parseFloat(e.target.value)||0); setTimeout(vtvPintar, 0); } };
+$$("#vtv-canal [data-c]").forEach(b => b.onclick = () => { vtvCanal = b.dataset.c; vtvPintar(); });
+$("#vtv-no").onclick = () => $("#vtv-dlg").close();
+$("#vtv-form").onsubmit = async e => {
+  e.preventDefault();
+  const V = state.vt, msg = $("#vtv-msg"), ok = $("#vtv-ok"), err = t => { msg.textContent = t; msg.hidden = false; };
+  if(!vtvItems.length) return err("Agrega al menos una prenda.");
+  const fecha = $("#vtv-fecha").value || today(), fer = vtvCanal === "Feria";
+  const items = vtvItems.map(i => ({ ...i, precio:r2(i.precio), costo:r2(i.costo) }));
+  const total = r2(items.reduce((a,i)=>a+i.cantidad*i.precio,0)), costo = r2(items.reduce((a,i)=>a+i.cantidad*i.costo,0));
+  const base = { negocio_id:V.neg, fecha, canal:vtvCanal, items, total, costo, cliente:$("#vtv-cliente").value.trim()||null, nota:$("#vtv-nota").value.trim()||null };
+  ok.disabled = true; const ids = [];
+  try{
+    if(fer){
+      const fid = $("#vtv-feria").value; if(!fid){ ok.disabled = false; return err("No tienes una feria abierta. Créala en Ferias."); }
+      await vtApi.ins("ventas", { ...base, feria_id:fid });
+    } else {
+      const medio = $("#vtv-medio").value, cuenta = $("#vtv-cuenta").value;
+      for(const it of items){ const p = V.productos.find(x => x.id === it.producto_id);
+        ids.push(await vtApi.mov({ ...vtMovBase(fecha, vtvCanal), descripcion:it.nombre, medio, cuenta, persona:base.cliente, monto:r2(it.cantidad*it.precio), costo:r2(it.cantidad*it.costo), extra:vtExtra(vtvCanal, p, it) })); }
+      await vtApi.ins("ventas", { ...base, medio, cuenta, movimiento_ids:ids });
+    }
+    $("#vtv-dlg").close(); toast(fer ? "Anotado en la feria" : `Venta de ${fmt(total)} registrada en tu caja`); renderVentas();
+  }catch(e2){
+    for(const id of ids){ try{ await api.del(id); }catch(_){} }
+    err("No se pudo guardar: " + e2.message);
+  }finally{ ok.disabled = false; }
+};
+
+/* ---------- Ferias y negocios ---------- */
+$("#vtn-no").onclick = () => $("#vtn-dlg").close();
+$("#vt-feria-nueva").onclick = () => { $("#vtn-nombre").value = ""; $("#vtn-lugar").value = ""; $("#vtn-fecha").value = today(); $("#vtn-msg").hidden = true; $("#vtn-dlg").showModal(); setTimeout(() => $("#vtn-nombre").focus(), 50); };
+$("#vtn-form").onsubmit = async e => {
+  e.preventDefault();
+  const nombre = $("#vtn-nombre").value.trim(); if(!nombre){ $("#vtn-msg").textContent = "Ponle un nombre."; $("#vtn-msg").hidden = false; return; }
+  const lotes = vtProdsNeg().filter(p => p.tipo === "lote" && vtCalc().stock[p.id] > 0).map(p => ({ producto_id:p.id, cantidad:vtCalc().stock[p.id] }));
+  try{ const f = await vtApi.ins("ferias", { negocio_id:state.vt.neg, nombre, fecha:$("#vtn-fecha").value || today(), lugar:$("#vtn-lugar").value.trim()||null, llevo:lotes });
+    $("#vtn-dlg").close(); state.vt.feriaSel = f.id; state.vt.tab = "ferias"; renderVentas(); }
+  catch(err){ $("#vtn-msg").textContent = "No se pudo crear: " + err.message; $("#vtn-msg").hidden = false; }
+};
+async function vtNuevoNegocio(){
+  const nombre = (prompt("Nombre de tu negocio de ropa", state.vt.negocios.length ? "" : "Mi tienda") || "").trim();
+  if(!nombre){ $("#vt-neg").value = state.vt.neg || ""; return; }
+  try{ const n = await vtApi.ins("negocios", { nombre, rubro:"ropa" }); state.vt.neg = n.id; state.vt.tab = "inicio"; renderVentas(); }
+  catch(e){ toast("No se pudo crear: " + e.message); }
+}
+$("#vt-neg").onchange = e => { if(e.target.value === "__nuevo") return vtNuevoNegocio(); state.vt.neg = e.target.value; state.vt.feriaSel = null; state.vt.lim = 60; renderVentas(); };
+$("#vt-nueva").onclick = () => vtVenta([]);
+$("#vt-prod-nuevo").onclick = () => vtProd(null);
+$$("#vt-tabs [data-vtab]").forEach(b => b.onclick = () => { state.vt.tab = b.dataset.vtab; if(b.dataset.vtab !== "ferias") state.vt.feriaSel = null; renderVentas(); });
+$("#vt-mes").onchange = e => { state.vt.mes = e.target.value; renderVentas(); };
+$("#vt-canal-f").onchange = e => { state.vt.canalF = e.target.value; vtRegistro(vtCalc()); };
+$("#vt-q").oninput = e => { state.vt.q = e.target.value; state.vt.lim = 60; vtCatalogo(vtCalc()); };
+$$("#vt-filtro [data-f]").forEach(b => b.onclick = () => { state.vt.filtro = b.dataset.f; state.vt.lim = 60; vtCatalogo(vtCalc()); });
+$("#vt-cards").onclick = e => { const b = e.target.closest("[data-vtp]"); if(b) vtFicha(b.dataset.vtp); };
+$("#vt-ferias").onclick = e => { const b = e.target.closest("[data-vtferia]"); if(b){ state.vt.feriaSel = b.dataset.vtferia; renderVentas(); window.scrollTo(0,0); } };
+$("#v-ventas").addEventListener("click", e => {
+  const g = e.target.closest("[data-vtgo],[data-vtalert]");
+  if(g){ const t = g.dataset.vtgo || g.dataset.vtalert, V = state.vt;
+    if(t.startsWith("feria:")){ V.tab = "ferias"; V.feriaSel = t.slice(6); }
+    else if(t.startsWith("cat:")){ V.tab = "catalogo"; V.filtro = t.slice(4); V.q = ""; $("#vt-q").value = ""; }
+    else V.tab = t;
+    renderVentas(); window.scrollTo(0,0); return; }
+  const w = e.target.closest("[data-vtwa]"); if(w){ const v = state.vt.ventas.find(x => x.id === w.dataset.vtwa); if(v) vtComprobante(v); return; }
+  const a = e.target.closest("[data-vtanular]"); if(a) vtAnular(a.dataset.vtanular);
+});
+
 function renderAprende(){
   const mods = modsActivos(), lista = TUTORIALES.filter(x => !x.plan || mods.includes(x.plan)), v = vistos();
   const hechos = lista.filter(x => v.includes(x.id)).length;

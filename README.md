@@ -246,3 +246,17 @@ Una caja aparte para cuando **el administrador guarda el dinero de una persona**
 - **Luis Tueros** ya la tiene: sus 48 movimientos (10/10 al 07/12/2026) pasaron a su Caja FA sin cambiar ningún dato.
 
 Base de datos: columna `movimientos.caja` (`personal` o `fa`), tabla `cajas_fa`, funciones `caja_fa_activar`, `caja_fa_movimientos`, `caja_fa_guardar`, `caja_fa_eliminar` (solo administrador), `comando_cuentas` con `caja_fa` y `estado_cuenta` con `caja_fa`. Migraciones `20261214210000_caja_fa.sql` y `20261214211000_caja_fa_luis.sql`.
+
+## Ventas · Ropa
+
+Sección **Ventas** (aparece en cuentas con la actividad Vendedor): negocio con su rubro (por ahora ropa), con cuatro pestañas.
+- **Inicio:** vendido, prendas, ventas y lo que te queda del mes; reparto por canal (Directa, Feria, En línea) y avisos (feria abierta, stock negativo, ventas bajo costo, prendas sin talla o color o sin costo).
+- **Catálogo:** prendas únicas y lotes por cantidad, con buscador y filtros. Cada ficha muestra precio, costo, ganancia, stock, historial de stock con su motivo y en qué canal se vendió. Ajustes de stock: compra, devolución, regalo, pérdida, corrección.
+- **Ferias:** registro del día: lo que llevas, ventas rápidas, gastos (alquiler, parqueo, comida) y cierre. Al cerrar, lo vendido entra a la caja como Venta de canal Feria (una línea por prenda con código, otra con los lotes y los gastos como costo de venta).
+- **Registro de ventas:** las ventas de la sección y las de la caja que no salieron de ella, con comprobante por WhatsApp y anulación.
+
+Cada venta directa o en línea crea un movimiento **Venta** por prenda, con `Código producto`, `Unidades` y `Canal de venta` en `extra`, así baja también el stock en la hoja de inventario conectada.
+
+Stock = `stock_inicial` (al corte) + ajustes − prendas vendidas en la sección − ventas que lleguen de la hoja con su código después del corte.
+
+Tablas: `ventas_negocios`, `ventas_productos`, `ventas_ajustes`, `ventas_ferias`, `ventas` (migración `20261215200000_ventas_ropa.sql`).
