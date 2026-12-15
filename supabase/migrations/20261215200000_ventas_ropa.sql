@@ -76,6 +76,7 @@ create table if not exists public.ventas (
 
 create index if not exists ventas_negocios_user on public.ventas_negocios(user_id);
 create index if not exists ventas_productos_user on public.ventas_productos(user_id, negocio_id);
+create index if not exists ventas_productos_neg on public.ventas_productos(negocio_id);
 create index if not exists ventas_ajustes_prod on public.ventas_ajustes(producto_id);
 create index if not exists ventas_ajustes_user on public.ventas_ajustes(user_id);
 create index if not exists ventas_ferias_user on public.ventas_ferias(user_id, fecha desc);
